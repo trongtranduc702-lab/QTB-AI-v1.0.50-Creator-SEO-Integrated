@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Cài đặt — QTB.AI</title>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml"/>
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="/css/qtb-dashboard.css" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-premium-v2243.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=utility-rail-2"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=utility-rail-2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-page-settings qtb-unified" data-qtb-page="settings">
+<main class="qtb-page-content">
+<section class="qtb-settings-shell">
+<div class="qtb-settings-section">
+<h2>Tài khoản</h2>
+<p>Thông tin hiển thị trên thiết bị này.</p>
+<div class="qtb-settings-grid">
+<label for="displayName">Tên hiển thị</label><input id="displayName" placeholder="Người dùng QTB.AI"/>
+<label for="email">Email</label><input disabled="" id="email" placeholder="Chưa đăng nhập"/>
+<label for="locale">Ngôn ngữ</label><select id="locale"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+<label for="timezone">Múi giờ</label><select id="timezone"><option value="Asia/Ho_Chi_Minh">GMT+07:00 — Việt Nam</option><option value="UTC">UTC</option></select>
+</div>
+</div>
+<div class="qtb-settings-section">
+<h2>Thiết bị &amp; phiên đăng nhập</h2>
+<p>Xem các phiên Google đang hoạt động. Bạn có thể đăng xuất mọi thiết bị khác mà vẫn giữ phiên hiện tại.</p>
+<div class="qtb-session-list" id="qtbSessionList"><p style="color:var(--qtb-muted);font-size:13px">Đang kiểm tra phiên…</p></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px"><button class="qtb-secondary" id="qtbLogoutOthers" type="button">Đăng xuất thiết bị khác</button><span id="qtbSessionStatus" style="color:var(--qtb-muted);font-size:12px"></span></div>
+</div>
+<div class="qtb-settings-section">
+<h2>Bảo mật tài khoản</h2>
+<p>Xác minh email, quản lý mật khẩu và xem cảnh báo đăng nhập.</p>
+<a class="qtb-primary" href="/account.html" style="display:inline-flex;text-decoration:none;align-items:center">Mở Security Center</a>
+</div>
+<div class="qtb-settings-section">
+<h2>Thông báo &amp; lưu trữ</h2>
+<p>Không hiển thị các thiết lập kỹ thuật dành cho quản trị viên tại đây.</p>
+<div class="qtb-settings-grid">
+<label for="notifyDone">Báo khi hoàn tất</label><input checked="" class="qtb-switch" id="notifyDone" type="checkbox"/>
+<label for="notifyFailed">Báo khi có lỗi</label><input checked="" class="qtb-switch" id="notifyFailed" type="checkbox"/>
+<label for="retention">Lưu kết quả</label><select id="retention"><option value="7">7 ngày</option><option value="30">30 ngày</option><option value="90">90 ngày</option></select>
+<label for="theme">Giao diện</label><select id="theme"><option value="dark">Tối</option><option value="system">Theo hệ thống</option></select>
+</div>
+</div>
+</section>
+<div class="qtb-savebar"><span id="saveMsg" style="color:var(--qtb-muted);font-size:12px">Thay đổi được lưu trên thiết bị này.</span><div><button class="qtb-secondary" id="resetSettings">Đặt lại</button> <button class="qtb-primary" id="saveSettings">Lưu</button></div></div>
+</main>
+<script>
+const ids=['displayName','locale','timezone','notifyDone','notifyFailed','retention','theme'];const key='qtb_settings';
+function read(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return{}}}
+function setForm(v){ids.forEach(id=>{const e=document.getElementById(id);if(!e||v[id]===undefined)return;e.type==='checkbox'?e.checked=!!v[id]:e.value=v[id]})}
+function getForm(){return Object.fromEntries(ids.map(id=>{const e=document.getElementById(id);return[id,e.type==='checkbox'?e.checked:e.value]}))}
+saveSettings.onclick=()=>{const data=getForm();localStorage.setItem(key,JSON.stringify(data));saveMsg.textContent='Đã lưu.';setTimeout(()=>saveMsg.textContent='Thay đổi được lưu trên thiết bị này.',1800)};
+resetSettings.onclick=()=>{localStorage.removeItem(key);location.reload()};setForm(read());
+fetch('/auth/me').then(r=>r.json()).then(d=>{if(d.loggedIn&&d.user){displayName.value=displayName.value||d.user.name||'';email.value=d.user.email||''}}).catch(()=>{});
+</script>
+<script src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<script src="/js/qtb-premium.js?v=2.24.3"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>

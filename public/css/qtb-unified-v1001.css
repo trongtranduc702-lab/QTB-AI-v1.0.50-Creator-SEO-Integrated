@@ -1,0 +1,201 @@
+/* QTB.AI shared flat visual system. Structural visibility and app state stay with each page. */
+body.qtb-unified{
+ --ui-bg:#09080f;--ui-surface:#100e18;--ui-line:#2a2536;--ui-text:#f6f3ff;--ui-muted:#b2aabd;--ui-accent:#8250df;
+ --bg:var(--ui-bg);--panel:var(--ui-surface);--panel2:var(--ui-surface);--line:var(--ui-line);--text:var(--ui-text);--muted:var(--ui-muted);--accent:var(--ui-accent);
+ --qtb-flat-bg:var(--ui-bg);--qtb-flat-bg-2:var(--ui-bg);--qtb-flat-line:var(--ui-line);--qtb-flat-accent:var(--ui-accent);
+ --v60-panel:var(--ui-surface);--v60-panel2:var(--ui-surface);--v60-line:var(--ui-line);--v60-muted:var(--ui-muted);
+ background:var(--ui-bg)!important;color:var(--ui-text)!important;font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark;
+}
+body.qtb-unified::before,body.qtb-unified::after{display:none!important}
+.qtb-unified [hidden]{display:none!important}
+.qtb-unified :is(h1,h2,h3){line-height:1.3;letter-spacing:-.025em;overflow-wrap:break-word}
+.qtb-unified :is(h1,h2,h3,p){text-shadow:none!important}
+.qtb-unified :is(.hero h1,.qtb-clean-title,.a-hero h1,.acct h1){font-size:clamp(28px,3.3vw,44px)!important;line-height:1.3!important}
+.qtb-unified :is(.sub,.hint,.muted,.qtb-clean-sub,.a-muted,.v60-message,.v60-note){color:var(--ui-muted)!important;font-size:14px!important;line-height:1.65!important}
+.qtb-unified :is(.card,.qtb-card,.panel,.a-panel,.v60-card,.v1000-panel,.v10-ai-pane,.music-card,.studio-side-card,.audio-preview-card,.voice-history-card,.script-cta-card,.cost-spot-card,.opt-card,.sub-style-card,.integrated-bg-card,.qtb-bg-settings-panel,.qtb-bg-source-card,.qtb-bg-preview-card,.overview-card,.chart-card,.recent-card,.content-card,.finish-card,.aff-card){
+ background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--ui-line)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;min-width:0;
+}
+.qtb-unified :is(.card,.qtb-card,.a-panel,.v60-card,.music-card,.studio-side-card,.opt-card){padding:20px 0!important}
+.qtb-unified :is(.card,.qtb-card,.panel,.a-panel,.v60-card)::before,
+.qtb-unified :is(.card,.qtb-card,.panel,.a-panel,.v60-card)::after{display:none!important}
+.qtb-unified :is(.card h2,.panel h2,.a-panel h2,.v60-card-head b){font-size:18px!important;line-height:1.45!important}
+.qtb-unified :is(.metric,.project-metric,.a-kpi,.credits-stat,.quota-item,.payment-row,.bank-line,.copy-box,.v60-metric,.v1000-ai-box,.v1000-canvas-inspector){background:transparent!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;border-radius:0!important;box-shadow:none!important}
+.qtb-unified :is(.hero,.v60-hero,.a-hero){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;padding:24px 0!important}
+.qtb-unified :is(.hero p,.hero .eyebrow){text-transform:none!important;letter-spacing:normal!important;font-size:14px!important}
+.qtb-unified :is(.grid2,.grid,.a-grid,.credits-columns){gap:24px!important}
+.qtb-unified :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]),textarea,select){background:var(--ui-surface)!important;border-color:var(--ui-line)!important;color:var(--ui-text)!important;border-radius:8px!important;font-family:inherit;font-size:16px!important;line-height:1.5;min-height:44px;max-width:100%}
+.qtb-unified :is(label,.v60-field label,.v1000-field>span,.v1000-setting>span,.v10-ai-field>span){font-size:14px!important;line-height:1.5!important}
+.qtb-unified :is(button,.btn,.v60-btn,.billing-tab,.hero-pill-cta){font-size:14px!important;line-height:1.4!important;border-radius:8px!important;box-shadow:none!important;text-shadow:none!important}
+.qtb-unified :is(.btn-primary,button.primary,.v60-btn.primary,.hero-pill-cta.primary,.submit-proof-btn,.pay-now){background:var(--ui-accent)!important;color:#fff!important;border-color:var(--ui-accent)!important}
+.qtb-unified :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+.qtb-unified :is(button,a,summary){-webkit-tap-highlight-color:rgba(130,80,223,.2)}
+.qtb-unified :is(button,[role="button"]):disabled{opacity:.5!important;cursor:not-allowed!important}
+.qtb-unified :is(.badge,.pill,.v60-kicker,.v1000-version){font-size:12px!important;line-height:1.5!important;border-radius:5px!important;box-shadow:none!important}
+.qtb-unified :is(.tabs,.row,.between,.top,.coin-nav){flex-wrap:wrap;gap:8px!important}
+.qtb-unified :is(.top,.coin-topbar,.qtb-sidebar,.qtb-topbar){background:var(--ui-bg)!important;border-color:var(--ui-line)!important;box-shadow:none!important}
+.qtb-unified .top{height:auto!important;min-height:64px;padding:10px 20px!important}
+.qtb-unified .top nav{display:flex!important;flex-wrap:wrap;gap:8px}
+.qtb-unified .top :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+.qtb-unified :is(.top span,.meta,.list-row small,.credits-row small,.credits-stat span,.account-credits small){font-size:13px!important;color:var(--ui-muted)!important}
+.qtb-unified :is(.toast,dialog,.modal-content){background:var(--ui-surface)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important}
+.qtb-unified :is(.v60-card-head span,.v60-file-meta,.v60-upload small,.v60-preview-meta b,.v60-scene-reason,.v1000-helper,.v1000-panel-title span,.v1000-editor-head span,.v1000-ai-msg,.v1000-shortcuts span,.v10-ai-msg){font-size:13px!important;line-height:1.6!important;color:var(--ui-muted)!important}
+.qtb-unified :is(.v1000-panel-title b,.v1000-editor-head b,.v1000-scene-nav b,.v60-upload strong){font-size:16px!important;line-height:1.5!important}
+.qtb-unified :is(.v60-btn,.v1000-scene-nav button,.v10-ai-tool){min-height:44px}
+.qtb-unified :is(.v1000-editor-grid,.v10-ai-grid)>*{min-width:0}
+.qtb-unified .v1000-editor-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+.qtb-unified .v1000-panel{padding:14px 0!important}
+.qtb-unified :is(.v1000-editor-head,.v1000-tl-head,.v10-ai-head){background:transparent!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;border-radius:0!important;padding:14px 0!important}
+.qtb-unified :is(.v1000-live-frame,.v60-preview-shell){background:#08070c!important;border:1px solid var(--ui-line)!important;border-radius:10px!important;box-shadow:none!important}
+/* One-row home navigation; dropdowns retain every tool and workspace destination. */
+body.qtb-unified.qtb-page-home>nav{background:var(--ui-bg)!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;border-radius:0!important;box-shadow:none!important;position:relative!important;top:0!important;z-index:100}
+.qtb-unified .nav-inner{width:min(1240px,calc(100% - 40px))!important;max-width:1240px!important;margin:auto!important;padding:10px 0!important;min-height:64px!important;display:flex!important;flex-wrap:nowrap!important;gap:24px!important;border:0!important;border-radius:0!important;background:transparent!important}
+.qtb-unified .nav-inner .logo{flex:none;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.qtb-unified .nav-inner .logo-text{font-size:25px!important}
+.qtb-unified .nav-inner .nav-links{display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:16px!important;margin-left:auto!important;overflow:visible!important}
+.qtb-unified .nav-right{display:flex!important;flex:none;gap:12px!important}
+.qtb-unified .nav-links>.nav-link,.qtb-unified .unified-menu>summary{white-space:nowrap;background:transparent!important;border:0!important;color:var(--ui-text)!important;font-family:inherit;font-weight:500;font-size:14px;line-height:1.4;padding:12px 4px!important;min-height:44px;cursor:pointer}
+.qtb-unified .unified-navigation{display:flex;align-items:center;gap:20px}
+.qtb-unified .unified-menu{position:relative}
+.qtb-unified .unified-menu>summary{list-style:none;display:flex;align-items:center;gap:8px;font-size:14px}
+.qtb-unified .unified-menu>summary::-webkit-details-marker{display:none}
+.qtb-unified .unified-menu>summary::after{content:'⌄';color:var(--ui-muted)}
+.qtb-unified .unified-menu-items{position:absolute;left:0;top:calc(100% + 6px);z-index:200;width:230px;max-width:calc(100vw - 32px);padding:8px;background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:10px;box-shadow:0 16px 40px #0006;display:grid;gap:2px}
+.qtb-unified .unified-menu:not([open])>.unified-menu-items{display:none}
+.qtb-unified .unified-menu-items :is(a,button){display:flex!important;align-items:center;width:100%;min-height:44px!important;padding:10px 12px!important;text-align:left;color:var(--ui-text)!important;background:transparent!important;border:0!important;font-size:14px!important;text-decoration:none}
+.qtb-unified .unified-menu-items :is(a,button):hover{background:#20182e!important}
+.qtb-unified .nav-inner .coin-btn,.qtb-unified .btn-login{font-size:14px!important;min-height:44px!important;height:auto!important;padding:10px 14px!important;border-radius:8px!important;white-space:nowrap;box-shadow:none!important}
+.qtb-unified .hero.hero-purple-home{padding:60px 20px 40px!important}
+.qtb-unified .hero.hero-purple-home h1{max-width:900px!important;margin:18px auto!important;font-size:clamp(32px,4.5vw,60px)!important;line-height:1.23!important;letter-spacing:-.035em!important;padding:.08em 0!important;overflow:visible!important}
+.qtb-unified .hero.hero-purple-home h1 :is(.line1,.grad){line-height:1.23!important;padding:.03em 0!important;overflow:visible!important}
+.qtb-unified .hero-sub{max-width:650px!important;font-size:17px!important;line-height:1.65!important;color:var(--ui-muted)!important}
+.qtb-unified .hero-badge{border:0!important;background:none!important;font-size:12px!important;letter-spacing:.16em!important;box-shadow:none!important}
+.qtb-unified .hero-cta-row{gap:16px!important;flex-wrap:wrap}
+.qtb-unified .hero-pill-cta.secondary{background:transparent!important;border:0!important;text-decoration:underline;text-underline-offset:5px}
+/* Flat packages + one payment summary. Backend values and proof workflow are unchanged. */
+body.qtb-unified.qtb-page-coin .coin-page{width:min(1180px,calc(100% - 40px))!important;padding:0 0 48px!important}
+.qtb-unified .coin-topbar{position:relative!important;top:0!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;border-radius:0!important;padding:12px 0!important;min-height:64px;overflow:visible!important;flex-wrap:wrap}
+.qtb-unified .coin-brand-copy em{display:none}
+.qtb-unified .coin-nav{display:flex!important;overflow:visible!important;margin-left:auto}
+.qtb-unified .coin-nav a{height:auto!important;min-height:44px!important;font-size:14px!important;text-decoration:none;padding:10px!important;white-space:nowrap}
+.qtb-unified .unified-coin-heading{display:flex!important;justify-content:space-between;align-items:center;gap:24px;margin:36px 0 28px!important;background:none!important}
+.qtb-unified .unified-coin-heading h1{font-size:36px;margin:6px 0 8px}
+.qtb-unified .unified-coin-heading p{color:var(--ui-muted);margin:0;font-size:16px}
+.qtb-unified .unified-eyebrow{font-size:12px!important;letter-spacing:.12em}
+.qtb-unified .unified-balance{display:grid;gap:4px;text-align:right;flex:none;font-size:14px}
+.qtb-unified .unified-balance strong{font-size:22px}
+.qtb-unified .unified-balance a{color:#c4b5fd;text-decoration:none}
+.qtb-unified .unified-billing-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+.qtb-unified #packages{min-width:0}
+.qtb-unified #packages .section-head{margin:0 0 16px!important}
+.qtb-unified #packagesTitle{font-size:22px!important}
+.qtb-unified .billing-tabs{display:flex;gap:16px!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;padding:0!important;border-radius:0!important}
+.qtb-unified .billing-tab{height:auto!important;min-height:44px!important;border-radius:0!important;padding:10px 0!important;font-size:14px!important}
+.qtb-unified .billing-tab.active{background:transparent!important;color:#c4b5fd!important;box-shadow:inset 0 -2px #a78bfa!important}
+body.qtb-unified.qtb-page-coin .packages{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+body.qtb-unified.qtb-page-coin button.pkg{position:relative!important;display:grid!important;grid-template-columns:20px minmax(0,1fr) auto!important;align-items:center!important;gap:14px!important;text-align:left;width:100%;min-height:76px!important;height:auto!important;padding:18px 14px!important;margin:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--ui-line)!important;border-radius:0!important;box-shadow:none!important;color:var(--ui-text)!important;cursor:pointer}
+body.qtb-unified.qtb-page-coin button.pkg.selected{background:rgba(130,80,223,.1)!important;box-shadow:inset 3px 0 #a78bfa!important}
+.qtb-unified .unified-choice{width:18px;height:18px;border:1.5px solid #82798e;border-radius:50%}
+.qtb-unified .selected .unified-choice{border:5px solid #a78bfa;background:#211331}
+.qtb-unified .unified-package-title{font-size:17px;font-weight:650;line-height:1.5}
+body.qtb-unified.qtb-page-coin .pkg .tag{position:static!important;display:inline-flex;margin:0 0 0 8px!important;padding:2px 6px!important;font-size:12px!important;transform:none!important;vertical-align:middle}
+.qtb-unified .pkg .vnd{font-size:15px!important;margin:0!important;color:var(--ui-text)!important;white-space:nowrap}
+.qtb-unified .pkg-benefits{grid-column:2/-1;font-size:14px!important;display:grid;gap:4px;color:var(--ui-muted)!important;margin:0!important}
+body.qtb-unified.qtb-page-coin #checkout{display:block!important;margin:0!important;padding-left:32px;border-left:1px solid var(--ui-line)}
+body.qtb-unified.qtb-page-coin .unified-payment{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.qtb-unified .unified-payment h2{font-size:22px;margin:0 0 20px}
+.qtb-unified .unified-order{display:flex;justify-content:space-between;gap:12px;font-size:20px;font-weight:650;margin:0 0 6px}
+.qtb-unified .unified-bank{font-size:14px;color:var(--ui-muted);margin:0 0 18px}
+.qtb-unified .unified-payment .qr-frame{width:180px!important;height:auto!important;min-height:0!important;padding:8px!important;margin:0 auto 18px;border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important;aspect-ratio:auto!important}
+.qtb-unified .unified-payment .qr-frame img{width:100%!important;height:auto!important;position:static!important;object-fit:contain!important}
+.qtb-unified #qrBadge{display:none}
+.qtb-unified .unified-transfer{display:grid;gap:8px;font-size:14px}
+.qtb-unified .unified-transfer strong{font:600 18px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.qtb-unified .pay-now{position:static!important;width:100%;min-height:44px!important;margin:4px 0 12px!important;padding:12px!important}
+.qtb-unified :is(.unified-bank-details,.unified-coupon,.unified-proof,.unified-insights){border:0;border-top:1px solid var(--ui-line);margin-top:20px;padding:0;background:transparent;box-shadow:none}
+.qtb-unified :is(.unified-bank-details,.unified-coupon,.unified-proof,.unified-insights)>summary{padding:14px 0;font-size:14px;cursor:pointer;color:#c4b5fd;min-height:44px}
+.qtb-unified .unified-bank-details dl{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;font-size:14px}
+.qtb-unified .unified-bank-details dd{margin:0;overflow-wrap:anywhere}
+.qtb-unified .unified-bank-details dt{color:var(--ui-muted)}
+.qtb-unified :is(.coupon-box,.billing-center,.proof-submit-card){background:transparent!important;border:0!important;border-radius:0!important;padding:12px 0!important;box-shadow:none!important}
+.qtb-unified .proof-grid{grid-template-columns:1fr!important}
+.qtb-unified .proof-submit-card h2{font-size:18px!important}
+.qtb-unified .proof-submit-card p,.qtb-unified .checkout-note{font-size:14px!important;line-height:1.6!important;color:var(--ui-muted)!important}
+.qtb-unified .proof-drop{min-height:100px!important;border-radius:8px!important}
+.qtb-unified .credits-row b{font-size:14px!important}
+.qtb-unified .acct :is(section,header){background:transparent!important;box-shadow:none!important}
+.qtb-unified .acct h1{font-size:36px!important}
+@media(max-width:1100px){
+ .qtb-unified .nav-inner{gap:12px!important}.qtb-unified .nav-inner .nav-links{gap:8px!important}.qtb-unified .nav-inner .logo-text{font-size:21px!important}
+ .qtb-unified .v1000-editor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.qtb-unified .v1000-editor-grid>.v1000-panel:last-child{grid-column:1/-1}
+}
+@media(max-width:900px){
+ .qtb-unified .nav-inner{flex-wrap:wrap!important}.qtb-unified .nav-inner .nav-links{order:3;flex-basis:100%;justify-content:flex-start;gap:24px!important}.qtb-unified .nav-right{margin-left:auto}
+ .qtb-unified .top{position:relative!important}.qtb-unified .top nav{flex-basis:100%;margin-left:0}
+ .qtb-unified .unified-billing-layout{gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .qtb-unified .unified-billing-layout{grid-template-columns:1fr}
+ body.qtb-unified.qtb-page-coin #checkout{padding:24px 0 0;border:0;border-top:1px solid var(--ui-line);scroll-margin-top:16px}
+ .qtb-unified .unified-coin-heading{align-items:flex-start;flex-direction:column;margin:24px 0!important}.qtb-unified .unified-balance{text-align:left}
+ .qtb-unified .unified-navigation{flex-wrap:wrap;gap:12px}.qtb-unified .coin-nav{margin-left:0;width:100%}
+ .qtb-unified .v1000-editor-grid{grid-template-columns:minmax(0,1fr)!important}.qtb-unified .v1000-editor-grid>.v1000-panel:last-child{grid-column:auto}
+ .qtb-unified :is(.grid2,.credits-columns){grid-template-columns:minmax(0,1fr)!important}
+ .qtb-unified .hero.hero-purple-home{padding:36px 16px 24px!important}
+}
+@media(max-width:480px){
+ .qtb-unified .nav-inner{width:calc(100% - 24px)!important}.qtb-unified .nav-inner .coin-btn{padding:8px!important}.qtb-unified .btn-login{padding:8px!important;font-size:12px!important}
+ .qtb-unified .nav-inner .btn-login svg{display:none}.qtb-unified .nav-inner .logo-text{font-size:18px!important}
+ .qtb-unified .nav-inner .nav-links{gap:16px!important}.qtb-unified .unified-menu-items{width:200px}
+ .qtb-unified .unified-package-title{font-size:15px}.qtb-unified .pkg .tag{margin-left:0!important}.qtb-unified .pkg .vnd{font-size:14px!important}
+ .qtb-unified .unified-order{font-size:17px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.qtb-unified *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Restrained shared finish; functional selection states remain visible. */
+.qtb-unified :is(.btn-primary,button.primary,.v60-btn.primary,.qtb-primary,.hero-pill-cta.primary){background:#7950ce!important;border-color:#7950ce!important;box-shadow:none!important}
+.qtb-unified :is(.qtb-primary,.btn-primary,.v60-btn.primary):hover{filter:brightness(1.1)}
+.qtb-unified :is(.opt-badge,.integrated-bg-badge){background:transparent!important;border:1px solid var(--ui-line)!important;color:var(--ui-muted)!important;box-shadow:none!important}
+.qtb-unified .qtb-quiet-help{border-top:1px solid var(--ui-line);margin-top:16px;color:var(--ui-muted);font-size:14px}
+.qtb-unified .qtb-quiet-help summary{cursor:pointer;min-height:44px;display:list-item;padding:12px 0;color:var(--ui-text)}
+.qtb-unified .qtb-quiet-help p{margin:0 0 10px;max-width:60ch;line-height:1.65}
+.qtb-unified #integratedBackground .integrated-bg-head{padding-bottom:16px}
+.qtb-unified #integratedBackground .qtb-bg-setting-section{padding:18px 0;border-color:var(--ui-line)}
+.qtb-unified #integratedBackground .qtb-bg-setting-title b{font-size:15px;line-height:1.5}
+.qtb-unified #integratedBackground .qtb-bg-mode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qtb-unified #integratedBackground .qtb-bg-mode-list button{min-height:52px;grid-template-columns:24px minmax(0,1fr) 14px;gap:8px;padding:10px;background:transparent;border-color:var(--ui-line);box-shadow:none}
+.qtb-unified #integratedBackground .qtb-bg-mode-list .swatch{width:24px;height:24px;border-radius:6px}
+.qtb-unified #integratedBackground :is(.qtb-bg-mode-list,.qtb-layout-modes,.qtb-blur-presets,.qtb-aspect-grid) button.active{background:rgba(130,80,223,.12);border-color:#a78bfa}
+.qtb-unified #integratedBackground :is(.qtb-bg-mode-list,.qtb-layout-modes,.qtb-blur-presets,.qtb-aspect-grid) button b{font-size:14px;line-height:1.5}
+.qtb-unified #integratedBackground :is(.qtb-layout-modes,.qtb-blur-presets,.qtb-aspect-grid) button{min-height:44px;box-shadow:none;background:transparent;border-color:var(--ui-line)}
+.qtb-unified #integratedBackground .qtb-layout-modes button{grid-template-rows:auto;min-height:70px}
+.qtb-unified #integratedBackground .qtb-aspect-grid small{font-size:12px}
+.qtb-unified .wm-showcard{min-height:48px;border:1px solid var(--ui-line);background:transparent;box-shadow:none;padding:12px}
+.qtb-unified .wm-showcard.active{border-color:#a78bfa;background:rgba(130,80,223,.12);box-shadow:none}
+.qtb-unified .wm-showcard b{font-size:14px}
+@media(max-width:420px){.qtb-unified #integratedBackground .qtb-bg-mode-list{grid-template-columns:minmax(0,1fr)}}
+
+/* Production connection status: neutral, compact and outside normal layout flow. */
+.qtb-network-status{position:fixed;left:50%;bottom:18px;z-index:10000;max-width:min(560px,calc(100vw - 24px));transform:translateX(-50%);padding:9px 13px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(18,18,22,.96);box-shadow:0 10px 30px rgba(0,0,0,.28);color:#f4f4f5;font:600 13px/1.4 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;backdrop-filter:blur(12px)}
+.qtb-network-status[data-state="offline"]{border-color:rgba(245,158,11,.36);color:#fde68a}
+.qtb-network-status[data-state="online"]{border-color:rgba(34,197,94,.32);color:#bbf7d0}
+.qtb-network-status[hidden]{display:none!important}
+@media(max-width:600px){.qtb-network-status{bottom:10px;font-size:12px;padding:8px 11px}}
+
+/* v10.2 cross-page finish: one calm Swiss/editorial system for every surface */
+body.qtb-unified{--ui-bg:#09090b;--ui-panel:#111113;--ui-panel-2:#17171b;--ui-line:rgba(255,255,255,.10);--ui-text:#f4f4f5;--ui-muted:#a1a1aa;--ui-accent:#a78bfa;background:var(--ui-bg)!important;color:var(--ui-text)!important}
+body.qtb-unified :is(.shell,.qtb-page-content,.acct,.a-shell){width:min(1240px,calc(100% - 40px));margin-inline:auto}
+body.qtb-unified :is(.top,.topbar,.site-header,.unified-topbar){background:rgba(9,9,11,.90)!important;border-bottom:1px solid var(--ui-line)!important;box-shadow:0 10px 28px rgba(0,0,0,.16)!important;backdrop-filter:blur(18px)}
+body.qtb-unified :is(.hero,.a-hero){background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(17,17,19,.78))!important;border:1px solid var(--ui-line)!important;border-radius:18px!important;box-shadow:none!important}
+body.qtb-unified :is(.card,.panel,.a-panel,.section,.box,.glass-card,.hero-card){background:rgba(17,17,19,.82)!important;border:1px solid var(--ui-line)!important;border-radius:16px!important;box-shadow:0 14px 34px rgba(0,0,0,.16)!important}
+body.qtb-unified :is(.card,.panel,.a-panel,.section,.box,.glass-card,.hero-card)>h2{font-size:18px!important;line-height:1.25!important;letter-spacing:-.02em!important}
+body.qtb-unified :is(input,select,textarea){min-height:44px;border-radius:10px!important;background:#0f0f12!important;border:1px solid rgba(255,255,255,.14)!important;color:var(--ui-text)!important}
+body.qtb-unified :is(button,.button,.primary,.secondary){min-height:44px;border-radius:10px!important;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+body.qtb-unified :is(button,.button,.primary,.secondary):hover{transform:translateY(-1px)}
+body.qtb-unified :is(.muted,.hint,.sub,.subtitle,.description){color:var(--ui-muted)!important;line-height:1.55}
+body.qtb-unified :is(.grid,.a-grid,.row,.stack){gap:14px}
+@media(max-width:768px){
+ body.qtb-unified :is(.shell,.qtb-page-content,.acct,.a-shell){width:calc(100% - 28px);padding-inline:0!important}
+ body.qtb-unified :is(.grid,.a-grid){grid-template-columns:1fr!important}
+ body.qtb-unified :is(.top nav,.topbar nav,.site-header nav){overflow-x:auto;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){body.qtb-unified :is(button,.button,.primary,.secondary):hover{transform:none}}

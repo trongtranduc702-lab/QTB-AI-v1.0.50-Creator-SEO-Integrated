@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Star Coin shooting coin">
+  <defs>
+    <linearGradient id="trailPink" x1="18" y1="0" x2="372" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ec4899" stop-opacity="0"/>
+      <stop offset=".34" stop-color="#ec4899" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="trailBlue" x1="38" y1="0" x2="362" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#7c3aed" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="coinRim" x1="220" y1="118" x2="458" y2="388" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff7ff"/>
+      <stop offset=".18" stop-color="#ff4fd8"/>
+      <stop offset=".48" stop-color="#8b5cf6"/>
+      <stop offset=".76" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <radialGradient id="coinFace" cx="38%" cy="30%" r="76%">
+      <stop offset="0" stop-color="#ffd7ff"/>
+      <stop offset=".18" stop-color="#b75cff"/>
+      <stop offset=".48" stop-color="#4c1d95"/>
+      <stop offset="1" stop-color="#0b102d"/>
+    </radialGradient>
+    <linearGradient id="starFill" x1="270" y1="160" x2="408" y2="346" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".36" stop-color="#ff9ff3"/>
+      <stop offset=".68" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.65  0 1 0 0 0.21  0 0 1 0 1  0 0 0 .72 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000" flood-opacity=".42"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#a855f7" flood-opacity=".5"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#22d3ee" flood-opacity=".24"/>
+    </filter>
+    <path id="star" d="M341.7 168.4l23.3 53.2 57.8 5.3-43.5 38.5 12.9 56.6-50-29.6-49.8 29.9 12.6-56.7-43.8-38.2 57.8-5.7 22.7-53.3z"/>
+  </defs>
+
+  <g filter="url(#glow)" opacity=".92">
+    <path d="M38 226 C108 206 180 214 278 248" fill="none" stroke="url(#trailPink)" stroke-width="18" stroke-linecap="round" opacity=".72"/>
+    <path d="M72 281 C142 258 200 260 292 276" fill="none" stroke="url(#trailBlue)" stroke-width="15" stroke-linecap="round" opacity=".76"/>
+    <path d="M28 316 C98 300 174 300 284 292" fill="none" stroke="url(#trailPink)" stroke-width="8" stroke-linecap="round" opacity=".54"/>
+    <path d="M118 174 C168 178 218 196 286 229" fill="none" stroke="url(#trailPink)" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    <path d="M118 342 C176 332 224 319 292 301" fill="none" stroke="url(#trailBlue)" stroke-width="6" stroke-linecap="round" opacity=".58"/>
+    <circle cx="102" cy="222" r="4" fill="#ff4fd8" opacity=".78"/>
+    <circle cx="68" cy="297" r="3" fill="#22d3ee" opacity=".72"/>
+    <circle cx="146" cy="185" r="3" fill="#f0abfc" opacity=".68"/>
+    <circle cx="172" cy="335" r="3" fill="#67e8f9" opacity=".72"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <circle cx="338" cy="256" r="142" fill="url(#coinRim)"/>
+    <circle cx="338" cy="256" r="125" fill="#180927" opacity=".76"/>
+    <circle cx="338" cy="256" r="111" fill="url(#coinFace)" stroke="rgba(255,255,255,.48)" stroke-width="3"/>
+    <circle cx="338" cy="256" r="88" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="4"/>
+    <path d="M458 205c21 79-24 165-102 189 51-38 86-103 84-178z" fill="#0ea5e9" opacity=".42"/>
+    <use href="#star" fill="#38116d" transform="translate(8 10)" opacity=".55"/>
+    <use href="#star" fill="url(#starFill)" stroke="rgba(255,255,255,.84)" stroke-width="5"/>
+    <use href="#star" fill="none" stroke="#ec4899" stroke-width="2" opacity=".35" transform="scale(.92) translate(30 24)"/>
+    <ellipse cx="302" cy="191" rx="33" ry="12" fill="#fff" opacity=".20" transform="rotate(-25 302 191)"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+
+> qtb-ai@1.0.42 test:caption-sync
+> node scripts/test-caption-audio-sync.js && node scripts/test-caption-sync-worker.js
+
+✔ real delays and unequal word durations retained, long silence splits cues (4.880178ms)
+✔ preview boundary clips last word and discards words beyond output (0.515158ms)
+✔ segment-only recognition never fabricates per-word karaoke (0.301843ms)
+✔ invalid intervals removed and overlapping timestamps normalized (0.301785ms)
+✔ no speech and empty input do not produce invented captions (0.529021ms)
+✔ caption chunking limits long sentences and preserves Vietnamese (3.02996ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20.88957
+[OK] Audio-sync worker (mock timestamps, real FFmpeg): persistent asset + smart crop + karaoke + voice mix · 2.90s · 974 KB · 2 scenes

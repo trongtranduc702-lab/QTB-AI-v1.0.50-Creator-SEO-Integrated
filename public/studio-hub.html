@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Trung tâm công việc · QTB.AI</title>
+<link href="/css/qtb-studio-hub.css?v=1.0.24" rel="stylesheet"/>
+<script defer="" src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+
+<script defer="" src="/js/qtb-telemetry-v8.js"></script>
+<link href="/css/qtb-flat-unified-v863.css?v=10.00.0" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-tools-unified-v103.css?v=10.3.0" rel="stylesheet"/>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=1.0.13-touch1"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<script defer src="/js/qtb-final-polish-v106.js?v=1.0.10-motion1"></script><link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-unified qtb-page-studio-hub" data-qtb-page="studio-hub"><main class="hub-shell"><header class="hub-head"><div><p class="hub-eyebrow">QTB.AI · công việc của bạn</p><h1>Trung tâm</h1><p>Theo dõi tiến độ, quản lý Coin và dùng lại media trong các dự án.</p></div><a class="hub-button" href="/video60.html">Mở Creator</a></header>
+<nav class="hub-tabs" aria-label="Trung tâm"><button type="button" data-tab="tasks" aria-selected="true">Công việc</button><button type="button" data-tab="wallet">Coin</button><button type="button" data-tab="media">Media của tôi</button><button type="button" data-tab="operations" id="hubOpsTab" hidden>Vận hành</button></nav>
+<p id="hubStatus" role="status" aria-live="polite"></p>
+<section data-panel="tasks"><div class="hub-toolbar"><h2>Công việc gần đây</h2><label>Lọc trạng thái<select id="hubTaskFilter"><option value="all">Tất cả</option><option value="active">Đang xử lý</option><option value="done">Hoàn tất</option><option value="failed">Cần xử lý</option></select></label><button type="button" id="hubTaskRefresh">Làm mới</button></div><p>Tiến độ lấy từ từng dịch vụ. Các lượt AI thử lại có thể cần báo giá mới; mở công cụ để xác nhận trước khi chạy.</p><div id="hubTaskList" class="hub-list"></div></section>
+<section data-panel="wallet" hidden><h2>Coin và hạn mức</h2><div id="hubWalletSummary" class="hub-summary"></div><form id="hubBudgetForm"><label><input type="checkbox" id="hubUnlimited" checked> Không giới hạn Coin mỗi ngày</label><label>Hạn mức Coin/ngày<input id="hubDailyLimit" type="number" required min="0" max="10000000" step="1" disabled></label><button type="submit">Lưu hạn mức</button></form><p>Ngày tính theo giờ Việt Nam. Hạn mức tính tổng khoản trừ Coin; hoàn Coin không tự mở lại hạn mức. Đặt 0 để dừng các khoản trừ mới. Hạn mức này không phải giới hạn hóa đơn API của chủ web.</p><h3>Giao dịch gần đây</h3><div id="hubLedger" class="hub-list"></div></section>
+<section data-panel="media" hidden><h2>Kho media cá nhân</h2><p>Giữ logo, ảnh sản phẩm, video và nhạc của bạn. Khi đưa vào dự án, một bản riêng được lưu cho dự án đó.</p><form id="hubUploadForm"><label>Chọn tệp<input id="hubMediaFile" type="file" accept="image/*,video/*,.mp3,.wav,.ogg,.flac" required></label><label>Nhãn, ngăn cách bằng dấu phẩy<input id="hubMediaTags" placeholder="logo, sản phẩm"></label><button id="hubUploadButton" type="submit">Lưu media</button></form><progress id="hubUploadProgress" max="100" value="0" hidden aria-label="Tiến độ tải media"></progress><div class="hub-toolbar"><label>Tìm trong kho<input id="hubMediaSearch" type="search" placeholder="Tên hoặc nhãn"></label><label>Dự án nhận media<select id="hubMediaProject"><option value="">Chọn dự án</option></select></label><button id="hubMediaRefresh" type="button">Làm mới</button></div><div id="hubMediaList" class="hub-media-grid"></div></section>
+<section data-panel="operations" hidden><h2>Vận hành dành cho quản trị</h2><button id="hubOpsRefresh" type="button">Kiểm tra lại</button><div id="hubOpsSummary" class="hub-summary"></div><div id="hubOpsIssues" class="hub-list"></div><p>Sao lưu đầy đủ và diễn tập khôi phục chạy bằng lệnh khi ứng dụng đã dừng. Xem tài liệu triển khai đi kèm bản 1.0.24. <a href="/admin.html">Mở quản trị</a></p></section>
+</main><script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script><script defer src="/js/qtb-studio-hub.js?v=1.0.24"></script><script defer src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body></html>

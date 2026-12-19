@@ -1,0 +1,242 @@
+/* QTB.AI — shared brand identity
+   Star Coin is reserved for Coin. These rules only style the QTB.AI brand. */
+:root{
+  --qtb-brand-gradient:linear-gradient(90deg,#ffffff 0%,#f5d0fe 30%,#a78bfa 62%,#67e8f9 100%);
+  --qtb-brand-mark-gradient:radial-gradient(circle at 31% 23%,#ffffff 0 8%,#f0abfc 12% 21%,#8b5cf6 43%,#22d3ee 100%);
+  --qtb-brand-glow:0 10px 26px rgba(124,58,237,.25),0 0 18px rgba(34,211,238,.10),inset 0 1px 0 rgba(255,255,255,.36);
+}
+
+/* Brand lockup spacing */
+.logo,
+.studio-brand,
+.coin-brand,
+.hist-brand,
+.sidebar-brand{
+  align-items:center !important;
+}
+.logo,.studio-brand,.coin-brand,.hist-brand{gap:10px !important}
+
+/* Q mark — compact and identical across pages */
+.logo-mark,
+.studio-brand-icon,
+.qtb-brand-mark,
+.hist-logo,
+.sidebar-brand-mark{
+  width:38px !important;
+  height:38px !important;
+  min-width:38px !important;
+  flex:0 0 38px !important;
+  padding:0 !important;
+  display:inline-grid !important;
+  place-items:center !important;
+  border-radius:12px !important;
+  background:var(--qtb-brand-mark-gradient) !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:var(--qtb-brand-glow) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-indent:0 !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:18px !important;
+  font-weight:950 !important;
+  font-style:normal !important;
+  line-height:1 !important;
+  letter-spacing:-.055em !important;
+  overflow:hidden !important;
+  filter:none !important;
+}
+.logo-mark::before,
+.logo-mark::after,
+.studio-brand-icon::before,
+.studio-brand-icon::after,
+.qtb-brand-mark::before,
+.qtb-brand-mark::after,
+.hist-logo::before,
+.hist-logo::after,
+.sidebar-brand-mark::before,
+.sidebar-brand-mark::after{
+  content:none !important;
+  display:none !important;
+}
+.studio-brand-cube{display:none !important}
+
+/* One exact text treatment everywhere */
+.logo-text,
+.studio-brand-main,
+.coin-brand strong,
+.hist-brand b,
+.sidebar-brand-title{
+  display:inline-block !important;
+  margin:0 !important;
+  background:var(--qtb-brand-gradient) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  text-shadow:0 0 20px rgba(139,92,246,.13) !important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif !important;
+  font-size:19px !important;
+  font-weight:900 !important;
+  line-height:1 !important;
+  letter-spacing:-.045em !important;
+  white-space:nowrap !important;
+}
+.logo-text span,.coin-brand strong span{
+  color:inherit !important;
+  -webkit-text-fill-color:inherit !important;
+  background:none !important;
+}
+
+/* Supporting labels remain quiet, so the brand stays dominant */
+.coin-brand em,.hist-brand small,.sidebar-brand-sub,.studio-brand-sub{
+  color:#aeb8d1 !important;
+  text-shadow:none !important;
+}
+.studio-brand-chip{
+  color:#f5d0fe !important;
+  background:linear-gradient(135deg,rgba(124,58,237,.38),rgba(236,72,153,.16)) !important;
+  border-color:rgba(216,180,254,.22) !important;
+}
+
+/* Context-specific sizes */
+.footer-brand .logo-mark{width:34px !important;height:34px !important;min-width:34px !important;flex-basis:34px !important;border-radius:11px !important;font-size:16px !important}
+.footer-brand .logo-text{font-size:18px !important}
+.modal-head .logo-mark{width:30px !important;height:30px !important;min-width:30px !important;flex-basis:30px !important;border-radius:9px !important;font-size:14px !important}
+
+@media(max-width:680px){
+  .logo-mark,.studio-brand-icon,.qtb-brand-mark,.hist-logo,.sidebar-brand-mark{
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    flex-basis:34px !important;
+    border-radius:11px !important;
+    font-size:16px !important;
+  }
+  .logo-text,.studio-brand-main,.coin-brand strong,.hist-brand b,.sidebar-brand-title{font-size:18px !important}
+  .logo,.studio-brand,.coin-brand,.hist-brand{gap:9px !important}
+  .modal-head .logo-mark{width:30px !important;height:30px !important;min-width:30px !important;flex-basis:30px !important;font-size:14px !important}
+}
+
+/* === v2.15.0 unified QTB.AI logo — final purple/blue/cyan BT mark === */
+.logo-mark,
+.studio-brand-icon,
+.qtb-brand-mark,
+.hist-logo,
+.sidebar-brand-mark,
+.navbar .logo-mark{
+  background:transparent url('/images/qtb-logo.svg?v=2.15.0') center/contain no-repeat !important;
+  border:0 !important;
+  box-shadow:none !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  font-size:0 !important;
+  text-indent:-9999px !important;
+  overflow:hidden !important;
+}
+.qtb-brand img{
+  display:block !important;
+  width:40px !important;
+  height:40px !important;
+  object-fit:contain !important;
+  border-radius:12px !important;
+  filter:drop-shadow(0 8px 20px rgba(64,90,255,.22)) !important;
+}
+.logo-text,
+.studio-brand-main,
+.coin-brand strong,
+.hist-brand b,
+.sidebar-brand-title,
+.qtb-brand span{
+  background:linear-gradient(90deg,#ffffff 0%,#d8e6ff 38%,#6f7cff 65%,#21d8ff 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+}
+
+/* === v2.22.0 — Concept 3: wordmark-only brand, unified everywhere === */
+:root{
+  --qtb-wordmark:#f7f8fb;
+  --qtb-wordmark-accent:#8d76ff;
+}
+/* Remove decorative/legacy brand marks. The product brand is now the wordmark itself. */
+.logo-mark,.studio-brand-icon,.qtb-brand-mark,.hist-logo,.sidebar-brand-mark,.navbar .logo-mark,.qtb-brand>img,
+.qtb-brand img,.coin-brand .qtb-brand-mark{display:none!important}
+.logo,.studio-brand,.coin-brand,.hist-brand,.sidebar-brand,.qtb-brand{gap:0!important;align-items:center!important}
+.logo-text,.studio-brand-main,.coin-brand strong,.hist-brand b,.sidebar-brand-title,.qtb-brand span{
+  background:linear-gradient(90deg,var(--qtb-wordmark) 0 69%,var(--qtb-wordmark-accent) 69% 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  font-size:21px!important;
+  font-weight:760!important;
+  line-height:1!important;
+  letter-spacing:.035em!important;
+  white-space:nowrap!important;
+}
+.qtb-brand{padding-left:10px!important;padding-right:10px!important;min-height:36px!important}
+.qtb-brand span{font-size:21px!important}
+.studio-brand-chip,.studio-brand-divider,.studio-brand-sub,.sidebar-brand-sub,.coin-brand em,.hist-brand small{display:none!important}
+.footer-brand .logo-text{font-size:18px!important}
+@media(max-width:680px){.logo-text,.studio-brand-main,.coin-brand strong,.hist-brand b,.sidebar-brand-title,.qtb-brand span{font-size:19px!important}}
+
+
+/* === v2.23.0 — final selected brand: QTB monogram + QTB.AI wordmark === */
+:root{
+  --qtb-brand-icon:url('/images/qtb-monogram-selected.png?v=2.23.0');
+  --qtb-brand-wordmark:url('/images/qtb-wordmark-selected.png?v=2.23.0');
+  --qtb-brand-icon-w:32px;
+  --qtb-brand-icon-h:23px;
+  --qtb-brand-wordmark-w:108px;
+  --qtb-brand-wordmark-h:23px;
+}
+.logo,.studio-brand,.coin-brand,.hist-brand,.sidebar-brand,.qtb-brand{gap:10px!important;align-items:center!important}
+.logo-mark,.studio-brand-icon,.qtb-brand-mark,.hist-logo,.sidebar-brand-mark,.navbar .logo-mark{
+  display:inline-block!important;
+  width:var(--qtb-brand-icon-w)!important;
+  height:var(--qtb-brand-icon-h)!important;
+  min-width:var(--qtb-brand-icon-w)!important;
+  flex:0 0 var(--qtb-brand-icon-w)!important;
+  border-radius:0!important;
+  background:transparent var(--qtb-brand-icon) center/contain no-repeat!important;
+  border:0!important;box-shadow:none!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:0!important;text-indent:-9999px!important;overflow:hidden!important;
+}
+.qtb-brand>img,.qtb-brand img{
+  display:block!important;
+  width:var(--qtb-brand-icon-w)!important;
+  height:var(--qtb-brand-icon-h)!important;
+  min-width:var(--qtb-brand-icon-w)!important;
+  object-fit:contain!important;
+  border-radius:0!important;
+  filter:none!important;
+}
+.logo-text,.studio-brand-main,.coin-brand strong,.hist-brand b,.sidebar-brand-title,.qtb-brand span{
+  display:inline-block!important;
+  width:var(--qtb-brand-wordmark-w)!important;
+  height:var(--qtb-brand-wordmark-h)!important;
+  min-width:var(--qtb-brand-wordmark-w)!important;
+  background:transparent var(--qtb-brand-wordmark) center/contain no-repeat!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:none!important;
+  font-size:0!important;
+  line-height:0!important;
+  text-indent:-9999px!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  letter-spacing:0!important;
+}
+.logo-text::before,.studio-brand-main::before,.coin-brand strong::before,.hist-brand b::before,.sidebar-brand-title::before,.qtb-brand span::before{content:''!important}
+.studio-brand-chip,.studio-brand-divider,.studio-brand-sub,.sidebar-brand-sub,.coin-brand em,.hist-brand small{display:none!important}
+.footer-brand .logo-mark{width:34px!important;height:24px!important;min-width:34px!important;flex-basis:34px!important}
+.footer-brand .logo-text{width:118px!important;height:24px!important;min-width:118px!important}
+.modal-head .logo-mark{width:32px!important;height:22px!important;min-width:32px!important;flex-basis:32px!important}
+.modal-head .logo-text{width:110px!important;height:22px!important;min-width:110px!important}
+@media(max-width:680px){
+  :root{--qtb-brand-icon-w:29px;--qtb-brand-icon-h:21px;--qtb-brand-wordmark-w:98px;--qtb-brand-wordmark-h:21px}
+  .logo,.studio-brand,.coin-brand,.hist-brand,.sidebar-brand,.qtb-brand{gap:7px!important}
+}

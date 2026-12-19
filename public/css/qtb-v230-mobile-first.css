@@ -1,0 +1,123 @@
+/* QTB.AI v2.30 — mobile-first, flatter hierarchy, fewer decorative frames */
+:root{
+  --v230-gutter:clamp(12px,4vw,20px);
+  --v230-radius:18px;
+  --v230-line:rgba(255,255,255,.075);
+  --v230-line-soft:rgba(255,255,255,.045);
+  --v230-surface:rgba(17,20,29,.72);
+  --v230-surface-strong:rgba(14,17,25,.9);
+  --v230-text:#f7f8fb;
+  --v230-muted:#9aa3b4;
+  --v230-accent:#8b5cf6;
+}
+html{background:#07080d}
+body{background:radial-gradient(900px 520px at 50% -180px,rgba(124,58,237,.12),transparent 66%),#07080d;color:var(--v230-text)}
+
+/* One visual frame per task: nested utility cards become sections, not boxes-in-boxes. */
+.panel .panel,.panel .opt-card,.qtb-card .qtb-card,.v60-card .v60-card,
+.studio-side-card,.audio-preview-card,.voice-history-card,.script-cta-card,.cost-spot-card,
+.integrated-bg-card,.qtb-bg-source-card,.qtb-bg-preview-card,.qtb-bg-settings-panel,.qtb-bg-setting-section,
+.download-live-preview,.mini-preview-card,.right-cost-shell,.v60-note,.v60-local-scenes{
+  box-shadow:none!important;
+}
+.panel .panel,.panel .opt-card,.qtb-card .qtb-card,.v60-card .v60-card,
+.studio-side-card,.audio-preview-card,.voice-history-card,.script-cta-card,.cost-spot-card,
+.qtb-bg-source-card,.qtb-bg-preview-card,.qtb-bg-settings-panel,.qtb-bg-setting-section,
+.download-live-preview,.mini-preview-card,.v60-note,.v60-local-scenes{
+  background:transparent!important;border-color:var(--v230-line-soft)!important;
+}
+.panel .panel,.panel .opt-card,.qtb-card .qtb-card,.v60-card .v60-card,
+.qtb-bg-setting-section,.v60-note,.v60-local-scenes{border-left:0!important;border-right:0!important;border-radius:0!important}
+
+/* Primary work surfaces stay obvious but quiet. */
+body.qtb-page-download .qtb-download-workspace,
+body.qtb-page-download .qtb-download-preview,
+body.qtb-page-music .music-card,
+body.qtb-page-music .music-preview,
+body.qtb-page-settings .qtb-settings-shell,
+body.qtb-page-history .qtb-jobs-shell,
+body.qtb-page-video60 .v60-card,
+body.qtb-page-tts .panel,
+body.qtb-page-vietsub .panel{
+  background:linear-gradient(180deg,rgba(17,20,29,.86),rgba(11,13,20,.76))!important;
+  border:1px solid var(--v230-line)!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.18)!important;
+}
+
+/* Home: less marketing-card clutter. */
+body.qtb-page-home .hero-quote-grid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px!important;margin-top:20px!important}
+body.qtb-page-home .hero-quote-card{width:auto!important;min-width:0!important;padding:7px 11px!important;border:0!important;border-radius:999px!important;background:rgba(255,255,255,.045)!important;box-shadow:none!important}
+body.qtb-page-home .hero-quote-card p,body.qtb-page-home .hero-quote-card span{font-size:11px!important;line-height:1.3!important;margin:0!important}
+body.qtb-page-home .model-card{border-color:var(--v230-line-soft)!important;box-shadow:none!important;background:rgba(15,18,27,.62)!important}
+body.qtb-page-home .model-card:hover{border-color:rgba(139,92,246,.25)!important;transform:translateY(-2px)}
+body.qtb-page-home .filter-section{background:transparent!important;border:0!important;box-shadow:none!important}
+body.qtb-page-home .section-label{border-top-color:var(--v230-line-soft)!important}
+
+/* Controls feel like an app, not a desktop form port. */
+button,.btn,[class*="-btn"],input,select,textarea{border-radius:14px}
+input,select,textarea{background:rgba(7,9,15,.72)!important;border-color:rgba(255,255,255,.1)!important}
+input:focus,select:focus,textarea:focus{border-color:rgba(139,92,246,.6)!important;box-shadow:0 0 0 3px rgba(139,92,246,.12)!important}
+button,[role="button"],a{touch-action:manipulation}
+
+/* Large pages render less work off-screen on mobile/low-power devices. */
+.model-card,.panel,.qtb-card,.v60-card,.opt-card,.qtb-settings-section,.qtb-job-item{content-visibility:auto;contain-intrinsic-size:1px 320px}
+
+@media(max-width:768px){
+  :root{--v230-radius:16px}
+  body{background:radial-gradient(620px 340px at 50% -100px,rgba(124,58,237,.11),transparent 70%),#07080d}
+  main,.wrap,.container,.page-shell,.music-shell,.qtb-jobs-shell,.qtb-settings-shell{padding-left:var(--v230-gutter)!important;padding-right:var(--v230-gutter)!important}
+
+  /* Content first: shorter heroes, less empty space. */
+  .studio-hero,body.qtb-page-home .hero,.v60-hero{padding-top:24px!important;padding-bottom:20px!important;min-height:0!important}
+  .studio-hero h1,body.qtb-page-home .hero h1,.v60-hero h1{font-size:clamp(31px,9.5vw,44px)!important;line-height:1.02!important;letter-spacing:-.045em!important}
+  .studio-hero p,body.qtb-page-home .hero-sub,.v60-hero p{font-size:13.5px!important;line-height:1.55!important}
+  body.qtb-page-home .hero-badge{font-size:10px!important;margin-bottom:10px!important}
+  body.qtb-page-home .hero-slogan-row{margin-top:12px!important}
+  body.qtb-page-home .hero-quote-grid{margin-top:14px!important;justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding-bottom:3px}
+  body.qtb-page-home .hero-quote-card{flex:0 0 auto!important}
+
+  /* Main task cards are edge-efficient; nested sections lose extra chrome. */
+  .panel,.qtb-card,.v60-card,.opt-card,.music-card,.music-preview{border-radius:var(--v230-radius)!important;padding:14px!important}
+  .panel .panel,.panel .opt-card,.qtb-card .qtb-card,.v60-card .v60-card,.qtb-bg-setting-section,.v60-note,.v60-local-scenes{padding:13px 0!important;margin-left:0!important;margin-right:0!important}
+  .panel .panel:first-child,.v60-card .v60-card:first-child{padding-top:0!important}
+  .panel .panel:last-child,.v60-card .v60-card:last-child{padding-bottom:0!important}
+
+  /* Home cards become compact horizontal rows where media is secondary. */
+  body.qtb-page-home .model-grid{grid-template-columns:1fr!important;gap:8px!important}
+  body.qtb-page-home .model-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto!important;column-gap:12px!important;padding:10px!important;min-height:118px!important;border-radius:15px!important}
+  body.qtb-page-home .model-card .card-media{grid-row:1/5!important;width:112px!important;height:96px!important;min-height:96px!important;border-radius:12px!important;align-self:center!important}
+  body.qtb-page-home .model-card .card-title,body.qtb-page-home .model-card .card-desc,body.qtb-page-home .model-card .card-meta,body.qtb-page-home .model-card .card-cta{grid-column:2!important}
+  body.qtb-page-home .model-card .card-title{font-size:15px!important;margin:1px 0 2px!important}
+  body.qtb-page-home .model-card .card-desc{font-size:11.5px!important;line-height:1.4!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  body.qtb-page-home .model-card .card-meta{font-size:10.5px!important;margin-top:5px!important}
+  body.qtb-page-home .model-card .card-cta{min-height:38px!important;margin-top:7px!important;width:100%!important}
+  body.qtb-page-home .card-badges-over{display:none!important}
+
+  /* Primary actions are easy to reach; secondary actions become quieter. */
+  .hero-cta-row,.v60-subactions,.qtb-output-actions{gap:8px!important}
+  .hero-cta-row .secondary,.v60-btn:not(.primary):not(.success){background:rgba(255,255,255,.045)!important;box-shadow:none!important}
+
+  /* Preview panes should follow the form, not compete side-by-side. */
+  body.qtb-page-download .qtb-download-preview,
+  body.qtb-page-music .music-preview,
+  body.qtb-page-tts .tts-side,
+  body.qtb-page-vietsub .vietsub-right{position:static!important;top:auto!important}
+
+  /* Tables/lists: cards become clean rows. */
+  body.qtb-page-history .qtb-job-item,body.qtb-page-settings .qtb-settings-section{border-left:0!important;border-right:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+
+  /* Bottom dock less bulky and safe for one-hand use. */
+  .qtb-mobile-dock{left:max(10px,env(safe-area-inset-left))!important;right:max(10px,env(safe-area-inset-right))!important;height:62px!important;border-radius:18px!important;background:rgba(10,12,19,.9)!important}
+  .qtb-mobile-dock a{min-height:50px!important;font-size:8.5px!important}
+  .qtb-mobile-dock a .dock-ico{font-size:17px!important}
+}
+
+@media(max-width:390px){
+  body.qtb-page-home .model-card{grid-template-columns:92px minmax(0,1fr)!important;column-gap:10px!important}
+  body.qtb-page-home .model-card .card-media{width:92px!important;height:88px!important;min-height:88px!important}
+  .panel,.qtb-card,.v60-card,.opt-card{padding:12px!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  body.qtb-page-home .model-card:hover{transform:none!important}
+}

@@ -1,0 +1,3 @@
+import {describe,expect,it} from 'vitest';
+import {commitVersion,createVersionHistory,currentVersion,redoVersion,restoreVersion,undoVersion} from './version-history';
+describe('version history',()=>{it('undoes, redoes and restores immutable snapshots',()=>{let s=createVersionHistory({n:1},'Initial',1);s=commitVersion(s,{n:2},'AI fix','ai-fix',2);s=commitVersion(s,{n:3},'Timeline','timeline-edit',3);s=undoVersion(s);expect(currentVersion(s).data.n).toBe(2);s=redoVersion(s);expect(currentVersion(s).data.n).toBe(3);const initial=s.snapshots[0].id;s=restoreVersion(s,initial,4);expect(currentVersion(s).data.n).toBe(1);expect(currentVersion(s).reason).toBe('restore');});});

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>QTB.AI — Thanh toán &amp; Gói tháng</title>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml"/>
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="css/qtb-redesign-pro.css" rel="stylesheet"/>
+<style>
+:root{
+  --apple-bg:#03040a;
+  --apple-card:rgba(16,18,27,.64);
+  --apple-card-2:rgba(255,255,255,.055);
+  --apple-line:rgba(255,255,255,.12);
+  --apple-line-2:rgba(255,255,255,.18);
+  --apple-text:#f5f7fb;
+  --apple-muted:#9ca7ba;
+  --apple-blue:#2997ff;
+  --apple-cyan:#5ee7ff;
+  --apple-violet:#8b5cf6;
+  --apple-pink:#d946ef;
+  --apple-radius:28px;
+  --apple-shadow:0 34px 120px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+html{background:var(--apple-bg)}
+body.qtb-page-coin{
+  margin:0;
+  min-height:100vh;
+  color:var(--apple-text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(950px 540px at 50% -18%, rgba(255,255,255,.18), transparent 62%),
+    radial-gradient(780px 420px at 12% 16%, rgba(139,92,246,.26), transparent 58%),
+    radial-gradient(660px 360px at 88% 18%, rgba(41,151,255,.18), transparent 54%),
+    radial-gradient(640px 520px at 68% 104%, rgba(217,70,239,.12), transparent 62%),
+    linear-gradient(180deg,#05060d 0%,#02030a 54%,#000 100%) !important;
+  overflow-x:hidden;
+}
+.coin-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.05) 42%,transparent 55% 100%),
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.10),transparent 34%);
+  opacity:.7;
+  z-index:-1;
+}
+.coin-page{width:min(1240px,calc(100% - 32px));margin:0 auto;padding:18px 0 72px;position:relative}
+.coin-price-note{max-width:560px;margin:10px 0 0;color:#bdc8e0;font-size:13px;line-height:1.55}
+.pkg{position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(183,196,228,.18)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(36,40,77,.96),rgba(19,23,48,.98))!important;box-shadow:0 14px 36px rgba(4,8,24,.18)!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+.pkg::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 100% 0,rgba(139,92,246,.17),transparent 55%);pointer-events:none}
+.pkg:hover{transform:translateY(-2px);border-color:rgba(192,171,255,.48)!important;box-shadow:0 18px 42px rgba(5,8,25,.3)!important}
+.pkg.selected{border-color:#b79cff!important;box-shadow:0 0 0 2px rgba(183,156,255,.24),0 18px 48px rgba(83,64,170,.24)!important}
+.pkg .unified-package-title{font-size:clamp(19px,2vw,24px);line-height:1.2;letter-spacing:-.02em;color:#fff}
+.pkg .vnd{font-size:17px;font-weight:850;color:#d9ccff}
+.pkg-benefits{font-size:13px;line-height:1.5;color:#ced5e8}
+@media(prefers-reduced-motion:reduce){.pkg{transition:none!important}.pkg:hover{transform:none}}
+.coin-topbar{
+  position:sticky;top:14px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 14px;border-radius:24px;background:rgba(10,12,18,.72);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 22px 80px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);
+}
+.coin-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}.coin-logo,.q-orb{display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(145deg,#7c3aed 0%,#a855f7 44%,#28d8ff 100%);box-shadow:0 18px 45px rgba(124,58,237,.34),0 0 36px rgba(41,151,255,.20),inset 0 1px 1px rgba(255,255,255,.34)}.coin-logo{width:46px;height:46px;border-radius:16px;font-size:22px;padding:3px}.coin-logo img{display:block;width:100%;height:100%;object-fit:contain}.coin-brand strong{font-size:22px;letter-spacing:-.04em}.coin-brand strong span{background:linear-gradient(90deg,#fff,#8fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}.coin-brand em{font-style:normal;color:#aab4c8;font-size:12px;font-weight:700;display:block;margin-top:1px;letter-spacing:.02em}.coin-nav{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.coin-nav a,.coin-balance-pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);color:#dce5f7;text-decoration:none;font-size:13px;font-weight:800}.coin-nav a:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);transform:translateY(-1px)}.coin-balance-pill{color:#fff}.coin-balance-pill .dot{width:18px;height:18px;border-radius:8px;display:grid;place-items:center;font-size:0;background:rgba(255,255,255,.08) url("/images/star-coin-concept-2.svg") center/90% no-repeat;border:1px solid rgba(255,255,255,.10)}.coin-hero{display:grid;grid-template-columns:1.04fr .96fr;gap:24px;align-items:stretch;margin-top:28px}.hero-card,.glass-card{position:relative;overflow:hidden;border-radius:36px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.13);box-shadow:var(--apple-shadow);backdrop-filter:blur(30px) saturate(145%);-webkit-backdrop-filter:blur(30px) saturate(145%)}.hero-card{min-height:430px;padding:42px 40px}.hero-card::before,.glass-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(480px 220px at 24% 0%,rgba(255,255,255,.18),transparent 68%),linear-gradient(120deg,transparent,rgba(255,255,255,.08),transparent);opacity:.65}.hero-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:8px 12px;border-radius:999px;background:rgba(41,151,255,.10);border:1px solid rgba(94,231,255,.20);color:#c5efff;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}.hero-card h1{position:relative;margin:0;font-size:clamp(48px,7vw,96px);line-height:.96;letter-spacing:-.075em;color:#fff;text-shadow:0 0 58px rgba(255,255,255,.10)}.hero-card h1 span{display:block;background:linear-gradient(90deg,#fff 0%,#c9d7ff 42%,#7dd3fc 68%,#d8b4fe 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-card p{position:relative;margin:18px 0 0;max-width:640px;color:#b6c0d2;font-size:17px;line-height:1.72}.hero-actions{position:relative;display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn-apple{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.13);background:#fff;color:#070a12;text-decoration:none;font-weight:900;box-shadow:0 18px 50px rgba(255,255,255,.12);cursor:pointer}.btn-ghost{background:rgba(255,255,255,.07);color:#fff;box-shadow:none}.hero-orb{position:absolute;right:34px;bottom:28px;width:178px;height:178px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff 0 10%,#e9d5ff 12% 20%,#7c3aed 38%,#22d3ee 78%,#08111f 100%);box-shadow:0 0 70px rgba(41,151,255,.34),0 0 90px rgba(139,92,246,.30),inset 0 2px 7px rgba(255,255,255,.55);display:grid;place-items:center;font-size:96px;font-weight:900;color:white;isolation:isolate}.hero-orb::before{content:"";position:absolute;inset:18px;border-radius:50%;border:1px solid rgba(255,255,255,.20)}.hero-orb::after{content:"";position:absolute;width:230px;height:46px;bottom:-28px;border-radius:50%;background:radial-gradient(ellipse,rgba(41,151,255,.38),rgba(139,92,246,.12) 52%,transparent 72%);filter:blur(4px);z-index:-1}.summary-card{display:grid;gap:14px;padding:22px}.balance-card{padding:26px;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12)}.mini-label{color:#98a4b8;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.balance-value{margin-top:10px;font-size:56px;line-height:1;font-weight:950;letter-spacing:-.06em;background:linear-gradient(90deg,#fff,#7dd3fc,#d8b4fe);-webkit-background-clip:text;background-clip:text;color:transparent}.balance-sub{margin-top:9px;color:#aab4c8;font-weight:700}.feature-row{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:24px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}.feature-row .ic{flex:0 0 42px;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(41,151,255,.10);border:1px solid rgba(94,231,255,.18);color:#c4efff;font-weight:900}.feature-row b{display:block;color:#fff;margin-bottom:4px}.feature-row span{display:block;color:#9ea9bd;font-size:13px;line-height:1.45}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:30px 0 14px}.section-head h2{margin:0;color:#fff;font-size:26px;letter-spacing:-.04em}.section-head p{margin:6px 0 0;color:#9ea9bd}.packages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pkg{position:relative;padding:18px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.11);box-shadow:0 22px 74px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer;transition:.22s ease;min-height:220px;display:flex;flex-direction:column}.pkg:hover{transform:translateY(-3px);border-color:rgba(94,231,255,.28)}.pkg.selected{border-color:rgba(94,231,255,.58);box-shadow:0 26px 88px rgba(41,151,255,.17),0 0 0 1px rgba(139,92,246,.22) inset}.pkg .tag{position:absolute;right:14px;top:14px;padding:6px 9px;border-radius:999px;background:rgba(41,151,255,.14);border:1px solid rgba(94,231,255,.23);font-size:11px;color:#d9f5ff;font-weight:900}.pkg-coin{width:58px;height:58px;border-radius:18px;margin-bottom:20px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(124,58,237,.12),rgba(34,211,238,.12));border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 36px rgba(41,151,255,.12);overflow:hidden}.pkg-Q img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.04)}.pkg h3{margin:0;color:#fff;font-size:28px;letter-spacing:-.04em}.pkg .vnd{color:#aeb7c9;margin-top:5px;font-weight:700}.pkg .bonus{display:inline-flex;align-self:flex-start;margin-top:12px;padding:6px 9px;border-radius:999px;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.20);color:#bbf7d0;font-size:12px;font-weight:850}.pkg button{margin-top:auto;width:100%;height:44px;border:0;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:900;cursor:pointer}.pkg.selected button{background:#fff;color:#070a12}.checkout{display:grid;grid-template-columns:.95fr 1.05fr;gap:16px;margin-top:16px}.pay-card{padding:22px;border-radius:30px}.qr-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}.qr-option{appearance:none;text-align:left;padding:16px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);color:#fff;cursor:pointer;transition:.2s ease;display:grid;gap:5px}.qr-option strong{font-size:18px}.qr-option span{color:#a8b2c5;font-size:12px;font-weight:700}.qr-option.active{background:linear-gradient(145deg,rgba(41,151,255,.22),rgba(139,92,246,.14));border-color:rgba(94,231,255,.42);box-shadow:0 0 40px rgba(41,151,255,.13)}.bank-line{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}.bank-line span{color:#97a3b8}.bank-line b{text-align:right;color:#fff}.bank-line .note-val{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;color:#95e7ff}.qr-preview{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}.qr-frame{position:relative;padding:16px;border-radius:28px;background:#fff;box-shadow:0 24px 70px rgba(255,255,255,.08)}.qr-frame img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:16px}.qr-badge{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:#070a12;color:#fff;border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:900;white-space:nowrap}.qr-copy{display:grid;gap:12px}.copy-box{padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}.copy-box span{display:block;color:#96a1b5;font-size:12px;margin-bottom:5px}.copy-box b{color:#fff}.checkout-note{margin-top:16px;padding:16px;border-radius:22px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.16);color:#c7ffe5;font-size:13px;line-height:1.6}.sticky-cta{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:28px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);box-shadow:var(--apple-shadow)}.sticky-cta p{margin:0;color:#aeb7c9;font-size:13px}.sticky-cta b{color:#fff}.pay-now{height:52px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(90deg,#fff,#dbeafe);color:#070a12;font-size:15px;font-weight:950;box-shadow:0 20px 70px rgba(255,255,255,.14);cursor:pointer}.tool-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.tool-pill{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);color:#dce7f8;font-size:13px;font-weight:850}.tool-pill i{display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:linear-gradient(145deg,#7c3aed,#22d3ee);font-style:normal;color:#fff;font-size:10px;font-weight:950}.mobile-info{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* v52 — QTB Coin black-gold premium logo + cleaner topup copy */
+.coin-logo{
+  background:radial-gradient(circle at 50% 45%,rgba(216,180,99,.18),rgba(0,0,0,.72) 64%) !important;
+  border:1px solid rgba(221,185,98,.26) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 22px rgba(212,166,74,.18),inset 0 1px 0 rgba(255,255,255,.10) !important;
+  overflow:hidden;
+}
+.coin-logo img{border-radius:14px;transform:scale(1.18);filter:drop-shadow(0 6px 12px rgba(0,0,0,.32));}
+.coin-balance-pill .dot{background:rgba(255,255,255,.04) url("/images/star-coin-concept-2.svg") center/150% no-repeat;border-color:rgba(214,179,106,.22);box-shadow:0 0 12px rgba(214,179,106,.16)}
+.hero-orb{
+  width:220px !important;height:220px !important;background:transparent !important;box-shadow:none !important;
+  display:grid;place-items:center;font-size:0 !important;color:transparent !important;right:18px !important;bottom:6px !important;
+}
+.hero-orb img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 52px rgba(0,0,0,.46)) drop-shadow(0 0 32px rgba(214,179,106,.18));}
+.hero-orb::before{display:none !important}.hero-orb::after{background:radial-gradient(ellipse,rgba(212,166,74,.28),rgba(255,255,255,.06) 44%,transparent 72%) !important;bottom:0 !important;}
+.hero-kicker,.qr-option.active{background:linear-gradient(145deg,rgba(214,179,106,.18),rgba(255,255,255,.055)) !important;border-color:rgba(214,179,106,.34) !important;color:#f8e7b8 !important;box-shadow:0 0 42px rgba(214,179,106,.10) !important;}
+.hero-card h1 span,.balance-value{background:linear-gradient(90deg,#fff 0%,#f7e6b3 48%,#c89a3d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.btn-apple{background:linear-gradient(90deg,#fff,#f3d58a) !important;color:#090806 !important;}
+.btn-ghost{background:rgba(255,255,255,.07) !important;color:#fff !important;}
+.tool-pill i,.feature-row .ic{background:linear-gradient(145deg,#0b0b0b,#3a2b11 52%,#d6b36a) !important;border-color:rgba(214,179,106,.24) !important;color:#fff7db !important;}
+.pkg{min-height:188px !important}.pkg-coin{background:rgba(0,0,0,.30) !important;border-color:rgba(214,179,106,.18) !important;box-shadow:0 14px 32px rgba(0,0,0,.26),0 0 24px rgba(214,179,106,.08) !important;}
+.pkg-Q img{transform:scale(1.34) !important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));}
+.pkg .bonus{background:rgba(214,179,106,.10) !important;border-color:rgba(214,179,106,.22) !important;color:#f3d58a !important;}
+.qr-option{min-height:64px;place-items:center;text-align:center;gap:0 !important;}
+.qr-option span{display:none !important;}
+.section-head p{display:none !important;}
+
+/* v53 — cleaner balance-only summary + subtle abstract Q mark */
+.coin-logo,.pkg-coin,.hero-orb{overflow:visible}
+.coin-mark{position:relative;display:block;width:100%;height:100%;border-radius:inherit;background:radial-gradient(circle at 28% 24%,rgba(255,255,255,.22),rgba(255,255,255,.05) 18%,transparent 19%),linear-gradient(145deg,#0b0b0c 0%,#171717 60%,#090909 100%);border:1px solid rgba(214,179,106,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(214,179,106,.12),0 12px 34px rgba(0,0,0,.35),0 0 24px rgba(214,179,106,.10)}
+.coin-mark::before{content:"";position:absolute;inset:18%;border-radius:50%;border:2px solid rgba(229,197,118,.95);box-shadow:0 0 16px rgba(214,179,106,.18)}
+.coin-mark::after{content:"";position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(180deg,#f8e9b9,#d4a44c);box-shadow:0 0 14px rgba(214,179,106,.28)}
+.coin-mark > span,.coin-mark > i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block}
+.coin-mark > span{width:58%;height:14%;border-radius:999px;background:linear-gradient(90deg,transparent 0 8%,#efcf80 8% 92%,transparent 92% 100%);box-shadow:0 0 10px rgba(214,179,106,.14)}
+.coin-mark > i{width:14%;height:58%;border-radius:999px;background:linear-gradient(180deg,transparent 0 8%,#efcf80 8% 92%,transparent 92% 100%);box-shadow:0 0 10px rgba(214,179,106,.14)}
+.coin-logo{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important}
+.coin-logo .coin-mark{border-radius:16px}
+.coin-balance-pill .dot{position:relative;font-size:0;background:linear-gradient(145deg,#0b0b0c,#1b1b1b) !important;border-color:rgba(214,179,106,.30) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 12px rgba(214,179,106,.12) !important}
+.coin-balance-pill .dot::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px solid rgba(229,197,118,.95)}
+.coin-balance-pill .dot::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;transform:translate(-50%,-50%);background:#efcf80}
+.hero-orb{width:188px !important;height:188px !important;background:transparent !important;box-shadow:none !important;right:22px !important;bottom:14px !important;padding:0 !important}
+.hero-orb .coin-mark{border-radius:50%}
+.hero-orb::before{display:none !important}
+.hero-orb::after{background:radial-gradient(ellipse,rgba(212,166,74,.26),rgba(255,255,255,.04) 44%,transparent 72%) !important;bottom:-4px !important}
+.pkg-coin{padding:0 !important;background:transparent !important}
+.pkg-Q .coin-mark{border-radius:18px}
+.summary-card.balance-only{display:block;padding:22px}
+.summary-card.balance-only .balance-card{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:32px 28px}
+.summary-card.balance-only .balance-sub,.summary-card.balance-only .feature-row{display:none !important}
+.summary-card.balance-only .mini-label{margin-bottom:6px}
+.summary-card.balance-only .balance-value{font-size:72px}
+.hero-card p.hero-copy,.section-copy,.checkout-note,.sticky-cta p{display:none !important}
+.sticky-cta{justify-content:flex-end}
+@media(max-width:680px){.summary-card.balance-only .balance-value{font-size:52px}.hero-orb{width:132px !important;height:132px !important}}
+
+
+/* v54 — sync new app-tone Q logo across the web */
+.coin-logo{padding:0 !important;background:transparent !important;border:none !important;box-shadow:none !important;overflow:hidden !important}
+.coin-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(87,96,255,.22)) drop-shadow(0 2px 8px rgba(0,0,0,.24))}
+.coin-balance-pill .dot{background:rgba(255,255,255,.05) url("/images/star-coin-concept-2.svg") center/175% no-repeat !important;border-color:rgba(120,109,255,.22) !important;box-shadow:0 0 14px rgba(110,99,255,.14) !important}
+.coin-balance-pill .dot::before,.coin-balance-pill .dot::after{display:none !important}
+.hero-orb{width:198px !important;height:198px !important;right:18px !important;bottom:10px !important;background:transparent !important;box-shadow:none !important;padding:0 !important;overflow:visible !important}
+.hero-orb img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 40px rgba(35,39,93,.38)) drop-shadow(0 0 30px rgba(114,98,255,.18))}
+.hero-orb::before{display:none !important}
+.hero-orb::after{width:210px !important;height:42px !important;bottom:-3px !important;background:radial-gradient(ellipse,rgba(104,91,255,.24),rgba(190,177,255,.06) 45%,transparent 74%) !important;filter:blur(7px) !important}
+.pkg-coin{background:rgba(255,255,255,.04) !important;border-color:rgba(120,109,255,.16) !important;box-shadow:0 14px 32px rgba(24,28,64,.22),0 0 24px rgba(114,98,255,.08) !important;padding:6px !important;overflow:hidden !important}
+.pkg-Q img{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1.06) !important;filter:drop-shadow(0 8px 14px rgba(22,24,58,.30))}
+.tool-pill i,.feature-row .ic{background:linear-gradient(145deg,#4b44b6,#6b5cff 58%,#a391ff) !important;border-color:rgba(173,162,255,.28) !important;color:#f7f4ff !important}
+.hero-kicker,.qr-option.active{background:linear-gradient(145deg,rgba(92,86,255,.18),rgba(190,177,255,.10)) !important;border-color:rgba(154,143,255,.30) !important;color:#e9e4ff !important;box-shadow:0 0 34px rgba(102,93,255,.10) !important}
+.hero-card h1 span,.balance-value{background:linear-gradient(90deg,#ffffff 0%,#dad4ff 42%,#aeb8ff 70%,#d8b4fe 100%) !important;-webkit-background-clip:text;background-clip:text;color:transparent !important}
+.btn-apple{background:linear-gradient(90deg,#ffffff,#d9dcff) !important;color:#070a12 !important}
+.pkg .bonus{background:rgba(113,97,255,.10) !important;border-color:rgba(155,143,255,.20) !important;color:#dfd8ff !important}
+
+
+/* v55 — softer Apple-like Q presentation */
+.coin-logo img{filter:drop-shadow(0 5px 14px rgba(75,79,146,.16)) drop-shadow(0 1px 5px rgba(0,0,0,.18)) !important}
+.coin-balance-pill .dot{background:rgba(255,255,255,.045) url("/images/star-coin-concept-2.svg") center/160% no-repeat !important;border-color:rgba(146,142,210,.18) !important;box-shadow:0 0 10px rgba(130,124,204,.08) !important}
+.hero-orb{width:188px !important;height:188px !important;right:20px !important;bottom:12px !important}
+.hero-orb img{filter:drop-shadow(0 12px 26px rgba(30,34,72,.26)) drop-shadow(0 0 18px rgba(144,136,232,.10)) !important;opacity:.96}
+.hero-orb::after{width:188px !important;height:34px !important;background:radial-gradient(ellipse,rgba(122,116,206,.18),rgba(208,202,255,.04) 45%,transparent 74%) !important;filter:blur(8px) !important}
+.pkg-coin{background:rgba(255,255,255,.035) !important;border-color:rgba(148,144,210,.12) !important;box-shadow:0 10px 24px rgba(22,26,58,.16),0 0 16px rgba(141,132,228,.05) !important}
+.pkg-Q img{transform:scale(1.03) !important;filter:drop-shadow(0 6px 10px rgba(22,24,58,.18)) !important}
+.hero-kicker,.qr-option.active{background:linear-gradient(145deg,rgba(108,102,192,.15),rgba(190,177,255,.08)) !important;border-color:rgba(163,154,234,.22) !important;color:#ece9ff !important;box-shadow:0 0 24px rgba(118,112,198,.08) !important}
+.btn-apple{box-shadow:0 12px 30px rgba(255,255,255,.08) !important}
+
+
+/* v57 — purple safe-text refresh + intro */
+.hero-card,.glass-card{background:linear-gradient(145deg,rgba(19,18,37,.94),rgba(13,16,31,.86)) !important;border-color:rgba(167,139,250,.18) !important;box-shadow:0 28px 80px rgba(10,14,28,.48),0 0 0 1px rgba(255,255,255,.03) inset !important}
+.hero-card::before,.glass-card::before{background:radial-gradient(520px 240px at 18% 0%,rgba(167,139,250,.16),transparent 70%),radial-gradient(360px 220px at 100% 10%,rgba(34,211,238,.08),transparent 75%),linear-gradient(120deg,transparent,rgba(255,255,255,.04),transparent) !important;opacity:.95 !important}
+.coin-brand strong span{background:none !important;color:#dad5ff !important;-webkit-text-fill-color:initial !important}
+.hero-kicker,.qr-option.active{background:linear-gradient(145deg,rgba(110,98,255,.22),rgba(210,181,255,.10)) !important;border-color:rgba(173,162,255,.30) !important;color:#efeaff !important;box-shadow:0 0 26px rgba(111,102,255,.10) !important}
+.hero-card h1 span,.balance-value{background:none !important;color:#f3f0ff !important;-webkit-text-fill-color:initial !important}
+@supports((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-card h1 span,.balance-value,.coin-brand strong span{background:linear-gradient(90deg,#ffffff 0%,#e9e2ff 38%,#b7b9ff 72%,#dea8ff 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+}
+.hero-card h1{max-width:620px}
+.hero-card p.hero-copy{display:none !important}
+.tool-pill{background:rgba(255,255,255,.055) !important;border-color:rgba(173,162,255,.16) !important;color:#eceaff !important}
+.tool-pill i,.feature-row .ic{background:linear-gradient(145deg,#5b51da,#786cff 58%,#b59afc) !important;color:#fff !important}
+.btn-apple{background:linear-gradient(135deg,#ffffff,#e7ddff) !important;color:#090b15 !important;border-color:rgba(255,255,255,.24) !important;box-shadow:0 14px 40px rgba(255,255,255,.10) !important}
+.btn-ghost{background:rgba(255,255,255,.07) !important;color:#f8f8ff !important}
+.btn-intro{background:linear-gradient(135deg,#7c3aed,#ad8cff) !important;color:#fff !important;border-color:rgba(173,162,255,.35) !important;box-shadow:0 18px 44px rgba(124,58,237,.24) !important}
+.balance-card{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.03)) !important;border-color:rgba(173,162,255,.16) !important}
+.hero-orb img,.pkg-Q img,.coin-logo img{filter:drop-shadow(0 18px 38px rgba(71,58,204,.34)) drop-shadow(0 0 26px rgba(166,139,255,.16)) !important}
+.pkg.selected{border-color:rgba(170,158,255,.48) !important;box-shadow:0 24px 80px rgba(83,76,210,.14),0 0 0 1px rgba(173,162,255,.18) inset !important}
+.pkg .bonus{background:rgba(124,58,237,.12) !important;border-color:rgba(173,162,255,.20) !important;color:#e7deff !important}
+.pay-now{background:linear-gradient(135deg,#ffffff,#e8e0ff) !important}
+.intro-band{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;align-items:center;padding:22px 24px;margin-bottom:26px;overflow:hidden}
+.intro-copy h2{margin:6px 0 10px;color:#fff;font-size:clamp(28px,4vw,42px);letter-spacing:-.05em}
+.intro-copy p{margin:0;color:#b9b5d1;font-size:15px;line-height:1.7;max-width:520px}
+.intro-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.intro-media{position:relative;border:0;padding:0;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,rgba(110,98,255,.18),rgba(12,15,28,.9));cursor:pointer;min-height:260px;box-shadow:0 20px 60px rgba(14,18,35,.45),inset 0 0 0 1px rgba(173,162,255,.18)}
+.intro-media video{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;opacity:.82;filter:saturate(1.1) contrast(1.02)}
+.intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:rgba(8,11,24,.62);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:28px;box-shadow:0 18px 40px rgba(0,0,0,.32)}
+.intro-glow{position:absolute;inset:auto 16px 16px 16px;height:72px;border-radius:999px;background:radial-gradient(ellipse at center,rgba(124,58,237,.34),rgba(34,211,238,.12) 56%,transparent 74%);filter:blur(16px)}
+.intro-modal{position:fixed;inset:0;background:rgba(4,6,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px;z-index:90}
+.intro-modal.open{display:flex}
+.intro-modal-box{position:relative;width:min(100%,960px);border-radius:28px;padding:18px;background:linear-gradient(145deg,rgba(17,20,35,.98),rgba(10,12,24,.96));border:1px solid rgba(173,162,255,.20);box-shadow:0 30px 90px rgba(0,0,0,.48)}
+.intro-modal-box video{display:block;width:100%;max-height:78vh;border-radius:18px;background:#000}
+.intro-close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+
+
+/* v58 — topup header chỉ giữ số dư hiện tại, không nhét intro trong trang nạp */
+.coin-hero.balance-hero-only{grid-template-columns:1fr !important;margin-top:24px !important}
+.balance-hero-only .summary-card{width:100%;min-height:260px;padding:24px !important}
+.balance-hero-only .balance-card{min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px 38px !important}
+.balance-hero-only .balance-value{font-size:clamp(56px,8vw,96px) !important;line-height:.95 !important}
+.hero-card,.intro-band,.intro-modal{display:none !important}
+.section-head{margin-top:26px !important}
+
+@media(max-width:1040px){.coin-hero,.checkout{grid-template-columns:1fr}.packages{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-orb{opacity:.42}.qr-preview{grid-template-columns:1fr}.qr-frame{max-width:240px;margin:0 auto}}
+@media(max-width:680px){.coin-page{width:min(100% - 20px,1240px);padding-top:10px}.coin-topbar{position:relative;top:0;align-items:flex-start;flex-direction:column}.coin-nav a,.coin-balance-pill{height:36px;font-size:12px}.coin-hero{margin-top:14px}.hero-card{padding:28px 22px;min-height:420px}.hero-card h1{font-size:54px}.hero-orb{width:128px;height:128px;font-size:68px;right:20px;bottom:22px}.packages{grid-template-columns:1fr}.checkout{gap:12px}.qr-switch{grid-template-columns:1fr}.sticky-cta{align-items:stretch;flex-direction:column}.pay-now{width:100%}.summary-card{padding:16px}.balance-value{font-size:44px}.section-head{align-items:flex-start;flex-direction:column}.intro-band{grid-template-columns:1fr;padding:18px}.intro-media,.intro-media video{min-height:210px}.intro-modal-box{padding:12px}}
+
+/* v60 — topup đúng yêu cầu: tone tím + đầu trang chỉ còn số dư */
+.coin-page{
+  background:
+    radial-gradient(760px 460px at 12% -6%,rgba(124,58,237,.22),transparent 64%),
+    radial-gradient(640px 420px at 88% 6%,rgba(217,70,239,.10),transparent 58%),
+    linear-gradient(180deg,#050613,#070916 60%,#050611) !important;
+}
+.coin-hero{
+  grid-template-columns:1fr !important;
+  margin-top:22px !important;
+}
+.coin-hero .hero-card{
+  display:none !important;
+}
+.summary-card.balance-only{
+  min-height:280px !important;
+  padding:24px !important;
+  background:linear-gradient(145deg,rgba(28,27,62,.82),rgba(12,15,32,.76)) !important;
+  border:1px solid rgba(196,181,253,.18) !important;
+  box-shadow:0 28px 90px rgba(5,8,24,.42),0 0 0 1px rgba(255,255,255,.03) inset !important;
+}
+.summary-card.balance-only .balance-card{
+  min-height:230px !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025)) !important;
+  border-color:rgba(196,181,253,.16) !important;
+}
+.summary-card.balance-only .mini-label{
+  color:#c4b5fd !important;
+}
+.summary-card.balance-only .balance-value{
+  font-size:clamp(64px,10vw,120px) !important;
+  line-height:.92 !important;
+  background:none !important;
+  color:#f8f5ff !important;
+  -webkit-text-fill-color:initial !important;
+}
+@supports((-webkit-background-clip:text) or (background-clip:text)){
+  .summary-card.balance-only .balance-value{
+    background:linear-gradient(90deg,#fff 0%,#eee8ff 36%,#c4b5fd 68%,#d946ef 100%) !important;
+    -webkit-background-clip:text !important;
+    background-clip:text !important;
+    color:transparent !important;
+    -webkit-text-fill-color:transparent !important;
+  }
+}
+.coin-topbar,.coin-nav a,.coin-balance-pill{
+  background:linear-gradient(135deg,rgba(15,17,38,.86),rgba(19,18,46,.62)) !important;
+  border-color:rgba(196,181,253,.16) !important;
+}
+.coin-balance-pill .dot{
+  background:linear-gradient(145deg,#4c1d95,#7c3aed 55%,#a855f7) !important;
+  border-color:rgba(196,181,253,.24) !important;
+  box-shadow:0 0 18px rgba(124,58,237,.22) !important;
+}
+.coin-logo img,.pkg-Q img{
+  filter:drop-shadow(0 12px 26px rgba(124,58,237,.26)) drop-shadow(0 0 18px rgba(217,70,239,.10)) !important;
+}
+.section-head h2{
+  color:#f7f3ff !important;
+}
+.pkg,.pay-card{
+  background:linear-gradient(145deg,rgba(24,24,55,.78),rgba(11,14,31,.72)) !important;
+  border-color:rgba(196,181,253,.16) !important;
+}
+.pkg.selected,.qr-option.active{
+  background:linear-gradient(145deg,rgba(124,58,237,.22),rgba(34,211,238,.06)) !important;
+  border-color:rgba(196,181,253,.46) !important;
+}
+.btn-apple,.pay-now,.pkg.selected button{
+  background:linear-gradient(135deg,#ffffff 0%,#ede7ff 52%,#d8b4fe 100%) !important;
+  color:#090b15 !important;
+}
+.btn-ghost,.pkg button{
+  background:rgba(124,58,237,.12) !important;
+  color:#f6f2ff !important;
+  border-color:rgba(196,181,253,.18) !important;
+}
+.checkout-note,.sticky-cta p{
+  display:none !important;
+}
+@media(max-width:680px){
+  .summary-card.balance-only{min-height:220px !important}
+  .summary-card.balance-only .balance-card{min-height:180px !important}
+  .summary-card.balance-only .balance-value{font-size:56px !important}
+}
+
+
+/* v63 Q Q text logo override - không phụ thuộc ảnh Q */
+.coin-logo,.pkg-coin,.coin-balance-pill .dot{
+  display:grid !important;
+  place-items:center !important;
+  background:linear-gradient(145deg,#7c3aed,#a855f7 54%,#22d3ee) !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-indent:0 !important;
+  font-weight:950 !important;
+  font-size:18px !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 14px 34px rgba(124,58,237,.24), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.coin-logo{width:46px !important;height:46px !important;border-radius:16px !important}
+.pkg-coin{width:58px !important;height:58px !important;border-radius:18px !important;margin-bottom:20px !important}
+.coin-balance-pill .dot{width:22px !important;height:22px !important;min-width:22px !important;border-radius:9px !important;font-size:12px !important}
+.coin-balance-pill .dot::before{content:"Q" !important;display:block !important;position:static !important;inset:auto !important;transform:none !important;width:auto !important;height:auto !important;border:0 !important;background:none !important;color:#fff !important;font-size:12px !important;font-weight:950 !important}
+.coin-balance-pill .dot::after{display:none !important}
+.coin-logo img,.pkg-Q img{display:none !important}
+
+/* v68 — sáng hơn + gửi ảnh biên lai để admin duyệt */
+.glass-card,.pay-card,.pkg,.feature-row,.balance-card{
+  background:linear-gradient(145deg,rgba(43,36,92,.86),rgba(22,27,58,.80)) !important;
+  border-color:rgba(216,180,254,.28) !important;
+  box-shadow:0 24px 80px rgba(18,10,40,.42),0 0 0 1px rgba(255,255,255,.045) inset !important;
+}
+.pkg:hover,.pay-card:hover{border-color:rgba(236,208,255,.48) !important}
+.bank-line,.copy-box{
+  background:rgba(255,255,255,.075) !important;
+  border:1px solid rgba(216,180,254,.20) !important;
+  border-radius:18px !important;
+}
+.bank-line b,.copy-box b{color:#fff !important}
+.bank-line span,.copy-box span{color:#c9d4f6 !important}
+.proof-submit-card{
+  grid-column:1/-1;
+  padding:22px;
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(49,39,105,.88),rgba(18,24,55,.82)) !important;
+  border:1px solid rgba(216,180,254,.30);
+  box-shadow:0 28px 90px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.04) inset;
+}
+.proof-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.proof-field label{display:block;font-size:12px;color:#d8c7ff;font-weight:900;letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.proof-input{width:100%;height:52px;border-radius:16px;border:1px solid rgba(216,180,254,.26);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font-weight:800;outline:none}
+.proof-input:focus{border-color:rgba(125,211,252,.70);box-shadow:0 0 0 4px rgba(125,211,252,.12)}
+.proof-drop{min-height:152px;border-radius:22px;border:1.5px dashed rgba(216,180,254,.42);background:rgba(255,255,255,.075);display:flex;gap:14px;align-items:center;justify-content:center;text-align:left;padding:18px;cursor:pointer;transition:.2s ease}
+.proof-drop:hover,.proof-drop.dragover{background:rgba(124,58,237,.18);border-color:rgba(125,211,252,.70);transform:translateY(-1px)}
+.proof-drop .proof-ic{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,#a855f7,#22d3ee);display:grid;place-items:center;font-size:26px;box-shadow:0 16px 40px rgba(124,58,237,.28)}
+.proof-drop strong{display:block;color:#fff;font-size:16px;margin-bottom:4px}.proof-drop span{display:block;color:#c7d2fe;font-size:13px;line-height:1.45}.proof-file-name{margin-top:9px;color:#bbf7d0;font-size:13px;font-weight:800}
+.proof-preview{display:none;margin-top:12px;border-radius:18px;max-height:220px;max-width:100%;object-fit:contain;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.18)}
+.proof-preview.show{display:block}
+.proof-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.submit-proof-btn{height:50px;border:0;border-radius:999px;padding:0 22px;background:linear-gradient(135deg,#ffffff,#e9d5ff 50%,#7dd3fc);color:#0b1020;font-weight:950;cursor:pointer;box-shadow:0 18px 44px rgba(216,180,254,.20)}.submit-proof-btn:disabled{opacity:.62;cursor:not-allowed}.proof-login-btn{height:50px;border-radius:999px;padding:0 18px;display:inline-flex;align-items:center;text-decoration:none;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(216,180,254,.22);font-weight:900}.proof-status{min-height:20px;font-size:13px;color:#c7d2fe;font-weight:800}.proof-status.ok{color:#bbf7d0}.proof-status.err{color:#fecaca}
+@media(max-width:780px){.proof-grid{grid-template-columns:1fr}.proof-submit-card{padding:16px;border-radius:24px}.proof-drop{min-height:136px}.proof-actions{align-items:stretch}.submit-proof-btn,.proof-login-btn{width:100%;justify-content:center}}
+
+
+
+/* Star Coin visual override for Coin page */
+:root{--star-coin-url:url("/images/star-coin-concept-2.svg")}
+.coin-logo,.pkg-coin,.coin-balance-pill .dot,.pc-coin-mark,.qr-method-logo,#coinBigImage.q-coin-big{
+  display:inline-grid !important;
+  place-items:center !important;
+  background:rgba(255,255,255,.045) var(--star-coin-url) center/145% no-repeat !important;
+  color:transparent !important;
+  -webkit-text-fill-color:transparent !important;
+  text-indent:-9999px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(216,180,254,.20) !important;
+  box-shadow:0 14px 36px rgba(124,58,237,.25),0 0 22px rgba(34,211,238,.10),inset 0 1px 0 rgba(255,255,255,.14) !important;
+}
+.coin-logo{width:58px !important;height:48px !important;border-radius:18px !important;background-size:152% !important}
+.pkg-coin{width:70px !important;height:58px !important;border-radius:20px !important;margin-bottom:18px !important;background-size:152% !important}
+.coin-balance-pill .dot,.pc-coin-mark,.qr-method-logo{width:30px !important;height:24px !important;min-width:30px !important;border-radius:10px !important;background-size:158% !important;font-size:0 !important}
+.coin-balance-pill .dot::before,.coin-balance-pill .dot::after,.pc-coin-mark::before,.qr-method-logo::before{content:"" !important;display:none !important}
+.coin-logo img,.pkg-Q img{display:none !important}
+.coin-brand strong span{background:linear-gradient(90deg,#ffffff 0%,#f5d0fe 34%,#a78bfa 66%,#67e8f9 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important}
+.glass-card,.pay-card,.pkg,.feature-row,.balance-card{background:linear-gradient(145deg,rgba(48,42,104,.88),rgba(20,25,58,.82)) !important;border-color:rgba(216,180,254,.30) !important}
+.pkg h3,.section-head h2,.bank-line b,.copy-box b{color:#fff !important}
+.pkg .vnd,.section-head p,.bank-line span,.copy-box span,.feature-row span{color:#cdd6f6 !important}
+
+
+/* Compact Star Coin + package alignment */
+.coin-logo{
+  width:46px !important;
+  height:38px !important;
+  min-width:46px !important;
+  flex:0 0 46px !important;
+  border-radius:13px !important;
+  background-position:50% 50% !important;
+  background-size:124% !important;
+  box-shadow:0 10px 24px rgba(124,58,237,.20),0 0 14px rgba(34,211,238,.07),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.pkg-coin{
+  width:50px !important;
+  height:42px !important;
+  min-width:50px !important;
+  flex:0 0 42px !important;
+  margin:0 0 15px !important;
+  align-self:flex-start !important;
+  border-radius:14px !important;
+  background-position:50% 50% !important;
+  background-size:124% !important;
+  box-shadow:0 9px 22px rgba(124,58,237,.18),0 0 13px rgba(34,211,238,.06),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.coin-balance-pill .dot,.pc-coin-mark,.qr-method-logo{
+  width:22px !important;
+  height:18px !important;
+  min-width:22px !important;
+  flex:0 0 22px !important;
+  border-radius:7px !important;
+  background-position:50% 50% !important;
+  background-size:132% !important;
+  box-shadow:0 7px 18px rgba(124,58,237,.18),0 0 12px rgba(34,211,238,.07),inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.coin-brand{gap:10px !important}
+.packages{gap:16px !important;align-items:stretch !important}
+.pkg{
+  min-height:220px !important;
+  padding:20px !important;
+  align-items:flex-start !important;
+}
+.pkg .tag{top:16px !important;right:16px !important}
+.pkg h3{line-height:1.08 !important}
+.pkg button{align-self:stretch !important}
+@media(max-width:680px){
+  .coin-logo{width:42px !important;height:35px !important;min-width:42px !important;flex-basis:42px !important}
+  .pkg-coin{width:46px !important;height:38px !important;min-width:46px !important;flex-basis:38px !important;margin-bottom:13px !important}
+  .pkg{padding:18px !important;min-height:206px !important}
+}
+
+
+
+/* v55 — billing tabs + monthly subscription */
+.billing-tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-top:18px}
+.billing-tab{height:42px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#aeb7c9;font-weight:900;cursor:pointer;transition:.2s ease}
+.billing-tab.active{background:linear-gradient(90deg,#7c3aed,#2563eb,#06b6d4);color:#fff;box-shadow:0 12px 30px rgba(67,56,202,.28)}
+.subscription-status{display:none;margin:18px 0 0;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(6,182,212,.08));border:1px solid rgba(139,92,246,.25)}
+.subscription-status.show{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.subscription-status strong{color:#fff;font-size:15px}.subscription-status span{color:#aeb7c9;font-size:13px}.subscription-status .sub-expiry{color:#8ff3ff;font-weight:800}
+.pkg[data-kind="subscription"]{min-height:250px !important}.pkg[data-kind="subscription"] .pkg-coin{font-size:26px;font-weight:950;color:#e9ddff;background:linear-gradient(145deg,rgba(124,58,237,.18),rgba(34,211,238,.1)) !important}
+.pkg-benefits{display:grid;gap:6px;margin:12px 0 16px;color:#aeb7c9;font-size:12px;line-height:1.4}.pkg-benefits span::before{content:"✓";margin-right:7px;color:#67e8f9;font-weight:900}
+@media(max-width:760px){.billing-tabs{display:flex;width:100%}.billing-tab{flex:1;padding:0 10px}.subscription-status.show{align-items:flex-start}}
+
+/* v2.15.1 — clean Coin topup + precise QTB.AI header alignment */
+.coin-topbar{
+  padding:14px 16px !important;
+  border-radius:22px !important;
+}
+.coin-brand{
+  display:grid !important;
+  grid-template-columns:44px minmax(0,auto) !important;
+  align-items:center !important;
+  column-gap:12px !important;
+  min-height:48px !important;
+  line-height:1 !important;
+}
+.coin-brand .qtb-brand-mark{
+  width:44px !important;
+  height:44px !important;
+  min-width:44px !important;
+  flex-basis:44px !important;
+  align-self:center !important;
+  justify-self:center !important;
+  border-radius:12px !important;
+  background-size:44px 44px !important;
+  background-position:center !important;
+  transform:none !important;
+  margin:0 !important;
+}
+.coin-brand-copy{
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  gap:4px !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.coin-brand-copy strong{
+  display:block !important;
+  font-size:21px !important;
+  line-height:1 !important;
+  letter-spacing:-.035em !important;
+  margin:0 !important;
+}
+.coin-brand-copy em{
+  display:block !important;
+  margin:0 !important;
+  font-size:11.5px !important;
+  line-height:1.15 !important;
+  letter-spacing:.025em !important;
+  color:#9aa7bf !important;
+}
+/* Coin cards are text-first: no decorative coin/star logo. */
+.pkg[data-kind="coin"]{
+  min-height:190px !important;
+  padding-top:22px !important;
+}
+.pkg[data-kind="coin"] .pkg-coin{display:none !important;}
+.pkg[data-kind="coin"] h3{
+  margin-top:0 !important;
+  font-size:29px !important;
+  line-height:1.05 !important;
+}
+/* Balance pill also stays clean: text only, no coin badge. */
+.coin-balance-pill .dot{display:none !important;}
+.coin-balance-pill{gap:0 !important;}
+@media(max-width:680px){
+  .coin-brand{grid-template-columns:40px minmax(0,auto) !important;column-gap:10px !important;}
+  .coin-brand .qtb-brand-mark{width:40px !important;height:40px !important;min-width:40px !important;flex-basis:40px !important;background-size:40px 40px !important;}
+  .coin-brand-copy strong{font-size:19px !important;}
+  .coin-brand-copy em{font-size:10.5px !important;}
+}
+
+/* v2.40 billing center */
+.billing-center{margin-top:16px;padding:18px;border-radius:26px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09)}
+.billing-center-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.billing-center-head h3{margin:0;color:#fff;font-size:18px}.billing-center-head span{color:#8ff3ff;font-size:12px;font-weight:800}
+.quota-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quota-item{padding:13px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}.quota-item b{display:block;color:#fff;font-size:14px}.quota-item span{display:block;margin-top:5px;color:#9ea9bd;font-size:12px}
+.payment-history{margin-top:12px;display:grid;gap:8px}.payment-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}.payment-row b{color:#eef3ff;font-size:13px}.payment-row small{display:block;color:#8f9bb0;margin-top:3px}.payment-status{font-size:11px;font-weight:900;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:#cbd5e1}.payment-status.approved{background:rgba(34,197,94,.10);color:#bbf7d0}.payment-status.pending{background:rgba(250,204,21,.09);color:#fde68a}.payment-status.rejected{background:rgba(248,113,113,.10);color:#fecaca}
+@media(max-width:640px){.quota-grid{grid-template-columns:1fr}.billing-center{padding:14px;border-radius:20px}}
+
+/* v2.41 growth lifecycle */
+.growth-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.growth-chip{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);color:#cbd5e1;font-size:12px}.growth-action{border:1px solid rgba(139,92,246,.28);background:rgba(124,58,237,.10);color:#eee9ff;border-radius:14px;padding:10px 12px;font-weight:850;cursor:pointer}.coupon-box{margin-top:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07)}.coupon-box label{display:block;color:#aeb7c9;font-size:12px;margin-bottom:8px}.coupon-line{display:flex;gap:8px}.coupon-line input{min-width:0;flex:1;border:1px solid rgba(255,255,255,.10);background:rgba(5,7,12,.78);color:#fff;border-radius:13px;padding:12px 13px;outline:none;text-transform:uppercase}.coupon-line button{border:0;border-radius:13px;padding:0 14px;background:#7c3aed;color:#fff;font-weight:850}.coupon-result{margin-top:8px;font-size:12px;color:#9fb0c8}.coupon-result.ok{color:#bbf7d0}.coupon-result.err{color:#fecaca}@media(max-width:640px){.coupon-line{align-items:stretch}.growth-action,.growth-chip{flex:1 1 auto;text-align:center}}
+</style>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<script src="/js/qtb-ui.js"></script>
+<link href="/css/qtb-premium-v2243.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-flat-unified-v863.css?v=8.60.3-ui1" rel="stylesheet"/>
+<link href="/css/qtb-credits-v890.css?v=8.90.0" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-ui-v1021.css?v=10.2.1-ui1" rel="stylesheet"/>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=utility-rail-2"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=utility-rail-2">
+<style>.v128-bank-choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.v128-bank-choices .qr-option{min-height:44px!important;padding:9px 15px!important;border-radius:12px!important}.v128-bank-choices .qr-option strong{font-size:14px}.v128-qr-large{display:inline-block;margin:15px 0 0;color:#c4b5fd;font-size:14px}.v128-qr-note{font-size:13px;line-height:1.5;color:#c7d2fe}.unified-payment .qr-frame{max-width:360px;width:100%;box-sizing:border-box}.unified-payment #qrImage{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}</style>
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-redesign qtb-page-coin qtb-unified" data-qtb-page="coin-topup">
+<div class="coin-page">
+<header class="coin-topbar">
+<a aria-label="QTB.AI trang chính" class="coin-brand" href="/?skipIntro=1">
+<span aria-hidden="true" class="qtb-brand-mark"></span>
+<span class="coin-brand-copy"><strong>QTB.AI</strong><em>AI creator platform</em></span>
+</a>
+<nav aria-label="Điều hướng QTB.AI" class="coin-nav unified-navigation"><details class="unified-menu"><summary>Công cụ</summary><div class="unified-menu-items"><a class="nav-link" href="/download.html">Tải video</a><a class="nav-link" href="/vietsub.html">Vietsub</a><a class="nav-link" href="/tts.html">Giọng đọc AI</a><a class="nav-link" href="/music.html">Audio Studio</a></div></details><a class="nav-link" href="/video60.html">Creator Studio</a><details class="unified-menu"><summary>Workspace</summary><div class="unified-menu-items"><a class="nav-link" href="/workspace.html">Dự án &amp; Team</a><a class="nav-link" href="/content-automation.html">Campaigns</a><a class="nav-link" href="/publish.html">Publish</a><a class="nav-link" href="/analytics.html">Analytics</a><a class="nav-link" href="/collaboration.html">Cộng tác</a><a class="nav-link" href="/marketplace.html">Marketplace</a><a class="nav-link" href="/release-manager.html">LTS / Update</a></div></details><a aria-current="page" href="/coin-topup.html">Gói &amp; Coin</a><a href="/account.html">Tài khoản</a></nav></header>
+<main>
+<section class="coin-hero unified-coin-heading"><div><p class="unified-eyebrow">TÀI KHOẢN</p><h1>Gói &amp; Coin</h1><p>Chọn gói phù hợp với nhu cầu sáng tạo của bạn.</p></div><div class="unified-balance"><span>Số dư hiện tại</span><strong id="balanceVisual">—</strong><a href="/account.html">Quản lý tài khoản →</a></div><span class="coin-balance-pill" hidden=""><span class="dot">Q</span><span id="topBalanceLabel">12,450 Credits</span></span>
+</section><div class="unified-billing-layout"><section aria-label="Chọn gói thanh toán" id="packages">
+<div class="section-head">
+<div>
+<h2 id="packagesTitle">Chọn gói nạp QTB Credits</h2>
+<div aria-label="Loại thanh toán" class="billing-tabs" role="tablist">
+<button class="billing-tab active" data-kind="coin" type="button">Nạp Credits</button>
+<button class="billing-tab" data-kind="subscription" type="button">Gói tháng</button>
+</div>
+<p class="coin-price-note">1 Credit = 100đ giá nạp. Mỗi lượt tạo AI, giọng đọc, nhận dạng và xuất video đều tính Coin theo bảng giá dịch vụ.</p>
+</div>
+</div>
+<div aria-live="polite" class="subscription-status" id="subscriptionStatus"></div>
+<div class="packages" id="packagesGrid"></div>
+<details class="unified-coupon"><summary>Có mã ưu đãi?</summary><div class="coupon-box"><label for="couponCode">Mã ưu đãi</label><div class="coupon-line"><input autocomplete="off" id="couponCode" maxlength="32"/><button id="applyCouponBtn" type="button">Áp dụng</button></div><div class="coupon-result" id="couponResult" role="status"></div></div></details></section>
+<section aria-label="Thanh toán bằng QR" class="checkout" id="checkout">
+<div class="pay-card unified-payment"><h2>Thanh toán</h2><p class="unified-order"><strong id="selectedPack">—</strong><span id="selectedPrice">—</span></p><div class="v128-bank-choices" role="radiogroup" aria-label="Chọn ngân hàng nhận"><button type="button" class="qr-option active" data-qr="agribank" role="radio" aria-checked="true"><strong>Agribank</strong></button><button type="button" class="qr-option" data-qr="techcombank" role="radio" aria-checked="false"><strong>Techcombank</strong></button></div><p class="unified-bank" id="selectedQrName">Agribank · VietQR</p><div class="qr-frame"><img alt="QR thanh toán Agribank" id="qrImage" src="/images/qr-agribank.jpg"/><span id="qrBadge">Agribank</span></div><a id="qrOpenLarge" class="v128-qr-large" href="/images/qr-agribank.jpg" target="_blank" rel="noopener noreferrer">Mở mã QR lớn</a><p class="v128-qr-note">Nhập đúng số tiền của gói và nội dung bên dưới khi chuyển khoản.</p><div class="unified-transfer"><span>Nội dung chuyển khoản</span><strong id="selectedNote">—</strong><button class="pay-now" onclick="copyTransferNote()" type="button">Sao chép nội dung</button></div><details class="unified-bank-details"><summary>Thông tin ngân hàng</summary><dl><dt>Ngân hàng</dt><dd id="selectedBank"></dd><dt>Số tài khoản</dt><dd id="selectedAccount"></dd><dt>Chủ tài khoản</dt><dd id="selectedOwner"></dd></dl></details><p class="checkout-note">Sau khi chuyển khoản, gửi biên lai bên dưới để được đối chiếu và cộng Credits.</p></div><div class="unified-payment-compat" hidden="">
+<div class="qr-preview">
+<div class="qr-frame">
+</div>
+<div class="qr-copy">
+<div class="copy-box"><span>Số tiền cần chuyển</span><b id="copyPrice">50.000đ</b></div>
+<div class="copy-box"><span>Nội dung chuyển khoản</span><b id="copyNote">NAPCOIN80</b></div>
+<div class="copy-box"><span>Gói nhận được</span><b id="copyCoins">80 Credits</b></div>
+</div>
+</div>
+<div class="sticky-cta">
+<div><p>Đang thanh toán bằng <b id="ctaQr">Techcombank</b></p><p>Bạn sẽ nhận <b id="ctaCoins">80 Credits</b></p></div>
+<button class="pay-now" onclick="copyTransferNote()" type="button">Copy nội dung CK</button>
+</div>
+</div>
+<details class="unified-proof"><summary>Đã chuyển khoản? Gửi biên lai</summary><form class="proof-submit-card" enctype="multipart/form-data" id="proofSubmitForm">
+<div class="section-head" style="margin:0 0 14px">
+<div>
+<h2>Gửi ảnh chuyển khoản để admin duyệt</h2>
+<p>Sau khi chuyển khoản xong, chụp màn hình biên lai/bill rồi kéo thả vào đây. Admin sẽ xem ảnh và bấm duyệt QTB Credits.</p>
+</div>
+</div>
+<div class="proof-grid">
+<div class="proof-field">
+<label for="proofTransactionRef">Mã giao dịch hoặc nội dung chuyển khoản</label>
+<input autocomplete="off" class="proof-input" id="proofTransactionRef" placeholder="VD: NAPCOIN80 hoặc mã giao dịch ngân hàng"/>
+<div class="checkout-note" style="display:block !important;margin-top:10px;color:#c7d2fe">Nội dung nên khớp với mã <b id="proofExpectedNote">NAPCOIN80</b> để admin đối chiếu nhanh hơn.</div>
+</div>
+<div>
+<input accept="image/png,image/jpeg,image/webp" hidden="" id="proofFile" type="file"/>
+<div class="proof-drop" id="proofDrop" role="button" tabindex="0">
+<div class="proof-ic">📸</div>
+<div><strong>Kéo ảnh bill vào đây</strong><span>Hoặc bấm để chọn ảnh JPG/PNG/WEBP, tối đa 6MB.</span><div class="proof-file-name" id="proofFileName"></div></div>
+</div>
+<img alt="Xem trước ảnh biên lai" class="proof-preview" id="proofPreview"/>
+</div>
+</div>
+<div class="proof-actions">
+<button class="submit-proof-btn" id="submitProofBtn" type="submit">📤 Gửi yêu cầu duyệt</button>
+<a class="proof-login-btn" href="/auth/google" id="proofLoginBtn" style="display:none">Đăng nhập Gmail để gửi</a>
+<div class="proof-status" id="proofStatus"></div>
+</div>
+</form>
+</details></section>
+</div><details class="unified-insights" open><summary>Bảng giá dịch vụ theo QTB Credits</summary><div class="billing-center" id="servicePricingCenter" style="display:block"><div class="billing-center-head"><h3>Chi phí thực tế theo dịch vụ</h3><span>1 Credit = 100đ · giá có đệm API/hạ tầng</span></div><div class="quota-grid" id="servicePricingGrid"><div class="quota-item"><b>Đang tải bảng giá…</b><span>Giá lấy trực tiếp từ server.</span></div></div></div></details><details class="unified-insights"><summary>Chi phí sử dụng &amp; lịch sử giao dịch</summary><div class="billing-center" hidden="" id="billingCenter">
+<div class="billing-center-head"><h3>Gói &amp; QTB Credits</h3><span id="quotaModeLabel">Theo dõi quota</span></div>
+<div class="quota-grid">
+<div class="quota-item"><b id="quotaVideo">AI video: —</b><span id="quotaVideoSub">—</span></div>
+<div class="quota-item"><b id="quotaTts">TTS: —</b><span id="quotaTtsSub">—</span></div>
+</div>
+<div aria-label="Tổng quan QTB Credits" class="credits-snapshot" id="creditsSnapshot"></div>
+<div class="credits-columns">
+<section class="credits-mini-section"><div class="credits-mini-head"><b>Chi phí theo tính năng</b><span id="creditsBudgetText">Ngân sách: —</span></div><div class="credits-list" id="creditsByFeature"></div></section>
+<section class="credits-mini-section"><div class="credits-mini-head"><b>Project dùng nhiều Credits</b><a href="/workspace.html">Mở Workspace</a></div><div class="credits-list" id="creditsByProject"></div></section>
+</div>
+<section class="credits-mini-section credits-ledger-section"><div class="credits-mini-head"><b>Giao dịch Credits gần đây</b><span>1 Credit = 1 legacy Coin</span></div><div class="credits-list" id="creditsLedger"></div></section>
+<div class="payment-history" id="paymentHistory"></div>
+<div class="growth-row" id="growthRow"></div>
+</div>
+</details></main>
+</div>
+<script>
+let TOPUP_PACKAGES = [
+  { id:'p500', kind:'coin', coins:500, amount:50000, priceLabel:'50.000đ', transferNote:'NAPCOIN500', description:'Nạp 500 QTB Credits.' },
+  { id:'p1000', kind:'coin', coins:1000, amount:100000, priceLabel:'100.000đ', transferNote:'NAPCOIN1000', description:'Nạp 1.000 QTB Credits.' },
+  { id:'p3000', kind:'coin', coins:3000, amount:300000, priceLabel:'300.000đ', transferNote:'NAPCOIN3000', description:'Nạp 3.000 QTB Credits.' },
+  { id:'p5000', kind:'coin', coins:5000, amount:500000, priceLabel:'500.000đ', transferNote:'NAPCOIN5000', description:'Nạp 5.000 QTB Credits.' },
+  { id:'p10000', kind:'coin', coins:10000, amount:1000000, priceLabel:'1.000.000đ', transferNote:'NAPCOIN10000', description:'Nạp 10.000 QTB Credits.' },
+  { id:'m_basic', kind:'subscription', planId:'basic', planName:'Cơ bản', durationDays:30, coins:900, amount:99000, priceLabel:'99.000đ/tháng', transferNote:'GOITHANGBASIC', description:'30 ngày + 900 Credits. Dịch vụ AI trừ Credits theo bảng giá.', benefits:['Dùng 30 ngày','Tặng 900 Credits','Hạn mức 20 AI video/tháng','Hạn mức 150.000 ký tự TTS/tháng','Tải HD'] },
+  { id:'m_creator', kind:'subscription', planId:'creator', planName:'Creator', durationDays:30, coins:1800, amount:199000, priceLabel:'199.000đ/tháng', transferNote:'GOITHANGCREATOR', description:'30 ngày + 1.800 Credits cho creator dùng thường xuyên.', benefits:['Dùng 30 ngày','Tặng 1.800 Credits','Hạn mức 80 AI video/tháng','Hạn mức 600.000 ký tự TTS/tháng','Model premium'], popular:true },
+  { id:'m_pro', kind:'subscription', planId:'pro', planName:'Pro', durationDays:30, coins:2700, amount:299000, priceLabel:'299.000đ/tháng', transferNote:'GOITHANGPRO', description:'30 ngày + 2.700 Credits cho khối lượng xử lý cao.', benefits:['Dùng 30 ngày','Tặng 2.700 Credits','Hạn mức 250 AI video/tháng','Hạn mức 2.000.000 ký tự TTS/tháng','Priority queue + Pro exports'] }
+];
+async function loadServerTopupPackages(){
+  try{
+    const res = await fetch('/api/topup-requests/packages', {headers:{Accept:'application/json'}});
+    const data = await res.json();
+    if(res.ok && data.success && Array.isArray(data.packages) && data.packages.length){ TOPUP_PACKAGES = data.packages; }
+  }catch(err){ console.warn('Không tải được bảng giá từ server, dùng bảng giá dự phòng.', err); }
+}
+const QR_METHODS = {
+  agribank: { label:'Agribank', name:'Agribank · VietQR', bank:'Agribank', account:'8888816429510', owner:'TRAN DUC TRONG', image:'/images/qr-agribank.jpg' },
+  techcombank: { label: 'Techcombank', name: 'Techcombank · VietQR', bank: 'Techcombank', account: '8888851051', owner: 'TRAN DUC TRONG', image: '/images/qr-techcombank.png' }
+};
+let currentUser = null;
+let selectedProofFile = null;
+let activeBillingKind = 'coin';
+let selectedPackage = TOPUP_PACKAGES.find(p=>p.kind === 'coin' && p.popular) || TOPUP_PACKAGES.find(p=>p.kind === 'coin') || TOPUP_PACKAGES[0];
+let selectedQr = 'agribank';
+let activeCouponQuote = null;
+function fmtCoins(n){ return Number(n||0).toLocaleString('vi-VN') + ' Credits'; }
+function fmtBalanceQ(n){ return Number(n||0).toLocaleString('vi-VN') + ' QTB Credits'; }
+function visibleCreditText(value){ return String(value||'').replace(/\bCoin\b/g,'Credits'); }
+async function syncBalanceUI(){
+  const v = document.getElementById('balanceVisual');
+  const top = document.getElementById('topBalanceLabel');
+  try{
+    const me = await (await fetch('/auth/me')).json();
+    currentUser = me.loggedIn ? me.user : null;
+    document.getElementById('proofLoginBtn').style.display = currentUser ? 'none' : 'inline-flex';
+    document.getElementById('submitProofBtn').disabled = !currentUser;
+    if(!currentUser){ if(v) v.textContent='—'; if(top) top.textContent='Chưa đăng nhập'; return; }
+    const profile = await (await fetch('/api/users/' + encodeURIComponent(currentUser.userId) + '/profile')).json();
+    const text = fmtBalanceQ(profile.balance || 0);
+    if(v) v.textContent = text;
+    if(top) top.textContent = text;
+    renderSubscriptionStatus(profile.subscription);
+    loadBillingCenter();
+  }catch(e){ if(v) v.textContent='—'; if(top) top.textContent='—'; }
+}
+
+async function loadServicePricing(){
+  const grid=document.getElementById('servicePricingGrid');
+  if(!grid)return;
+  try{
+    const res=await fetch('/api/ai/pricing',{headers:{Accept:'application/json'}});
+    const data=await res.json();
+    if(!res.ok||!data.success)throw new Error(data.error||'Không tải được bảng giá.');
+    const svc=data.services||{};
+    const img=svc.image?.portrait||[];
+    const byQuality=Object.fromEntries(img.map(x=>[x.quality,x]));
+    const cards=[
+      ['Ảnh AI · Medium',`${Number(byQuality.medium?.coins||0).toLocaleString('vi-VN')} Credits/ảnh`,`Mặc định Creator · 9:16 / 16:9`],
+      ['Ảnh AI · Low / High',`${Number(byQuality.low?.coins||0)} / ${Number(byQuality.high?.coins||0)} Credits`,`Low để nháp · High khi cần chi tiết tối đa`],
+      ['Giọng đọc OpenAI',`${Number(svc.tts?.coins||0)} Credits / 1.000 ký tự`,`Tính theo số ký tự thực tế`],
+      ['Vietsub AI',svc.vietsub?.formula||'—',`Ví dụ 1 phút: ${Number(svc.vietsub?.example1m||0)} Credits`],
+      ['Tải / xử lý video',`480p ${svc.download?.qualityCoins?.['480']||1} · 720p ${svc.download?.qualityCoins?.['720']||2} · 1080p ${svc.download?.qualityCoins?.['1080']||4} · 4K ${svc.download?.qualityCoins?.['2160']||8}`,`Đổi tỉ lệ +${svc.download?.aspectExtra||2} · resize +${svc.download?.resizeExtra||2}`],
+      ['AI B-roll / video',`Theo giá provider × ${Number(svc.aiVideo?.multiplier||1.5).toFixed(1)}`,`Báo giá trước khi tạo, không dùng giá cố định`]
+    ];
+    grid.innerHTML=cards.map(([title,value,sub])=>`<div class="quota-item"><b>${escapeHtml(title)}: ${escapeHtml(value)}</b><span>${escapeHtml(sub)}</span></div>`).join('');
+  }catch(e){grid.innerHTML='<div class="quota-item"><b>Chưa tải được bảng giá</b><span>Hệ thống vẫn dùng bảng giá server khi tạo job.</span></div>';}
+}
+
+async function loadBillingCenter(){
+  const box=document.getElementById('billingCenter');
+  if(!box || !currentUser) return;
+  try{
+    const [billingRes,creditsRes]=await Promise.all([
+      fetch('/api/users/'+encodeURIComponent(currentUser.userId)+'/billing',{headers:{Accept:'application/json'}}),
+      fetch('/api/users/'+encodeURIComponent(currentUser.userId)+'/credits?limit=12',{headers:{Accept:'application/json'}})
+    ]);
+    const data=await billingRes.json(); const credits=await creditsRes.json().catch(()=>({}));
+    if(!billingRes.ok || !data.success) return;
+    box.hidden=false;
+    const q=data.quota||{}, u=q.usage||{}, l=q.limits||{}, r=q.remaining||{};
+    document.getElementById('quotaModeLabel').textContent=q.enforced?'Quota đang áp dụng':'Quota đang theo dõi';
+    document.getElementById('quotaVideo').textContent=`AI video: ${u.aiVideoMonth||0}/${l.aiVideoPerMonth||0}`;
+    document.getElementById('quotaVideoSub').textContent=`Còn ${r.aiVideoPerMonth||0} lượt trong tháng`;
+    document.getElementById('quotaTts').textContent=`TTS: ${(u.ttsCharsMonth||0).toLocaleString('vi-VN')}/${(l.ttsCharsPerMonth||0).toLocaleString('vi-VN')}`;
+    document.getElementById('quotaTtsSub').textContent=`Còn ${(r.ttsCharsPerMonth||0).toLocaleString('vi-VN')} ký tự`;
+    if(creditsRes.ok && credits.success) renderCreditsInsights(credits);
+    const hist=document.getElementById('paymentHistory');
+    const rows=(data.payments||[]).slice(0,5);
+    hist.innerHTML=rows.length?rows.map(x=>`<div class="payment-row"><div><b>${x.packageLabel||x.packageId||'Thanh toán'}</b><small>${Number(x.amount||0).toLocaleString('vi-VN')}đ · ${new Date(x.createdAt).toLocaleString('vi-VN')}</small></div><span class="payment-status ${x.status||''}">${x.status==='approved'?'Đã thanh toán':x.status==='pending'?'Đang chờ':'Từ chối'}</span></div>`).join(''):'<div class="payment-row"><div><b>Chưa có thanh toán</b><small>Lịch sử mua gói/nạp Credits sẽ hiện ở đây.</small></div></div>';
+    renderGrowthLifecycle(data.lifecycle||{}, data.plans||[]);
+  }catch(e){ console.warn('Không tải được billing center',e); }
+}
+function renderCreditsInsights(data){
+  const snap=document.getElementById('creditsSnapshot'); if(!snap) return;
+  const stats=[
+    ['Số dư',Number(data.walletCredits||0),'Credits'],
+    ['Chi phí ròng tháng này',Number((data.netSpentThisMonth ?? data.spentThisMonth) || 0),'Credits'],
+    ['Nạp / thưởng tháng này',Number(data.addedThisMonth||0),'Credits'],
+    ['Đã hoàn tháng này',Number(data.refundedThisMonth||0),'Credits']
+  ];
+  snap.innerHTML=stats.map(x=>`<div class="credits-stat"><span>${x[0]}</span><b>${x[1].toLocaleString('vi-VN')}</b><small>${x[2]}</small></div>`).join('');
+  const budget=document.getElementById('creditsBudgetText');
+  if(budget){ const lim=Number(data.budget?.monthlyLimit||0); budget.textContent=lim>0?`Ngân sách AI: ${Number(data.budgetSpentThisMonth||0).toLocaleString('vi-VN')} / ${lim.toLocaleString('vi-VN')}`:'Ngân sách AI: chưa đặt giới hạn'; }
+  const features=document.getElementById('creditsByFeature');
+  const featureRows=(data.byFeature||[]).slice(0,6);
+  features.innerHTML=featureRows.length?featureRows.map(x=>`<div class="credits-row"><div><b>${visibleCreditText(x.label||x.feature)}</b><small>${Number(x.transactions||0)} giao dịch</small></div><strong>−${Number((x.netCredits ?? x.credits) || 0).toLocaleString('vi-VN')}</strong></div>`).join(''):'<div class="credits-empty">Tháng này chưa phát sinh chi phí.</div>';
+  const projects=document.getElementById('creditsByProject');
+  const projectRows=(data.topProjects||[]).slice(0,6);
+  projects.innerHTML=projectRows.length?projectRows.map(x=>`<div class="credits-row"><div><b>${escapeHtml(x.projectName||x.projectId||'Creator Project')}</b><small>${Number(x.renderCount||0)} render · ${Number(x.transactions||0)} giao dịch</small></div><strong>−${Number((x.netSpentCredits ?? x.spentCredits) || 0).toLocaleString('vi-VN')}</strong></div>`).join(''):'<div class="credits-empty">Chưa có chi phí gắn với project.</div>';
+  const ledger=document.getElementById('creditsLedger');
+  const tx=(data.recent||[]).slice(0,8);
+  ledger.innerHTML=tx.length?tx.map(x=>{const delta=Number(x.delta||0),plus=delta>0;return `<div class="credits-row"><div><b>${escapeHtml(visibleCreditText(x.title||x.featureLabel||'Credits'))}</b><small>${escapeHtml(x.projectId?`Project ${x.projectId} · `:'')}${x.createdAt?new Date(x.createdAt).toLocaleString('vi-VN'):''}</small></div><strong class="${plus?'credit-plus':'credit-minus'}">${plus?'+':'−'}${Math.abs(delta).toLocaleString('vi-VN')}</strong></div>`}).join(''):'<div class="credits-empty">Chưa có giao dịch Credits.</div>';
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderGrowthLifecycle(lifecycle,plans){
+  const row=document.getElementById('growthRow'); if(!row) return;
+  const bits=[];
+  (lifecycle.reminders||[]).forEach(r=>bits.push(`<span class="growth-chip">${r.message}</span>`));
+  if(lifecycle.trialEligible) bits.push(`<button class="growth-action" type="button" onclick="startFreeTrial()">Dùng thử ${lifecycle.trialDays||7} ngày</button>`);
+  if(lifecycle.pendingPlanChange) bits.push(`<span class="growth-chip">Đang chờ ${lifecycle.pendingPlanChange.direction==='upgrade'?'nâng':'hạ'} lên ${lifecycle.pendingPlanChange.targetPlanName}</span>`);
+  if(Array.isArray(plans)&&plans.length>1){ const opts=plans.filter(p=>p.id!=='free').map(p=>`<option value="${p.id}">${p.name}</option>`).join(''); bits.push(`<span class="growth-chip"><select id="planChangeSelect" class="range-select">${opts}</select> <button type="button" class="growth-action" onclick="requestPlanChange()">Yêu cầu đổi gói</button></span>`); }
+  row.innerHTML=bits.join('');
+}
+async function requestPlanChange(){
+  if(!currentUser) return alert('Vui lòng đăng nhập.'); const sel=document.getElementById('planChangeSelect'); if(!sel) return;
+  try{const res=await fetch('/api/growth/'+encodeURIComponent(currentUser.userId)+'/plan-change',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({planId:sel.value})});const data=await res.json();if(!res.ok||!data.success)throw new Error(data.error||'Không ghi nhận được yêu cầu.');alert(data.pendingPlanChange.direction==='upgrade'?'Đã ghi nhận nâng gói. Hãy chọn gói và thanh toán để kích hoạt.':'Đã ghi nhận hạ gói sau kỳ hiện tại.');loadBillingCenter();}catch(e){alert(e.message);}
+}
+async function startFreeTrial(){
+  if(!currentUser) return alert('Vui lòng đăng nhập.');
+  try{ const res=await fetch('/api/growth/'+encodeURIComponent(currentUser.userId)+'/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}); const data=await res.json(); if(!res.ok||!data.success) throw new Error(data.error||'Không kích hoạt được trial.'); alert('Đã kích hoạt dùng thử.'); await syncBalanceUI(); }catch(e){ alert(e.message); }
+}
+async function applyCoupon(){
+  const out=document.getElementById('couponResult'); const code=(document.getElementById('couponCode').value||'').trim();
+  activeCouponQuote=null; if(!code){ out.textContent='Nhập mã ưu đãi trước nha.'; out.className='coupon-result err'; updateCheckout(); return; }
+  if(!currentUser){ out.textContent='Bạn cần đăng nhập để kiểm tra mã.'; out.className='coupon-result err'; return; }
+  try{ const res=await fetch('/api/growth/'+encodeURIComponent(currentUser.userId)+'/coupon/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,packageId:selectedPackage.id})}); const data=await res.json(); if(!res.ok||!data.success) throw new Error(data.error||'Mã không hợp lệ.'); activeCouponQuote=data; const gifts=[]; if(data.discount) gifts.push('giảm '+Number(data.discount).toLocaleString('vi-VN')+'đ'); if(data.bonusCoins) gifts.push('tặng '+Number(data.bonusCoins).toLocaleString('vi-VN')+' Credits'); if(data.bonusDays) gifts.push('+'+data.bonusDays+' ngày'); out.textContent='✓ '+(data.coupon.label||data.coupon.code)+(gifts.length?' · '+gifts.join(' · '):''); out.className='coupon-result ok'; updateCheckout(); }catch(e){ out.textContent=e.message; out.className='coupon-result err'; updateCheckout(); }
+}
+function packageDisplayName(pkg){
+  return pkg.kind === 'subscription' ? (pkg.planName || 'Gói tháng') : fmtCoins(pkg.coins);
+}
+function renderSubscriptionStatus(sub){
+  const el = document.getElementById('subscriptionStatus');
+  if(!el) return;
+  if(!sub || sub.status !== 'active'){ el.classList.remove('show'); el.innerHTML=''; return; }
+  const exp = sub.endsAt ? new Date(sub.endsAt).toLocaleString('vi-VN') : '—';
+  el.classList.add('show');
+  el.innerHTML = `<div><strong>Gói hiện tại: ${sub.planName || 'Gói tháng'}</strong><br><span>Gia hạn trước hạn sẽ được cộng nối tiếp thời gian.</span></div><div class="sub-expiry">Hết hạn: ${exp}</div>`;
+}
+function renderPackages(){
+  const grid = document.getElementById('packagesGrid');
+  const visible = TOPUP_PACKAGES.filter(p => (p.kind || 'coin') === activeBillingKind);
+  document.getElementById('packagesTitle').textContent = activeBillingKind === 'subscription' ? 'Chọn gói theo tháng' : 'Chọn gói nạp QTB Credits';
+  grid.innerHTML = visible.map((pkg) => `
+    <button type="button" class="pkg ${pkg === selectedPackage ? 'selected' : ''}" data-id="${pkg.id}" data-kind="${pkg.kind || 'coin'}" aria-pressed="${pkg === selectedPackage}">
+      <span class="unified-choice" aria-hidden="true"></span>
+      <span class="unified-package-title">${packageDisplayName(pkg)} ${pkg.popular ? '<span class="tag">Phổ biến</span>' : ''}</span>
+      <span class="vnd">${pkg.priceLabel || Number(pkg.amount||0).toLocaleString('vi-VN')+'đ'}</span>
+      ${pkg.kind === 'subscription' && Array.isArray(pkg.benefits) ? `<span class="pkg-benefits">${pkg.benefits.map(x=>`<span>${visibleCreditText(x)}</span>`).join('')}</span>` : ''}
+    </button>`).join('');
+  grid.querySelectorAll('.pkg').forEach(card => card.addEventListener('click', () => {
+    const id=card.dataset.id;
+    selectPackage(TOPUP_PACKAGES.find(p=>p.id===id));
+    Array.from(grid.querySelectorAll('.pkg')).find(el=>el.dataset.id===id)?.focus({preventScroll:true});
+  }));
+}
+function switchBillingKind(kind){
+  activeBillingKind = kind === 'subscription' ? 'subscription' : 'coin';
+  document.querySelectorAll('.billing-tab').forEach(btn=>btn.classList.toggle('active', btn.dataset.kind === activeBillingKind));
+  selectedPackage = TOPUP_PACKAGES.find(p => (p.kind || 'coin') === activeBillingKind && p.popular) || TOPUP_PACKAGES.find(p => (p.kind || 'coin') === activeBillingKind);
+  activeCouponQuote = null;
+  renderPackages();
+  updateCheckout();
+}
+function selectPackage(pkg){
+  selectedPackage = pkg;
+  activeCouponQuote = null;
+  renderPackages();
+  updateCheckout();
+  if (window.matchMedia('(max-width: 760px)').matches) document.getElementById('checkout').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
+}
+function selectQr(id){
+  selectedQr = id;
+  document.querySelectorAll('.qr-option').forEach(btn => {
+    const active = btn.dataset.qr === id;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-checked', active ? 'true' : 'false');
+  });
+  updateCheckout();
+}
+function updateCheckout(){
+  const qr = QR_METHODS[selectedQr];
+  const pkg = selectedPackage;
+  document.getElementById('selectedPack').textContent = pkg.kind === 'subscription' ? `${pkg.planName} · ${pkg.durationDays || 30} ngày` : fmtCoins(pkg.coins);
+  const checkoutAmount = activeCouponQuote && activeCouponQuote.finalAmount != null ? Number(activeCouponQuote.finalAmount) : Number(pkg.amount||0);
+  const checkoutPrice = checkoutAmount.toLocaleString('vi-VN')+'đ';
+  document.getElementById('selectedPrice').textContent = checkoutPrice;
+  document.getElementById('selectedQrName').textContent = qr.name;
+  document.getElementById('selectedBank').textContent = qr.bank;
+  document.getElementById('selectedAccount').textContent = qr.account;
+  document.getElementById('selectedOwner').textContent = qr.owner;
+  document.getElementById('selectedNote').textContent = pkg.transferNote;
+  const exp = document.getElementById('proofExpectedNote'); if(exp) exp.textContent = pkg.transferNote;
+  document.getElementById('copyPrice').textContent = checkoutPrice;
+  document.getElementById('copyNote').textContent = pkg.transferNote;
+  document.getElementById('copyCoins').textContent = pkg.kind === 'subscription' ? `${pkg.durationDays || 30} ngày + ${fmtCoins(pkg.coins || 0)}` : fmtCoins(pkg.coins);
+  document.getElementById('ctaQr').textContent = qr.label;
+  document.getElementById('ctaCoins').textContent = pkg.kind === 'subscription' ? `${pkg.planName} · ${pkg.durationDays || 30} ngày` : fmtCoins(pkg.coins);
+  document.getElementById('qrBadge').textContent = qr.label;
+  const img = document.getElementById('qrImage');
+  img.src = qr.image;
+  img.alt = 'QR thanh toán ' + qr.label;
+  document.getElementById('qrOpenLarge').href = qr.image;
+}
+function copyTransferNote(){
+  const note = selectedPackage.transferNote;
+  navigator.clipboard?.writeText(note).then(() => {
+    const btn = document.querySelector('.pay-now');
+    const old = btn.textContent;
+    btn.textContent = 'Đã copy nội dung CK';
+    setTimeout(() => btn.textContent = old, 1600);
+  }).catch(() => alert('Nội dung CK: ' + note));
+}
+
+function setProofStatus(msg, type){
+  const el = document.getElementById('proofStatus');
+  if(!el) return;
+  el.textContent = msg || '';
+  el.classList.toggle('ok', type === 'ok');
+  el.classList.toggle('err', type === 'err');
+}
+function setProofFile(file){
+  if(!file) return;
+  if(!/^image\/(jpeg|png|webp)$/i.test(file.type || '')){ setProofStatus('Chỉ nhận ảnh JPG, PNG hoặc WEBP.', 'err'); return; }
+  if(file.size > 6 * 1024 * 1024){ setProofStatus('Ảnh quá lớn, tối đa 6MB.', 'err'); return; }
+  selectedProofFile = file;
+  const name = document.getElementById('proofFileName');
+  if(name) name.textContent = 'Đã chọn: ' + file.name;
+  const img = document.getElementById('proofPreview');
+  if(img){ img.src = URL.createObjectURL(file); img.classList.add('show'); }
+  setProofStatus('Ảnh biên lai đã sẵn sàng để gửi.', 'ok');
+}
+function bindProofUpload(){
+  const input = document.getElementById('proofFile');
+  const drop = document.getElementById('proofDrop');
+  if(!input || !drop) return;
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' ') input.click(); });
+  input.addEventListener('change', () => setProofFile(input.files && input.files[0]));
+  ['dragenter','dragover'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.add('dragover'); }));
+  ['dragleave','drop'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.remove('dragover'); }));
+  drop.addEventListener('drop', e => setProofFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]));
+}
+function bindProofSubmit(){
+  const form = document.getElementById('proofSubmitForm');
+  if(!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if(!currentUser){ setProofStatus('Bạn cần đăng nhập Gmail trước khi gửi duyệt.', 'err'); return; }
+    const ref = (document.getElementById('proofTransactionRef').value || '').trim();
+    if(!ref){ setProofStatus('Nhập mã giao dịch hoặc nội dung chuyển khoản trước nha.', 'err'); return; }
+    if(!selectedProofFile){ setProofStatus('Chọn/chụp ảnh biên lai chuyển khoản trước nha.', 'err'); return; }
+    const btn = document.getElementById('submitProofBtn');
+    btn.disabled = true;
+    setProofStatus('Đang gửi ảnh và yêu cầu duyệt...', '');
+    const fd = new FormData();
+    fd.append('userId', currentUser.userId);
+    fd.append('packageId', selectedPackage.id || ('p' + selectedPackage.coins));
+    fd.append('coins', selectedPackage.coins);
+    fd.append('amount', selectedPackage.amount);
+    fd.append('transactionRef', ref);
+    fd.append('note', selectedPackage.transferNote);
+    fd.append('qrMethod', QR_METHODS[selectedQr].label);
+    if(activeCouponQuote && activeCouponQuote.coupon) fd.append('couponCode', activeCouponQuote.coupon.code);
+    fd.append('proof', selectedProofFile);
+    try{
+      const res = await fetch('/api/topup-requests', { method:'POST', body: fd });
+      const data = await res.json();
+      if(!data.success) throw new Error(data.error || 'Không gửi được yêu cầu.');
+      setProofStatus(selectedPackage.kind === 'subscription' ? '✅ Đã gửi yêu cầu mua gói tháng. Sau khi duyệt, 30 ngày sẽ được kích hoạt vào tài khoản.' : '✅ Đã gửi yêu cầu. Admin sẽ xem ảnh và duyệt QTB Credits.', 'ok');
+      document.getElementById('proofTransactionRef').value = '';
+      document.getElementById('proofFile').value = '';
+      selectedProofFile = null;
+    }catch(err){
+      setProofStatus('❌ ' + (err.message || 'Lỗi kết nối server.'), 'err');
+    }finally{
+      btn.disabled = !currentUser;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadServerTopupPackages();
+  await loadServicePricing();
+  selectedPackage = TOPUP_PACKAGES.find(p=>(p.kind||'coin') === activeBillingKind && p.popular) || TOPUP_PACKAGES.find(p=>(p.kind||'coin') === activeBillingKind) || TOPUP_PACKAGES[0];
+  syncBalanceUI();
+  renderPackages();
+  updateCheckout();
+  document.querySelectorAll('.qr-option').forEach(btn => btn.addEventListener('click', () => selectQr(btn.dataset.qr)));
+  document.querySelectorAll('.billing-tab').forEach(btn => btn.addEventListener('click', () => switchBillingKind(btn.dataset.kind)));
+  bindProofUpload();
+  document.getElementById('applyCouponBtn')?.addEventListener('click', applyCoupon);
+  bindProofSubmit();
+});
+</script>
+<script src="/js/qtb-premium.js?v=2.24.3"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>

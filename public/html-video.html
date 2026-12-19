@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b10"><title>HTML → MP4 Studio · QTB.AI</title>
+<link rel="stylesheet" href="/css/qtb-dashboard.css?v=2.36.1"><link rel="stylesheet" href="/css/qtb-brand.css?v=2.24.3"><link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"><link rel="stylesheet" href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1">
+<script defer src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script><script defer src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2"><link rel="stylesheet" href="/css/qtb-html-video.css?v=1.0.16">
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script><script defer src="/js/qtb-eleven-voices-v142.js?v=eleven-catalog-1"></script><script defer src="/js/qtb-html-studio-core.js?v=three-min-1"></script><script defer src="/js/qtb-html-video.js?v=three-min-1"></script><link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-unified" data-qtb-page="html-video"><main class="qtb-page-content htv-page">
+<header class="htv-hero"><h1>HTML → MP4 Studio</h1><p>Dựng từng cảnh, thêm ảnh và chữ rồi xuất video ngay tại đây.</p></header>
+<div class="htv-layout"><section class="htv-panel htv-preview-panel" aria-label="Xem trước video">
+<div class="htv-toolbar"><label>Khung hình <select id="htvRatio"><option>9:16</option><option>16:9</option><option>1:1</option></select></label><label>Thời lượng video <select id="htvTotalPreset"><option value="">Theo cảnh</option><option value="120">2 phút</option><option value="180">3 phút</option></select></label><label><input id="htvMotion" type="checkbox" checked> Hiệu ứng</label></div>
+<div class="htv-preview-stage"><iframe id="htvPreview" title="Xem trước video" sandbox="allow-scripts"></iframe></div>
+<div class="htv-transport"><button id="htvPlay" type="button" aria-label="Phát video">Phát</button><input id="htvSeek" aria-label="Vị trí phát" type="range" min="0" max="6" step="0.01" value="0"><output id="htvTime">0 / 6s</output></div>
+<div id="htvScenes" class="htv-scenes" role="group" aria-label="Các cảnh"></div><button id="htvAdd" type="button">+ Thêm cảnh</button>
+</section>
+<section class="htv-panel htv-form" aria-label="Chỉnh sửa cảnh"><div class="htv-toolbar"><h2 id="htvSceneLabel">Cảnh 1</h2><div class="htv-tools"><button id="htvLeft" aria-label="Đưa cảnh về trước">←</button><button id="htvRight" aria-label="Đưa cảnh về sau">→</button><button id="htvDuplicate">Nhân đôi</button><button id="htvDelete">Xóa</button></div></div>
+<label class="htv-field">Tiêu đề <input id="htvTitle" maxlength="90"></label><label class="htv-field">Nội dung <textarea id="htvCopy" maxlength="300" rows="3"></textarea></label><label class="htv-field">Giọng ElevenLabs cho cảnh <select id="htvVoice"></select></label>
+<label class="htv-field">Lời đọc <textarea id="htvNarration" maxlength="300" rows="2" placeholder="Bỏ trống để đọc nội dung của cảnh"></textarea></label>
+<button type="button" id="htvVoicePreview">Nghe thử</button><audio id="htvVoiceSample" controls hidden></audio><p id="htvVoiceStatus" role="status"></p>
+<div class="htv-grid"><label class="htv-field">Thời lượng (giây)<input id="htvDuration" type="number" min="2" max="180" step="0.5"></label><label class="htv-field">Chuyển động<select id="htvAnimation"><option value="fade">Hiện nhẹ</option><option value="slide">Trượt lên</option><option value="zoom">Thu phóng nhẹ</option><option value="none">Không</option></select></label></div>
+<div class="htv-grid"><label class="htv-field">Bố cục<select id="htvLayout"><option value="title">Ảnh trên, chữ dưới</option><option value="split">Chia ảnh và chữ</option><option value="quote">Trích dẫn</option></select></label><label class="htv-field">Bảng màu<select id="htvStyle"><option value="qtb">Tối hiện đại</option><option value="editorial">Tạp chí sáng</option><option value="electric">Xanh điện</option><option value="warm">Cam ấm</option><option value="custom">Tùy chỉnh</option></select></label></div>
+<div class="htv-grid htv-colors"><label class="htv-field">Nền<input id="htvBackground" type="color"></label><label class="htv-field">Màu nhấn<input id="htvAccent" type="color"></label><label class="htv-field">Màu chữ<input id="htvInk" type="color"></label></div>
+<label class="htv-field">Ảnh cho cảnh này<input id="htvImage" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="htvRemoveImage">Bỏ ảnh</button>
+<details><summary>Nhập bảng màu DESIGN.md</summary><input id="htvDesignFile" type="file" accept=".md,.markdown"><p>Đọc màu nền và màu nhấn cho cảnh đang chọn.</p></details>
+<div class="htv-actions"><button id="htvSave">Lưu dự án</button><label class="htv-file-button" for="htvProject">Mở dự án</label><input id="htvProject" class="htv-hidden" type="file" accept=".json,application/json"><button id="htvDownload">Tải HTML</button><button id="htvExport" class="htv-primary">Xuất MP4</button></div>
+<p id="htvStatus" role="status" aria-live="polite">Tối đa 10 cảnh · 3 phút · MP4 720p, 30 hình/giây.</p><progress id="htvProgress" max="100" value="0" hidden></progress><a id="htvResult" hidden download="studio-video.mp4">Tải video MP4</a>
+</section></div></main></body></html>

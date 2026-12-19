@@ -1,0 +1,5 @@
+
+> qtb-ai@1.0.42 test:pricing
+> node scripts/test-service-pricing-v4.js
+
+✅ Service pricing V4 PASS

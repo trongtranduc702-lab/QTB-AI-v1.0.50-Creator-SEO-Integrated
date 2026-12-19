@@ -1,0 +1,41 @@
+/* Qubi onboarding + job notices, v10.39. Clean tap menu + guide follows the free-roaming mascot. */
+.qubi-guide button,.qubi-guide a{font:650 13px/1.35 system-ui;min-height:42px;padding:9px 13px;border:1px solid #807096;border-radius:12px;color:#f4edff;background:#2a1c3e;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.qubi-guide-launch{display:none!important}
+.qubi-quick-menu{position:fixed;z-index:10022;display:grid;gap:6px;width:154px;padding:7px;box-sizing:border-box;border:1px solid rgba(171,140,220,.58);border-radius:14px;background:rgba(24,17,34,.96);box-shadow:0 14px 38px #0008;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font:650 13px/1.25 system-ui;transition:opacity .14s ease,transform .14s ease}
+.qubi-quick-menu[hidden]{display:none!important}
+.qubi-quick-menu button{min-height:38px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:#f2eaff;font:inherit;text-align:left;cursor:pointer}
+.qubi-quick-menu button:hover,.qubi-quick-menu button:focus-visible{background:rgba(128,86,255,.18);outline:1px solid rgba(183,159,255,.55);outline-offset:-1px}
+.qubi-quick-menu [data-qubi-quick="hide"]{color:#bcb0ca}
+.qubi-guide{position:fixed;z-index:10020;width:min(350px,calc(100vw - 24px));padding:18px;box-sizing:border-box;border:1px solid rgba(171,140,220,.72);border-radius:20px;background:linear-gradient(155deg,rgba(35,25,48,.97),rgba(20,15,28,.98));color:#f4edff;box-shadow:0 18px 54px #0009,0 0 0 1px rgba(154,103,255,.08) inset;font:14px/1.55 system-ui;max-height:min(470px,60dvh);overflow:auto;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .16s ease,transform .16s ease}
+.qubi-guide::after{content:"";position:absolute;width:15px;height:15px;background:#17101f;border:1px solid rgba(171,140,220,.72);transform:rotate(45deg)}
+.qubi-guide[data-side="left"]::after{right:-8px;top:55%;border-left:0;border-bottom:0}
+.qubi-guide[data-side="right"]::after{left:-8px;top:55%;border-right:0;border-top:0}
+.qubi-guide[data-side="top"]::after{bottom:-8px;left:50%;border-left:0;border-top:0}
+.qubi-guide[data-side="bottom"]::after{top:-8px;left:50%;border-right:0;border-bottom:0}
+.qubi-guide[hidden]{display:none!important}.qubi-guide small{color:#c4b5fd;font-weight:800;letter-spacing:.035em}.qubi-guide h2{font-size:19px;line-height:1.28;margin:7px 0}.qubi-guide p{margin:8px 0 14px;color:#ddd3ea}.qubi-guide-actions{display:flex;gap:8px;flex-wrap:wrap}.qubi-guide-actions>a:first-child,.qubi-guide-actions>button:first-child{background:linear-gradient(135deg,#8056ff,#5e38c9);border-color:#a78bfa;color:#fff;box-shadow:0 7px 20px rgba(112,72,230,.24)}.qubi-guide-actions>.qubi-guide-muted,.qubi-guide-actions>button:last-child{background:transparent;border-color:transparent;color:#aa9dbc;padding-inline:8px}.qubi-guide-target{outline:3px solid #a78bfa!important;outline-offset:5px;scroll-margin-block:180px;position:relative;z-index:2}.qubi-guide button:focus-visible,.qubi-guide a:focus-visible{outline:3px solid #ddd0ff;outline-offset:3px}
+.qubi-guide-target::after{pointer-events:none}
+/* Job result cards stay separate from the moving mascot/tour. */
+.qubi-job-toast{position:fixed;left:16px;right:auto;bottom:calc(74px + env(safe-area-inset-bottom));z-index:10010;width:min(340px,calc(100vw - 32px));padding:15px;box-sizing:border-box;border-radius:16px;border:1px solid #9985b9;background:#191321;color:#f4edff;font:14px/1.55 system-ui;box-shadow:0 12px 36px #0008}.qubi-job-toast strong,.qubi-job-toast p{display:block;margin:0 0 8px}.qubi-job-toast a,.qubi-job-toast button{display:inline-flex;align-items:center;min-height:42px;padding:6px 12px;margin-right:8px;background:#34244c;color:#fff;border:1px solid #9985b9;border-radius:9px;font:inherit;cursor:pointer;text-decoration:none}.qubi-job-toast[hidden]{display:none!important}.qubi-guide-open .qubi-job-toast{display:none!important}
+#vsReconnect,#vsJobsLink{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid var(--border2,#807096);border-radius:10px;background:var(--bg,#191321);color:var(--text,#f4edff);font:600 14px/1.4 system-ui;margin-top:8px;text-decoration:none;cursor:pointer}#vsReconnect[hidden]{display:none!important}
+@media(max-width:700px),(pointer:coarse){
+ .qubi-guide{width:min(310px,calc(100vw - 24px));max-height:min(42dvh,360px);padding:14px;border-radius:17px;font-size:13px}
+ .qubi-guide h2{font-size:18px}.qubi-guide p{margin:7px 0 11px}
+ .qubi-guide-actions{gap:6px}.qubi-guide-actions>button,.qubi-guide-actions>a{min-height:42px;flex:1 1 108px;white-space:normal;padding:8px 10px}
+ .qubi-guide-target{scroll-margin-block:120px}
+ .qubi-job-toast{left:12px;right:12px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){.qubi-guide,.qubi-job-toast{width:min(296px,calc(100vw - 20px));padding:12px}.qubi-guide h2{font-size:17px}}
+@media(max-height:540px){.qubi-guide{max-height:36dvh;padding:10px}.qubi-guide h2{font-size:16px}.qubi-guide p{margin:5px 0}}
+@media(prefers-reduced-motion:reduce){.qubi-guide{transition:none!important}}
+
+@media(max-width:700px),(pointer:coarse){.qubi-quick-menu{width:142px;padding:6px}.qubi-quick-menu button{min-height:40px}}
+/* Qubi page companion: readable controls and bounded viewport panels. */
+.qubi-guide button,.qubi-guide a,.qubi-quick-menu button{min-height:44px}
+.qubi-guide{max-height:min(470px,calc(var(--qtb-visual-height,100dvh) - 32px));overscroll-behavior:contain}
+.qubi-guide p{font-size:14px;line-height:1.55}
+@media(max-width:700px){.qubi-guide-actions>button,.qubi-guide-actions>a{min-height:44px}.qubi-guide{max-height:min(44dvh,360px)}}
+
+/* One instruction at a time; primary action first. */
+.qubi-guide h2{text-wrap:balance}.qubi-guide p{font-size:15px;line-height:1.6}
+.qubi-guide-actions>button:first-child,.qubi-guide-actions>a:first-child{flex:1 1 100%}
+@media(max-width:700px){.qubi-guide{padding:14px}.qubi-guide-actions{gap:8px}.qubi-guide-actions>button,.qubi-guide-actions>a{min-height:44px}}

@@ -1,0 +1,24 @@
+
+> qtb-ai@1.0.42 test:threads-projects
+> node --test scripts/test-threads-projects.js
+
+✔ saved projects preserve private media, reject stale revisions and keep assets after invalid saves (15.13079ms)
+✔ partial voice failure retries only missing audio; repeated completed requests are idempotent (95.530517ms)
+✔ OCR saves each completed scene so retries keep edited/completed text (62.625397ms)
+✔ restart preserves cached audio and marks interrupted work as retryable failure (65.260298ms)
+✔ storage and project quotas reject extra data (44.291205ms)
+✔ cancel stops a running provider and preserves the completed scene (46.610081ms)
+✔ HTTP routes require authentication and isolate projects, audio, outputs and jobs (241.336035ms)
+✔ saved project renders a real MP4 using cached speech without another provider call (3491.830907ms)
+✔ per-scene ElevenLabs voices persist, call selected IDs and reuse unchanged scene audio (63.260724ms)
+✔ ElevenLabs without API key fails with clear message and no fake audio (31.07185ms)
+✔ two selected scene voices produce distinct audio segments in a real MP4 (4178.125206ms)
+✔ mixed scene providers fail before any paid request when a required key is missing (35.25375ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8645.864368

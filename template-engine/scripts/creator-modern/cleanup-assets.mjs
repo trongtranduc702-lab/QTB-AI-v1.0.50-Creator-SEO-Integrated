@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {ensureInside} from './lib/infra-common.mjs';
+const apply=process.argv.includes('--apply');const roots=(process.env.QTB_CLEANUP_ROOTS??'media/proxy,media/thumbnails,videos/render/output').split(',').map(x=>path.resolve(x.trim())).filter(Boolean);const days=Math.max(1,Number(process.env.QTB_RETENTION_DAYS??14));const cutoff=Date.now()-days*86400000;let count=0,bytes=0;
+async function walk(root,dir=root){let rows=[];try{rows=await fs.readdir(dir,{withFileTypes:true})}catch{return}for(const row of rows){const p=ensureInside(root,path.join(dir,row.name));if(row.isDirectory()){await walk(root,p);continue}if(!row.isFile())continue;const st=await fs.stat(p);if(st.mtimeMs>=cutoff)continue;count++;bytes+=st.size;console.log(`${apply?'DELETE':'DRY'} ${p}`);if(apply)await fs.unlink(p)}}
+for(const r of roots)await walk(r);console.log(JSON.stringify({apply,days,files:count,bytes},null,2));

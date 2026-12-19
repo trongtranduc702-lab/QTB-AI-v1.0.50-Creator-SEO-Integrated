@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Xác thực quản trị — QTB.AI</title>
+  <link rel="icon" href="/images/qtb-logo.svg">
+  <link rel="stylesheet" href="/css/qtb-declutter-v104.css">
+  <style>
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#262044 0,#10111b 45%,#090b12 100%);color:#eef2ff;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.box{width:min(440px,100%);padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(17,21,34,.96);box-shadow:0 24px 70px rgba(0,0,0,.38)}.mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#7057e8;color:white;font-weight:800}h1{font-size:23px;line-height:1.25;margin:18px 0 7px}p{margin:0 0 20px;color:#aab2c4}.identity{margin:-6px 0 18px;color:#c8c5ff;font-size:14px;overflow-wrap:anywhere}label{display:block;margin:16px 0 7px;font-size:14px;font-weight:650}input,button{width:100%;min-height:48px;border-radius:12px;padding:0 14px;font:inherit}input{border:1px solid #3a4053;background:#0b0f19;color:#fff}input:focus{outline:3px solid rgba(145,127,255,.4);border-color:#9a8aff}button{margin-top:18px;border:0;background:linear-gradient(135deg,#8a5cf6,#6e59d9);color:white;font-weight:750;cursor:pointer}button:disabled{opacity:.65;cursor:wait}.err{min-height:24px;margin-top:12px;color:#ff9eaa;font-size:14px}.back{display:block;margin-top:18px;color:#c5bbff;text-align:center;text-decoration:none}.hint{margin-top:12px;font-size:13px;color:#9aa4b6}form[hidden],section[hidden]{display:none}@media(max-width:480px){.box{padding:24px 20px;border-radius:18px}}
+  </style>
+</head>
+<body class="qtb-consistent" data-qtb-page="admin-login">
+  <main class="box">
+    <div class="mark" aria-hidden="true">Q</div>
+    <h1>Quản trị QTB.AI</h1>
+    <p id="intro">Xác minh quyền quản trị để tiếp tục.</p>
+    <div id="identity" class="identity" hidden></div>
+
+    <form id="google-form" hidden>
+      <label for="second-password">Mật khẩu admin</label>
+      <input id="second-password" type="password" autocomplete="current-password" required>
+      <div class="hint">Đây là mật khẩu bổ sung sau khi xác nhận Gmail quản trị.</div>
+      <button type="submit">Xác minh và vào trang quản trị</button>
+    </form>
+
+    <form id="local-form" hidden>
+      <label for="username">Tài khoản</label>
+      <input id="username" autocomplete="username" required>
+      <label for="local-password">Mật khẩu</label>
+      <input id="local-password" type="password" autocomplete="current-password" required>
+      <button type="submit">Đăng nhập</button>
+    </form>
+    <div class="err" id="error" role="alert" aria-live="polite"></div>
+    <a class="back" href="/">← Về trang chủ</a>
+  </main>
+  <script>
+    (()=>{
+      const googleForm=document.getElementById('google-form');
+      const localForm=document.getElementById('local-form');
+      const error=document.getElementById('error');
+      const intro=document.getElementById('intro');
+      const identity=document.getElementById('identity');
+      async function readJson(response){try{return await response.json()}catch(_){return {}}}
+      async function init(){
+        try{
+          const response=await fetch('/auth/me',{credentials:'same-origin',cache:'no-store'});
+          const state=await readJson(response);
+          if(state.loggedIn&&state.adminAccess){
+            if(state.adminPasswordVerified){location.replace('/admin.html');return}
+            intro.textContent='Gmail quản trị đã được xác nhận. Nhập mật khẩu admin để hoàn tất đăng nhập.';
+            identity.hidden=false;identity.textContent=state.user?.email||'Tài khoản Google quản trị';
+            googleForm.hidden=false;return;
+          }
+        }catch(_){}
+        intro.textContent='Đăng nhập bằng tài khoản quản trị được cấp quyền.';
+        localForm.hidden=false;
+      }
+      googleForm.addEventListener('submit',async event=>{
+        event.preventDefault();error.textContent='';const button=googleForm.querySelector('button');button.disabled=true;
+        try{
+          const response=await fetch('/api/admin/verify-google-password',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('second-password').value})});
+          const data=await readJson(response);
+          if(!response.ok||!data.success){error.textContent=data.error||'Không xác minh được mật khẩu.';return}
+          sessionStorage.setItem('qtb_staff_role',data.role||'admin');sessionStorage.setItem('qtb_staff_username',data.username||'');location.replace('/admin.html');
+        }catch(_){error.textContent='Không kết nối được máy chủ.'}finally{button.disabled=false}
+      });
+      localForm.addEventListener('submit',async event=>{
+        event.preventDefault();error.textContent='';const button=localForm.querySelector('button');button.disabled=true;
+        try{
+          const response=await fetch('/api/admin/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:document.getElementById('username').value.trim(),password:document.getElementById('local-password').value})});
+          const data=await readJson(response);
+          if(!response.ok||!data.success){error.textContent=data.error||'Đăng nhập thất bại.';return}
+          if(data.token)sessionStorage.setItem('qtb_admin_token',data.token);sessionStorage.setItem('qtb_staff_role',data.role||'admin');sessionStorage.setItem('qtb_staff_username',data.username||'');location.replace('/admin.html');
+        }catch(_){error.textContent='Không kết nối được máy chủ.'}finally{button.disabled=false}
+      });
+      init();
+    })();
+  </script>
+</body>
+</html>

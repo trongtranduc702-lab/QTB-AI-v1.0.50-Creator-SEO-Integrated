@@ -1,0 +1,101 @@
+{
+  "_ghi_chu": "Mỗi skill GitHub = 1 video template. Các trường null chỉ điền sau khi đọc README và chạy thử. Chỉ đặt enabled=true khi template đã render thành công trên VPS.",
+  "templates": [
+    {
+      "id": "xilo-opus-video",
+      "name": "Xilo Opus Video",
+      "repo": "https://github.com/Kianzzz/xilo-opus-video",
+      "skill_dir": "xilo-opus-video",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "lemo-opuscar",
+      "name": "Lemo Opuscar",
+      "repo": "https://github.com/lemomo-ai/lemo-opuscar",
+      "skill_dir": "lemo-opuscar",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "mg-styles-15",
+      "name": "MG Styles 15",
+      "repo": "https://github.com/Vincentwei1021/mg-styles-15",
+      "skill_dir": "mg-styles-15",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "dashi-animationstyle",
+      "name": "Dashi AnimationStyle",
+      "repo": "https://github.com/chuspeeism/dashi-animationstyle",
+      "skill_dir": "dashi-animationstyle",
+      "orientation": null,
+      "max_seconds": 60,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "huashu-art-motion",
+      "name": "Huashu Art Motion",
+      "repo": "https://github.com/alchaincyf/huashu-art-motion",
+      "skill_dir": "huashu-art-motion",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "wtt-code-animation",
+      "name": "WTT Code Animation Studio",
+      "repo": "https://github.com/WaterDJiang/Wattter_openSkills",
+      "skill_dir": "wattter-openskills",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "video-shotcraft",
+      "name": "Video Shotcraft",
+      "repo": "https://github.com/Vincentwei1021/video-shotcraft",
+      "skill_dir": "video-shotcraft",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    },
+    {
+      "id": "anything2video",
+      "name": "Archival Doc (anything2video)",
+      "repo": "https://github.com/solplum/anything2video",
+      "skill_dir": "anything2video",
+      "orientation": null,
+      "max_seconds": null,
+      "price_coin": null,
+      "preview": null,
+      "needs": [],
+      "enabled": false
+    }
+  ]
+}

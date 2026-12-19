@@ -1,0 +1,12 @@
+/* QTB.AI v10.36 Visual Consistency Engine */
+.smart-visual-dna{margin:10px 0 12px;padding:10px;border:1px solid rgba(117,135,255,.28);border-radius:14px;background:rgba(93,77,180,.08)}
+.smart-visual-dna-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.smart-visual-dna-head b{font-size:13px}.smart-visual-dna-head span{font-size:11px;opacity:.72}
+.smart-visual-dna-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.smart-visual-dna-grid label{font-size:11px;opacity:.8}.smart-visual-dna-grid select,.smart-visual-dna-grid input{width:100%;margin-top:4px;min-height:34px;border-radius:9px}
+.smart-visual-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.smart-visual-badges span{font-size:10px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.smart-visual-badges .good{border-color:rgba(62,207,142,.35);color:#8debbd}.smart-visual-badges .warn{border-color:rgba(255,190,78,.35);color:#ffd08a}
+.smart-scene-card.visual-locked{outline:1px solid rgba(117,135,255,.35)}
+.smart-scene-actions [data-visual-lock]{margin-left:auto}
+@media(max-width:800px){.smart-visual-dna-grid{grid-template-columns:1fr 1fr}.smart-visual-dna{padding:9px}.smart-visual-dna-head{align-items:flex-start}}
+@media(max-width:460px){.smart-visual-dna-grid{grid-template-columns:1fr}}

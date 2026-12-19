@@ -1,0 +1,14 @@
+public/js/vendor/qtb-motion-3d-deps.mjs provides Three.js and Mediabunny to the 3D Motion Graphics workspace.
+
+Three.js 0.187.0 — MIT. Exact published source:
+https://registry.npmjs.org/three/-/three-0.187.0.tgz
+https://github.com/mrdoob/three.js
+
+Mediabunny 1.66.4 — Mozilla Public License 2.0. Exact published source:
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.4.tgz
+https://github.com/Vanilagy/mediabunny
+
+The bundle exports THREE from 'three', GLTFLoader from 'three/addons/loaders/GLTFLoader.js',
+RoomEnvironment from 'three/addons/environments/RoomEnvironment.js', and
+BufferTarget, CanvasSource, Mp4OutputFormat, Output, canEncodeVideo from 'mediabunny'.
+The upstream packages were bundled with esbuild (ES module, ES2022, minified).

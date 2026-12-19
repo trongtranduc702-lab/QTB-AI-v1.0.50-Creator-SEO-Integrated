@@ -1,0 +1,5 @@
+import {spawn} from 'node:child_process';import path from 'node:path';import fs from 'node:fs/promises';import {ensureInside} from './lib/infra-common.mjs';
+const [inputArg,outputArg]=process.argv.slice(2);if(!inputArg)throw new Error('Usage: npm run media:proxy -- input.mp4 [output.mp4]');
+const mediaRoot=path.resolve(process.env.QTB_MEDIA_ROOT??'media');const input=path.resolve(inputArg);await fs.access(input);const output=ensureInside(mediaRoot,path.resolve(outputArg??path.join(mediaRoot,'proxy',`${path.parse(input).name}.proxy.mp4`)));await fs.mkdir(path.dirname(output),{recursive:true});
+const ffmpeg=process.env.QTB_FFMPEG_BIN||'ffmpeg';const args=['-y','-i',input,'-vf','scale=\'min(1280,iw)\':-2','-c:v','libx264','-preset','veryfast','-crf','24','-movflags','+faststart','-c:a','aac','-b:a','128k',output];
+await new Promise((resolve,reject)=>{const p=spawn(ffmpeg,args,{stdio:'inherit',shell:false});p.once('error',reject);p.once('exit',c=>c===0?resolve():reject(new Error(`ffmpeg exit ${c}`)))});console.log(output);

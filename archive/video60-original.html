@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Creator Studio — QTB.AI</title>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml"/>
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="/css/qtb-dashboard.css" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-creator-integrated.css?v=1.0.23" rel="stylesheet"/>
+<link href="/css/qtb-creator-complete.css?v=1.0.4-template2" rel="stylesheet"/>
+<link href="/css/qtb-creator-suite.css?v=5.00.0" rel="stylesheet"/>
+<link href="/css/qtb-creator-editor-v1000.css?v=10.00.0" rel="stylesheet"/>
+<link href="/css/qtb-creator-easy-edit-v103.css?v=1.0.3" rel="stylesheet"/>
+<link href="/css/qtb-creator-ai-v1000.css?v=10.00.0" rel="stylesheet"/>
+<link href="/css/qtb-scene-director.css?v=5.00.0" rel="stylesheet"/>
+<link href="/css/qtb-smart-scenes-v1034.css?v=10.34.0" rel="stylesheet"/>
+<link href="/css/qtb-smart-assets-v1035.css?v=10.35.0" rel="stylesheet"/>
+<link href="/css/qtb-visual-consistency-v1036.css?v=10.36.0" rel="stylesheet"/>
+<script src="/js/qtb-ui.js"></script>
+<link rel="stylesheet" href="/css/qtb-reference-analysis.css?v=1.0.22"/>
+<style>
+#downloadSyncedSrt[hidden]{display:none!important}
+:root{--v60-line:#2a3347;--v60-panel:#101620;--v60-panel2:#0c121c;--v60-muted:#8e9ab1;--v60-purple:#8b5cf6;--v60-cyan:#22d3ee;--v60-good:#34d399;--v60-warn:#fbbf24;--v60-bad:#fb7185}
+.v60-wrap{max-width:1420px;margin:0 auto;padding-bottom:48px}.v60-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.v60-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(139,92,246,.26);border-radius:999px;background:rgba(139,92,246,.08);color:#c4b5fd;font-size:10px;font-weight:900;letter-spacing:.055em}.v60-hero h1{margin:10px 0 4px}.v60-hero p{max-width:780px}.v60-status-pill{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--v60-line);border-radius:999px;background:#0d131d;color:#b9c3d5;font-size:10px;white-space:nowrap}.v60-status-dot{width:8px;height:8px;border-radius:50%;background:#64748b;box-shadow:0 0 0 4px rgba(100,116,139,.09)}.v60-status-pill.ok .v60-status-dot{background:var(--v60-good);box-shadow:0 0 0 4px rgba(52,211,153,.1)}.v60-status-pill.bad .v60-status-dot{background:var(--v60-bad);box-shadow:0 0 0 4px rgba(251,113,133,.1)}
+.v60-flow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:18px;align-items:start}.v60-card{border:1px solid var(--v60-line);background:linear-gradient(180deg,rgba(17,24,36,.93),rgba(10,15,23,.93));border-radius:18px;padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.12)}.v60-card+.v60-card{margin-top:16px}.v60-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.v60-step{display:flex;gap:10px;align-items:flex-start}.v60-step-no{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,rgba(124,92,255,.34),rgba(34,211,238,.12));border:1px solid rgba(139,92,246,.28);color:#ddd6fe;font-size:10px;font-weight:950;flex:0 0 auto}.v60-card-head b{display:block;color:#eef2ff;font-size:12px}.v60-card-head span{display:block;margin-top:3px;color:var(--v60-muted);font-size:9px;line-height:1.45}.v60-optional{padding:4px 8px;border-radius:999px;border:1px solid #334155;color:#94a3b8;font-size:8px;font-weight:800}
+.v60-upload{position:relative;border:1px dashed #3b4760;border-radius:15px;background:linear-gradient(145deg,rgba(139,92,246,.06),rgba(34,211,238,.025));min-height:128px;display:grid;place-items:center;text-align:center;padding:18px;transition:.18s}.v60-upload:hover,.v60-upload.drag{border-color:#8b5cf6;background:rgba(139,92,246,.09)}.v60-upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.v60-upload-icon{font-size:25px;line-height:1;margin-bottom:7px}.v60-upload strong{display:block;font-size:11px}.v60-upload small{display:block;margin-top:5px;color:var(--v60-muted);font-size:9px}.v60-file{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 11px;border:1px solid #2e384a;border-radius:11px;background:#0b111a}.v60-file.show{display:flex}.v60-file-main{min-width:0;flex:1}.v60-file-name{font-size:10px;font-weight:800;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v60-file-meta{font-size:8px;color:#8490a4;margin-top:2px}.v60-mini-video{width:54px;height:42px;border-radius:8px;object-fit:cover;background:#05080d;border:1px solid #273144}.v60-file button{border:1px solid #334155;background:#121a26;color:#cbd5e1;border-radius:8px;padding:7px 9px;font-size:9px;cursor:pointer}.v60-subactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.v60-btn{border:1px solid #354055;background:#111925;color:#d7deea;border-radius:10px;padding:9px 12px;font-size:9px;font-weight:850;cursor:pointer;transition:.16s}.v60-btn:hover{border-color:#7661d8;color:#fff}.v60-btn.primary{border:0;color:#fff;background:linear-gradient(135deg,#7047df,#7c3aed 55%,#147b9e);box-shadow:0 8px 26px rgba(124,58,237,.22)}.v60-btn.primary:disabled,.v60-btn:disabled{opacity:.48;cursor:not-allowed}.v60-btn.danger{border-color:rgba(251,113,133,.24);color:#fda4af;background:rgba(127,29,29,.09)}.v60-btn.success{border-color:rgba(52,211,153,.25);color:#86efac;background:rgba(6,78,59,.12)}
+.v60-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.v60-check{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #2d3749;border-radius:10px;background:#0d141e;color:#aeb8ca;font-size:9px;cursor:pointer}.v60-check input{accent-color:#8b5cf6}.v60-check:has(input:checked){border-color:rgba(139,92,246,.48);background:rgba(139,92,246,.08);color:#e9e5ff}
+.v60-style-result{display:none;margin-top:12px;border:1px solid rgba(139,92,246,.28);border-radius:14px;background:linear-gradient(145deg,rgba(139,92,246,.09),rgba(34,211,238,.025));padding:13px}.v60-style-result.show{display:block}.v60-style-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.v60-style-title strong{font-size:12px}.v60-style-title em{font-style:normal;font-size:8px;color:#a7f3d0}.v60-style-summary{font-size:9px;line-height:1.55;color:#aeb8cb;margin-top:7px}.v60-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.v60-metric{padding:8px;border:1px solid #303a4d;border-radius:9px;background:rgba(7,11,18,.45)}.v60-metric b{font-size:8px;color:#7f8ba1}.v60-metric span{display:block;margin-top:3px;font-size:9px;color:#edf2f7}
+.v60-tabs{display:flex;gap:7px;flex-wrap:wrap}.v60-style-chip{border:1px solid #303b4d;background:#0d141e;color:#aeb7ca;border-radius:10px;padding:9px 11px;font-size:9px;font-weight:800;cursor:pointer}.v60-style-chip.active{border-color:#8b5cf6;color:#fff;background:linear-gradient(135deg,rgba(124,92,255,.23),rgba(34,211,238,.06));box-shadow:0 0 0 1px rgba(139,92,246,.08) inset}.v60-custom-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.v60-custom-empty{font-size:9px;color:#778399}.v60-control-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v60-field label{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:9px;font-weight:800;color:#cbd5e1}.v60-field select,.v60-field input[type="number"],.v60-field input[type="text"]{width:100%;border:1px solid #313b4d;background:#0b111a;color:#e5e7eb;border-radius:10px;padding:10px 11px;outline:0;font-size:10px}.v60-field select:focus,.v60-field input:focus{border-color:#8b5cf6}.v60-range-row{display:flex;align-items:center;gap:10px}.v60-range-row input[type="range"]{flex:1;accent-color:#8b5cf6}.v60-range-value{min-width:38px;text-align:right;color:#c4b5fd;font-size:10px;font-weight:900}
+.v60-media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.v60-media{position:relative;border:1px solid #2e384b;border-radius:11px;overflow:hidden;background:#0a1018;min-height:88px}.v60-media img,.v60-media video{width:100%;height:82px;object-fit:cover;display:block;background:#05080e}.v60-media-info{padding:7px}.v60-media-info b{display:block;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v60-media-info small{font-size:7px;color:#7f8ba1}.v60-media-remove{position:absolute;right:5px;top:5px;width:24px;height:24px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(8,10,15,.72);color:#fff;cursor:pointer}
+.v60-right{position:static;top:auto;grid-column:1/-1;margin-top:14px}.v60-preview-shell{display:grid;place-items:center;min-height:385px;border:1px solid #293448;border-radius:15px;background:radial-gradient(circle at 50% 10%,rgba(124,92,255,.18),transparent 42%),linear-gradient(180deg,#0a1019,#070a10);overflow:hidden}.v60-preview-frame{position:relative;width:215px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#05070b;border:1px solid #38455d;box-shadow:0 25px 55px rgba(0,0,0,.35);transition:.2s}.v60-preview-frame.r169{width:min(92%,390px);aspect-ratio:16/9;border-radius:14px}.v60-preview-frame.r11{width:270px;aspect-ratio:1;border-radius:16px}.v60-preview-frame.r45{width:235px;aspect-ratio:4/5;border-radius:16px}.v60-preview-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#06080c}.v60-preview-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(150deg,#1b1640,#0e1b2d 55%,#07303a);color:#b8c3d7;font-size:9px;line-height:1.55}.v60-preview-caption{position:absolute;left:9%;right:9%;bottom:11%;text-align:center;pointer-events:none}.v60-preview-caption span{display:inline;padding:4px 6px;border-radius:5px;background:rgba(4,6,10,.74);box-shadow:3px 0 0 rgba(4,6,10,.74),-3px 0 0 rgba(4,6,10,.74);color:white;font-size:12px;font-weight:900;line-height:1.35}.v60-preview-tag{position:absolute;top:9px;left:9px;padding:5px 7px;border-radius:999px;background:rgba(4,6,10,.65);border:1px solid rgba(255,255,255,.1);font-size:7px;color:#dbeafe}.v60-preview-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.v60-preview-meta>div{padding:9px;border:1px solid #2c3648;border-radius:10px;background:#0b111a}.v60-preview-meta b{font-size:8px;color:#77849a}.v60-preview-meta span{display:block;margin-top:3px;font-size:9px;color:#e2e8f0}
+.v60-plan{display:none;margin-top:16px}.v60-plan.show{display:block}.v60-plan-summary{padding:12px;border:1px solid rgba(34,211,238,.18);border-radius:12px;background:rgba(34,211,238,.045);font-size:9px;line-height:1.55;color:#a8bac7}.v60-scene-list{display:grid;gap:9px;margin-top:10px}.v60-scene{border:1px solid #2d384a;border-radius:12px;background:#0b121b;padding:11px}.v60-scene-head{display:flex;align-items:center;gap:8px}.v60-scene-no{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(139,92,246,.13);color:#c4b5fd;font-size:9px;font-weight:950}.v60-scene-time{font-size:9px;font-weight:900;color:#e2e8f0}.v60-scene-effect{margin-left:auto;padding:4px 6px;border-radius:7px;border:1px solid #334155;color:#93c5fd;font-size:7px}.v60-scene-caption{margin-top:7px;font-size:10px;color:#e5e7eb;line-height:1.45}.v60-scene-reason{margin-top:4px;font-size:8px;color:#7f8ba1}.v60-scene-media{display:inline-flex;margin-top:6px;padding:4px 6px;border-radius:7px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.17);font-size:7px;color:#86efac}.v60-scene-editor{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.v60-scene-editor .wide{grid-column:1/-1}.v60-scene-editor label{font-size:7px;color:#7f8ba1}.v60-scene-editor input,.v60-scene-editor select{width:100%;margin-top:4px;border:1px solid #303b4d;background:#080e16;color:#dbe3ef;border-radius:8px;padding:7px 8px;font-size:8px;outline:none}.v60-output{display:none;margin-top:14px;border:1px solid rgba(52,211,153,.25);border-radius:14px;background:rgba(6,78,59,.08);padding:12px}.v60-output.show{display:block}.v60-output video{display:block;width:100%;max-height:460px;border-radius:11px;background:#000}.v60-output-actions{display:flex;gap:8px;margin-top:10px}.v60-progress{display:none;margin-top:10px}.v60-progress.show{display:block}.v60-progress-track{height:7px;border-radius:999px;background:#1c2534;overflow:hidden}.v60-progress-bar{height:100%;width:35%;border-radius:inherit;background:linear-gradient(90deg,#7c3aed,#22d3ee);animation:v60load 1.4s ease-in-out infinite alternate}@keyframes v60load{from{transform:translateX(-80%)}to{transform:translateX(270%)}}.v60-message{min-height:18px;margin-top:9px;font-size:9px;color:#94a3b8;line-height:1.5}.v60-message.err{color:#fda4af}.v60-message.good{color:#86efac}.v60-note{margin-top:10px;padding:10px 11px;border-radius:10px;border:1px solid rgba(139,92,246,.15);background:rgba(139,92,246,.045);font-size:8px;line-height:1.55;color:#8d9aaf}.v60-hidden{display:none!important}
+@media(max-width:1080px){.v60-flow{grid-template-columns:1fr}.v60-right{position:static}.v60-preview-shell{min-height:340px}}@media(max-width:720px){.v60-hero{display:block}.v60-status-pill{display:inline-flex;margin-top:10px}.v60-checks{grid-template-columns:1fr 1fr}.v60-metrics{grid-template-columns:1fr 1fr}.v60-control-grid{grid-template-columns:1fr}.v60-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v60-preview-meta{grid-template-columns:1fr 1fr}}
+
+.v60-creator{padding:16px}.v60-creator-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.v60-creator-top h2{margin:0;font-size:13px}.v60-creator-top p{margin:4px 0 0;color:var(--v60-muted);font-size:9px;line-height:1.5}.v60-draft-actions{display:flex;gap:7px;flex-wrap:wrap}.v60-creator-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:12px}.v60-creator textarea{width:100%;min-height:110px;resize:vertical;border:1px solid #313b4d;background:#0b111a;color:#e5e7eb;border-radius:10px;padding:11px;font-size:10px;line-height:1.55}.v60-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v60-chip-row{display:flex;gap:6px;flex-wrap:wrap}.v60-mini-chip{border:1px solid #303b4d;background:#0d141e;color:#aeb7ca;border-radius:9px;padding:7px 9px;font-size:8px;font-weight:800;cursor:pointer}.v60-mini-chip.active{border-color:#8b5cf6;color:#fff;background:rgba(139,92,246,.12)}.v60-compact-details{margin-top:10px;border:1px solid #2d3749;border-radius:12px;background:#0b1119;overflow:hidden}.v60-compact-details summary{padding:11px 12px;cursor:pointer;color:#d7deea;font-size:10px;font-weight:800;list-style:none}.v60-compact-details summary::-webkit-details-marker{display:none}.v60-compact-body{padding:0 12px 12px}.v60-option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.v60-local-scenes{display:none;margin-top:10px;padding:10px;border:1px solid #2d3749;border-radius:10px;background:#0a1018}.v60-local-scenes.show{display:block}.v60-local-scene{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid #242d3d}.v60-local-scene:last-child{border-bottom:0}.v60-local-scene b{font-size:9px}.v60-local-scene textarea{min-height:48px;padding:7px}.v60-local-scene button{border:0;background:transparent;color:#fb7185;cursor:pointer}.v60-creator-note{margin-top:8px;color:#738095;font-size:8px}.v60-creator-note b{color:#c4b5fd}@media(max-width:800px){.v60-creator-grid,.v60-option-grid{grid-template-columns:1fr}.v60-mini-grid{grid-template-columns:1fr}}
+
+.v60-flow{grid-template-columns:1fr!important}.v60-right{position:static!important;top:auto!important}.v60-section-divider{height:1px;background:#293448;margin:16px 0}.v60-goal-row{margin-bottom:12px;padding:12px;border:1px solid #2c3648;border-radius:12px;background:#0b111a}.v60-render-card{border-color:rgba(124,92,255,.35)}.v60-step-no{box-shadow:none!important}.v60-card{scroll-margin-top:18px}
+.v60-progress-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}.v60-progress-strip span{padding:9px 8px;border:1px solid #2b3445;border-radius:9px;background:#0b111a;color:#8f9aae;font-size:8px;text-align:center}.v60-progress-strip span b{display:block;color:#d9deea;font-size:9px;margin-bottom:2px}@media(max-width:760px){.v60-progress-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.motion-box{margin-bottom:16px;border-color:rgba(200,255,54,.32);background:linear-gradient(145deg,rgba(24,20,13,.96),rgba(10,15,19,.96))}.motion-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.motion-badge{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(200,255,54,.1);border:1px solid rgba(200,255,54,.22);color:#d8ff6b;font-size:8px;font-weight:900}.motion-title{margin:8px 0 3px;font-size:15px}.motion-sub{margin:0;color:#919baa;font-size:9px}.motion-toggle{border:1px solid rgba(200,255,54,.25);background:rgba(200,255,54,.08);color:#d8ff6b;border-radius:10px;padding:9px 11px;font-size:9px;font-weight:850;cursor:pointer}.motion-body{display:none;margin-top:15px;border-top:1px solid #2b332b;padding-top:15px}.motion-body.show{display:block}.motion-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:11px}.motion-box textarea{width:100%;min-height:145px;resize:vertical;border:1px solid #343c43;background:#080d12;color:#eef2f7;border-radius:11px;padding:11px;font-size:10px;line-height:1.55}.motion-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.motion-field label{display:block;margin-bottom:6px;color:#afb7c4;font-size:8px;font-weight:800}.motion-field input,.motion-field select{width:100%;border:1px solid #343c43;background:#080d12;color:#e8edf5;border-radius:9px;padding:9px;font-size:9px}.motion-drop{display:block;margin-top:9px;border:1px dashed #3c473d;border-radius:10px;padding:12px;text-align:center;color:#929caa;font-size:8px;cursor:pointer}.motion-drop input{display:none}.motion-scenes{display:none;margin-top:12px}.motion-scenes.show{display:block}.motion-scene{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:9px 0;border-top:1px solid #28302d}.motion-scene i{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:rgba(200,255,54,.08);color:#d8ff6b;font-style:normal;font-size:8px}.motion-scene input,.motion-scene textarea{min-height:0;margin-bottom:6px}.motion-scene textarea{height:55px}.motion-output{display:none;margin-top:12px}.motion-output.show{display:block}.motion-output video{width:100%;max-height:520px;border-radius:12px;background:#000}.motion-actions{display:flex;gap:8px;margin-top:11px}.motion-msg{min-height:16px;margin-top:8px;color:#8f99a8;font-size:8px}.motion-msg.good{color:#86efac}.motion-msg.err{color:#fda4af}@media(max-width:800px){.motion-grid,.motion-fields{grid-template-columns:1fr}.motion-head{align-items:flex-start;flex-direction:column}}
+.v60-template-contract{display:none;margin:12px 0;padding:13px;border:1px solid rgba(52,211,153,.28);border-radius:13px;background:linear-gradient(145deg,rgba(6,78,59,.12),rgba(15,23,42,.5))}.v60-template-contract.show{display:block}.v60-template-contract-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.v60-template-contract-head b{display:block;font-size:11px;color:#ecfdf5}.v60-template-contract-head span{display:block;margin-top:3px;font-size:8px;color:#94a3b8}.v60-template-contract-head em{padding:5px 7px;border-radius:999px;background:rgba(52,211,153,.1);color:#86efac;font-size:7px;font-style:normal;font-weight:900}.v60-template-contract-grid{display:grid;grid-template-columns:150px 1fr;gap:11px;margin-top:11px}.v60-template-contract-video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#05070b;border:1px solid #344154}.v60-template-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v60-template-fields .wide{grid-column:1/-1}.v60-template-locks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.v60-template-locks span{padding:5px 7px;border:1px solid rgba(52,211,153,.16);border-radius:999px;color:#a7f3d0;font-size:7px}.v60-template-quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px;padding-top:11px;border-top:1px solid rgba(52,211,153,.14)}.v60-template-quick select{border:1px solid #365044;background:#09130f;color:#d1fae5;border-radius:9px;padding:8px;font-size:8px}.v60-template-quick small{color:#86a397;font-size:7px}.v60-template-frame-layer{display:none;position:absolute;inset:0;background:linear-gradient(180deg,#f7f7f5 0%,#eeeeec 68%,#d8d8d6 100%);pointer-events:none}.v60-preview-frame.template-media-showcase{background:#eeeeec}.v60-preview-frame.template-media-showcase .v60-template-frame-layer{display:block}.v60-preview-frame.template-media-showcase .v60-template-rail{position:absolute;inset:0 auto 0 0;width:6.7%;background:linear-gradient(180deg,#d92343 0%,#d92343 72%,#a5112a 100%)}.v60-preview-frame.template-media-showcase .v60-template-header{position:absolute;left:6.7%;right:0;top:0;height:4.4%;background:rgba(255,255,255,.45);border-bottom:1px solid #202020}.v60-preview-frame.template-media-showcase #sourcePreview{inset:4.4% 0 auto 0;width:100%;height:52.4%;z-index:2;border-radius:0;object-fit:cover}.v60-preview-frame.template-media-showcase .v60-preview-empty{inset:4.4% 0 auto 0;height:52.4%;z-index:3;border-radius:0;padding:12px;background:linear-gradient(145deg,#171717,#292929)}.v60-preview-frame.template-media-showcase .v60-preview-caption,.v60-preview-frame.template-media-showcase .v60-preview-tag{display:none}.v60-template-source{position:absolute;z-index:4;left:0;right:0;top:56.8%;height:2.2%;padding:1.1% 2.4%;box-sizing:border-box;background:linear-gradient(90deg,#d92343 0%,#d92343 76%,rgba(255,255,255,.94) 76%);color:#fff;font-size:4px;font-weight:800}.v60-template-date{position:absolute;z-index:4;left:10.7%;top:62.7%;padding:2.2% 2%;background:#d8d8d6;color:#222;font-size:6px;font-weight:900}.v60-template-headline{position:absolute;z-index:4;left:10.7%;right:5%;top:69%;color:#181818;font-size:13px;font-weight:950;line-height:1.12;letter-spacing:-.035em}.v60-preview-frame.template-media-showcase .v60-template-frame-layer{z-index:1}@media(max-width:800px){.v60-template-contract-grid{grid-template-columns:1fr}.v60-template-contract-video{width:130px}.v60-template-fields{grid-template-columns:1fr}}
+.v60-quick-media{cursor:pointer;border:1px dashed #3f6455;background:#0a1812;color:#bbf7d0;border-radius:9px;padding:8px 10px;font-size:8px;font-weight:800}.v60-quick-media input{display:none}.v60-quick-media-name{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#94a3b8;font-size:7px}
+
+/* Design Intelligence pass: clearer hierarchy, warmer creative accents and a visual scene timeline. */
+.qtb-route-video60{--v60-line:rgba(148,163,184,.17);--v60-panel:#0a171c;--v60-panel2:#071217;--v60-muted:#92a4ac;--v60-purple:#14b8a6;--v60-cyan:#48d8c4;--v60-good:#4ade80;--v60-warn:#ff9b45;--v60-bad:#fb7185;background:radial-gradient(circle at 78% -12%,rgba(20,184,166,.16),transparent 34%),radial-gradient(circle at 12% 16%,rgba(255,122,26,.08),transparent 27%),#041014!important}.qtb-route-video60 .v60-wrap{max-width:1460px}.qtb-route-video60 .v60-hero{padding:20px 22px;border:1px solid rgba(72,216,196,.18);border-radius:22px;background:linear-gradient(125deg,rgba(8,31,37,.96),rgba(7,19,24,.92) 58%,rgba(39,24,15,.76));box-shadow:0 24px 70px rgba(0,0,0,.2)}.qtb-route-video60 .v60-kicker{border-color:rgba(72,216,196,.28);background:rgba(20,184,166,.1);color:#7ce8d7}.qtb-route-video60 .v60-hero h1{font-size:30px;letter-spacing:-.035em}.qtb-route-video60 .v60-status-pill{background:rgba(4,16,20,.7)}
+.v60-system-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:11px 13px;border:1px solid rgba(255,155,69,.2);border-radius:14px;background:linear-gradient(90deg,rgba(255,122,26,.08),rgba(20,184,166,.055));color:#9fb0b7;font-size:9px}.v60-system-bar strong{color:#f8fafc}.v60-system-tags{display:flex;gap:6px;flex-wrap:wrap}.v60-system-tags span{padding:5px 8px;border:1px solid rgba(72,216,196,.18);border-radius:999px;background:rgba(4,16,20,.58);color:#b8eee5;font-size:8px;font-weight:800}
+.v60-preview-cost{margin-top:9px;padding:8px 10px;border:1px solid rgba(72,216,196,.15);border-radius:9px;background:rgba(20,184,166,.045);color:#88a0a6;font-size:8px}
+.qtb-route-video60 .v60-progress-strip{gap:8px;counter-reset:studio-step}.qtb-route-video60 .v60-progress-strip span{position:relative;padding:11px 10px 11px 13px;border-color:rgba(148,163,184,.15);background:linear-gradient(145deg,rgba(11,31,37,.95),rgba(6,18,23,.95));text-align:left}.qtb-route-video60 .v60-progress-strip span:after{content:'';position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:999px;background:#263b41}.qtb-route-video60 .v60-progress-strip span:nth-child(-n+2):after{background:#14b8a6}.qtb-route-video60 .v60-progress-strip span:last-child:after{background:#ff7a1a}.qtb-route-video60 .v60-progress-strip span b{color:#dce8eb}
+.qtb-route-video60 .v60-card{border-color:rgba(148,163,184,.15)!important;background:linear-gradient(180deg,rgba(9,25,31,.95),rgba(5,16,21,.95));border-radius:20px}.qtb-route-video60 .v60-step-no{background:linear-gradient(135deg,rgba(20,184,166,.28),rgba(255,122,26,.12));border-color:rgba(72,216,196,.25);color:#a7f3e8}.qtb-route-video60 .v60-btn.primary{background:linear-gradient(135deg,#0f9f91,#14b8a6 56%,#f97316);box-shadow:0 10px 28px rgba(20,184,166,.17)}.qtb-route-video60 .v60-upload:hover,.qtb-route-video60 .v60-upload.drag{border-color:#14b8a6;background:rgba(20,184,166,.08)}.qtb-route-video60 .v60-field select:focus,.qtb-route-video60 .v60-field input:focus{border-color:#14b8a6}.qtb-route-video60 .v60-check input,.qtb-route-video60 .v60-range-row input[type=range]{accent-color:#14b8a6}
+.qtb-route-video60 .v60-plan-summary{border-color:rgba(72,216,196,.24);background:rgba(20,184,166,.055);color:#b7c8cd}.qtb-route-video60 .v60-scene-list{position:relative;gap:12px;padding-left:17px}.qtb-route-video60 .v60-scene-list:before{content:'';position:absolute;left:5px;top:10px;bottom:10px;width:2px;border-radius:999px;background:linear-gradient(#14b8a6,#ff7a1a)}.qtb-route-video60 .v60-scene{position:relative;padding:13px;border-color:rgba(148,163,184,.17);background:linear-gradient(145deg,rgba(10,30,36,.98),rgba(6,18,23,.98));transition:border-color .18s,transform .18s,box-shadow .18s}.qtb-route-video60 .v60-scene:before{content:'';position:absolute;left:-17px;top:24px;width:9px;height:9px;border:2px solid #071217;border-radius:50%;background:#14b8a6;box-shadow:0 0 0 3px rgba(20,184,166,.16)}.qtb-route-video60 .v60-scene.active{border-color:rgba(72,216,196,.5);box-shadow:0 16px 40px rgba(0,0,0,.18);transform:translateX(2px)}.v60-scene-layout{display:grid;grid-template-columns:148px minmax(0,1fr);gap:13px}.v60-scene-main{min-width:0}.qtb-route-video60 .v60-scene-head{cursor:pointer}.qtb-route-video60 .v60-scene-no{background:rgba(20,184,166,.13);color:#83eadc}.qtb-route-video60 .v60-scene-effect{border-color:rgba(255,155,69,.25);background:rgba(255,122,26,.07);color:#fdba74}.v60-scene-duration{padding:4px 6px;border-radius:7px;background:rgba(20,184,166,.09);color:#8be8dc;font-size:7px;font-weight:900}.v60-scene-progress{height:4px;margin:9px 0 3px;border-radius:999px;background:#15282d;overflow:hidden}.v60-scene-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#14b8a6,#ff7a1a)}.qtb-route-video60 .premium-scene-thumb.v60-scene-visual{position:relative;height:100%;min-height:168px;margin:0;border:1px solid rgba(148,163,184,.16);background:radial-gradient(circle at 30% 20%,rgba(20,184,166,.28),transparent 42%),linear-gradient(145deg,#102a31,#071217)}.v60-scene-visual video,.v60-scene-visual img{width:100%;height:100%;min-height:168px;object-fit:cover}.v60-scene-visual-label{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 7px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(3,12,15,.76);backdrop-filter:blur(8px);color:#dbe7e9;font-size:7px;font-weight:850;text-align:center}.v60-scene-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.v60-scene-tools button{border-color:rgba(72,216,196,.17);background:#0a1c21;color:#b9d3d6}.v60-scene-tools button:hover{border-color:#14b8a6;color:#fff}.v60-scene.collapsed .v60-scene-editor{display:none}.v60-scene.collapsed .v60-scene-reason{display:none}.qtb-route-video60 .v60-scene-editor{padding-top:10px;border-top:1px solid rgba(148,163,184,.11)}.qtb-route-video60 .v60-scene-editor input:focus,.qtb-route-video60 .v60-scene-editor select:focus{border-color:#14b8a6}.qtb-route-video60 .v60-progress-bar{background:linear-gradient(90deg,#14b8a6,#ff7a1a)}
+@media(max-width:820px){.v60-system-bar{align-items:flex-start;flex-direction:column}.v60-scene-layout{grid-template-columns:1fr}.qtb-route-video60 .premium-scene-thumb.v60-scene-visual{min-height:120px}.v60-scene-visual video,.v60-scene-visual img{min-height:120px}.qtb-route-video60 .v60-scene-list{padding-left:12px}.qtb-route-video60 .v60-scene:before{left:-12px}}
+</style>
+<link href="/css/qtb-premium-v2243.css?v=2.24.5-design-44" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=2.34.0" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=2.36.0" rel="stylesheet"/>
+<link href="/css/qtb-creator-v310.css?v=3.10.0" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-v500-production.css?v=5.00.0" rel="stylesheet"/>
+<link href="/css/qtb-creator-copilot.css?v=6.30.0" rel="stylesheet"/>
+<link href="/css/qtb-quality-gate.css?v=6.50.0" rel="stylesheet"/>
+<link href="/css/qtb-ai-router-v860.css?v=8.60.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-telemetry-v8.js"></script><link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-studio-minimal.css?v=10.2-ui3" rel="stylesheet"/><script defer="" src="/js/qtb-studio-minimal.js?v=10.2-ui3"></script><link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/><link href="/css/qtb-ui-v1022-creator.css?v=10.2.2-ui1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=1.0.13-touch1"></script>
+<link href="/css/qtb-creator-oneclick-v1040.css?v=10.40.0" rel="stylesheet"/>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<script src="/js/qtb-scene-image-fill.js?v=1.0.9-scene-images1" defer></script>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<script defer src="/js/qtb-camera-motion.js?v=1.0.27"></script>
+<script defer src="/js/qtb-scene-quality.js?v=1.0.25"></script>
+<script defer src="/js/qtb-scene-tools.js?v=1.0.26"></script>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<link rel="stylesheet" href="/css/qtb-creator-upgrade.css?v=1.0.24">
+<script src="/js/qtb-subtitle-cues.js?v=1.0.24"></script><script src="/js/qtb-creator-preflight.js?v=1.0.24"></script>
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-page-video60 qtb-unified" data-qtb-page="video60">
+<main class="qtb-page-content">
+<div class="v60-wrap" data-no-draft>
+<div class="v60-hero">
+<div>
+<h1 class="qtb-clean-title">Creator Studio</h1>
+<p class="qtb-clean-sub">Chọn nội dung, dựng cảnh và xuất video.</p>
+</div>
+<div class="v60-status-pill" id="apiPill"><i class="v60-status-dot"></i><span id="apiText">Đang kiểm tra OpenAI + FFmpeg…</span></div>
+</div>
+<div class="v60-flow">
+<section><div class="v60-card">
+<div class="v60-card-head">
+<div class="v60-step"><span class="v60-step-no">1</span><div><b>Video của bạn</b><span>Chọn video nguồn để bắt đầu.</span></div></div>
+</div>
+<div class="v60-upload" id="sourceDrop">
+<input accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v" aria-label="Chọn video nguồn" id="sourceInput" type="file"/>
+<div><div class="v60-upload-icon">🎬</div><strong>Kéo thả video của bạn vào đây</strong><small>MP4, MOV, MKV, WebM · video dài cũng được</small></div>
+</div>
+<div class="v60-file" id="sourceFile"><video class="v60-mini-video" id="sourceMini" muted=""></video><div class="v60-file-main"><div class="v60-file-name" id="sourceName"></div><div class="v60-file-meta" id="sourceMeta"></div></div><button id="clearSource" type="button">Đổi video</button></div>
+<div class="v60-trim-box" hidden="" id="sourceTrimBox"><div><b>Cắt đoạn trước khi dựng</b><span>Chỉ phần đã chọn sẽ được AI phân tích và đưa vào video.</span></div><div class="v60-trim-fields"><label>Từ (giây)<input id="trimStart" min="0" step="0.1" type="number" value="0"/></label><label>Đến (giây)<input id="trimEnd" min="0.8" step="0.1" type="number" value="0"/></label></div><small id="trimHint">Để trống “Đến” để dùng toàn bộ video.</small></div>
+<div class="v60-subactions"><button class="v60-btn" id="useCurrentVideo" type="button">↻ Dùng video vừa tải ở QTB.AI</button></div>
+</div><div class="v60-card">
+<div class="v60-card-head">
+<div class="v60-step"><span class="v60-step-no">2</span><div><b>Video mẫu / phong cách</b><span>Dùng video mẫu hoặc chọn phong cách có sẵn.</span></div></div>
+<span class="v60-optional">Tùy chọn</span>
+</div>
+<div class="v60-upload" id="refDrop">
+<input accept="video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v" aria-label="Chọn video mẫu" id="refInput" type="file"/>
+<div><div class="v60-upload-icon">🧠</div><strong>Thả video có cách dựng bạn thích</strong><small>Tùy chọn · hỗ trợ video mẫu</small></div>
+</div>
+<div class="v60-file" id="refFile"><video class="v60-mini-video" id="refMini" muted=""></video><div class="v60-file-main"><div class="v60-file-name" id="refName"></div><div class="v60-file-meta" id="refMeta"></div></div><button id="clearRef" type="button">Bỏ mẫu</button></div>
+<div style="margin-top:13px">
+<div class="v60-card-head" style="margin-bottom:9px"><div><b>AI học những gì?</b><span>Chọn các yếu tố cần học.</span></div></div>
+<div class="v60-checks" id="learnChecks">
+<label class="v60-check"><input checked="" data-learn="cuts" type="checkbox"/> Nhịp cắt</label>
+<label class="v60-check"><input checked="" data-learn="captions" type="checkbox"/> Caption</label>
+<label class="v60-check"><input checked="" data-learn="zoom" type="checkbox"/> Zoom</label>
+<label class="v60-check"><input checked="" data-learn="broll" type="checkbox"/> B-roll</label>
+<label class="v60-check"><input checked="" data-learn="transitions" type="checkbox"/> Transition</label>
+<label class="v60-check"><input checked="" data-learn="color" type="checkbox"/> Màu</label>
+<label class="v60-check"><input checked="" data-learn="music" type="checkbox"/> Nhịp nhạc</label>
+<label class="v60-check"><input checked="" data-learn="hook" type="checkbox"/> Hook</label>
+<label class="v60-check"><input checked="" data-learn="cta" type="checkbox"/> CTA</label>
+</div>
+</div>
+<div class="v60-subactions"><button class="v60-btn primary" id="analyzeBtn" type="button">✦ Phân tích phong cách</button><button class="v60-btn" disabled="" id="saveStyleBtn" type="button">＋ Lưu vào “Phong cách của tôi”</button></div>
+<div class="v60-progress" id="styleProgress"><div class="v60-progress-track"><div class="v60-progress-bar"></div></div></div>
+<div class="v60-message" id="styleMsg"></div>
+<div class="v60-style-result" id="styleResult">
+<div class="v60-style-title"><strong id="styleName">Phong cách đã học</strong><em>STYLE PRESET</em></div>
+<div class="v60-style-summary" id="styleSummary"></div>
+<div class="v60-metrics">
+<div class="v60-metric"><b>NHỊP</b><span id="metricPace">—</span></div>
+<div class="v60-metric"><b>HOOK</b><span id="metricHook">—</span></div>
+<div class="v60-metric"><b>CẮT TB</b><span id="metricCut">—</span></div>
+<div class="v60-metric"><b>B-ROLL</b><span id="metricBroll">—</span></div>
+</div>
+</div>
+<section class="qtb-reference" aria-labelledby="referenceHeading">
+<h3 id="referenceHeading">Tách cảnh video mẫu</h3>
+<p>Xem ảnh từng cảnh, thời lượng và nhịp cắt. Không gọi AI trả phí. Video MP4/MOV/WEBM tối đa 60 giây, 80 MB. Báo cáo riêng được giữ 24 giờ.</p>
+<div class="v60-subactions"><button class="v60-btn primary" id="referenceStart" type="button">Tách cảnh video đã chọn</button><button class="v60-btn" id="referenceCancel" type="button" hidden>Hủy phân tích</button></div>
+<div class="qtb-reference-history"><label for="referenceHistory">Báo cáo của bạn<select id="referenceHistory"><option value="">Đang tải báo cáo…</option></select></label><button class="v60-btn" id="referenceRefresh" type="button">Làm mới</button></div>
+<p class="qtb-reference-status" id="referenceMessage" role="status" aria-live="polite"></p><progress id="referenceActivity" aria-label="Đang phân tích video mẫu" hidden></progress>
+<p id="referenceSummary"></p><div class="qtb-reference-scenes" id="referenceScenes"></div>
+<div class="v60-subactions"><button class="v60-btn" id="referenceApply" type="button" disabled>Áp dụng nhịp cắt vào storyboard</button><button class="v60-btn" id="referenceDownload" type="button" disabled>Tải báo cáo JSON</button></div>
+<button class="v60-btn" id="referenceFreeMode" type="button">Chuyển sang dựng tự do</button>
+<p>Tạo storyboard từ video nguồn của bạn trước khi áp dụng. Nhịp mẫu sẽ được co giãn theo khoảng video nguồn đã chọn; nội dung và media vẫn lấy từ dự án của bạn. Không áp dụng cho template đang khóa.</p>
+<section class="qtb-reference-ai" data-no-draft aria-labelledby="referenceAiHeading">
+<h3 id="referenceAiHeading">AI giải thích mẫu &amp; tạo kịch bản mới</h3>
+<p>AI xem ảnh đại diện từng cảnh để gợi ý vai trò mở đầu, sản phẩm, lợi ích và lời kêu gọi. Kết quả cần kiểm tra lại; không phân tích âm thanh hoặc toàn bộ chuyển động.</p>
+<label for="referenceAiBrief">Sản phẩm/chủ đề của bạn<textarea id="referenceAiBrief" maxlength="4000" rows="5" placeholder="Tên sản phẩm, công dụng đã xác nhận, khách hàng muốn tiếp cận, giọng văn và lời kêu gọi mong muốn…"></textarea></label>
+<div class="qtb-reference-ai-options"><label for="referenceAiDuration">Thời lượng bản nháp<select id="referenceAiDuration"><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option></select></label><label for="referenceAiRatio">Khung hình<select id="referenceAiRatio"><option value="9:16">Dọc 9:16</option><option value="16:9">Ngang 16:9</option><option value="1:1">Vuông 1:1</option><option value="4:5">Dọc 4:5</option></select></label></div>
+<p>Khi xác nhận chạy, ảnh đại diện và thông tin bạn nhập sẽ được gửi tới OpenAI. Video gốc và âm thanh không được gửi. Coin chỉ trừ sau khi xác nhận; lượt lỗi/hủy được hoàn Coin.</p>
+<div class="v60-subactions"><button class="v60-btn" id="referenceAiQuote" type="button" disabled>Xem giá trước khi chạy</button><button class="v60-btn primary" id="referenceAiConfirm" type="button" hidden>Xác nhận chạy AI</button><button class="v60-btn" id="referenceAiCancel" type="button" hidden>Hủy lượt AI</button><button class="v60-btn" id="referenceAiRefresh" type="button">Làm mới trạng thái AI</button></div>
+<p id="referenceAiPrice">Lấy báo giá để xem số Coin trước khi chạy.</p><p id="referenceAiMessage" role="status" aria-live="polite">Tách cảnh video mẫu trước khi dùng AI.</p><progress id="referenceAiActivity" aria-label="Đang xử lý AI" hidden></progress>
+<div id="referenceAiResult"></div><div class="v60-subactions"><button class="v60-btn" id="referenceAiImport" type="button" disabled>Nhập vào Scene Director để sửa</button><button class="v60-btn" id="referenceAiApply" type="button" disabled>Áp dụng vào video nguồn</button></div>
+<p>Chuẩn bị video/ảnh của bạn để dựng. Tạo giọng TTS và xuất video dùng luồng Creator hiện có, không nằm trong giá lượt AI này.</p>
+</section>
+</section>
+<div class="v60-section-divider"></div><div class="v60-card-head"><div><b>Phong cách dựng</b><span></span></div></div><div class="v60-tabs" id="builtInStyles"></div><div style="margin-top:12px"><div class="v60-card-head" style="margin-bottom:5px"><div><b>Phong cách của tôi</b><span>Lưu trên thiết bị này.</span></div></div><div class="v60-custom-list" id="customStyles"></div></div><div class="v60-control-grid" style="margin-top:14px">
+<div class="v60-field"><label><span>Mức bám phong cách</span><span id="similarityLabel">70%</span></label><div class="v60-range-row"><input id="similarity" max="100" min="0" step="5" type="range" value="70"/><span class="v60-range-value" id="similarityValue">70%</span></div></div>
+</div></div><div class="v60-card">
+<div class="v60-card-head">
+<div class="v60-step"><span class="v60-step-no">3</span><div><b>Ảnh &amp; B-roll của bạn</b><span>Ảnh và video chèn thêm · tùy chọn.</span></div></div>
+<span class="v60-optional">Tùy chọn</span>
+</div>
+<div class="v60-field" style="margin-bottom:10px"><label><span>Cách dùng B-roll</span></label><select aria-label="Chế độ media" id="mediaMode"><option selected="" value="auto">AI tự chọn khi phù hợp</option><option value="prefer">Ưu tiên ảnh/video của tôi</option><option value="off">Không tự chèn B-roll</option></select></div>
+<div class="v60-upload" style="min-height:100px">
+<input accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.mkv" id="mediaInput" multiple="" type="file"/>
+<div><div class="v60-upload-icon">🖼️</div><strong>Thêm ảnh hoặc video B-roll</strong><small>Tối đa 20 file · AI chỉ dùng khi phù hợp nội dung</small></div>
+</div>
+<div class="v60-media-grid" id="mediaGrid"></div>
+</div><div class="v60-card v60-creator">
+<div class="v60-creator-top">
+<div><div class="v60-step"><span class="v60-step-no">4</span><div><b>Tùy chỉnh AI</b><span>Chọn mục tiêu video, nội dung, nhịp dựng, caption, màu, chuyển động và các tuỳ chọn AI trước khi tạo storyboard.</span></div></div></div>
+<div class="v60-draft-actions"><button class="v60-btn" id="saveDraftBtn" type="button">Lưu bản nháp</button><button class="v60-btn" id="loadDraftBtn" type="button">Mở bản nháp</button></div>
+</div>
+<div class="v60-template-contract" id="templateContractBox">
+<div class="v60-template-contract-head"><div><b id="templateContractName">Template đang khóa</b><span id="templateContractDescription"></span></div><em id="templateContractVersion">KHÓA MẪU</em></div>
+<div class="v60-template-contract-grid"><video class="v60-template-contract-video" id="templateContractVideo" loop="" muted="" playsinline=""></video><div><div class="v60-template-fields" id="templateContractFields"></div><div class="v60-template-locks" id="templateContractLocks"></div><div class="v60-template-quick"><label class="v60-quick-media">🖼️ Chọn ảnh/video test<input accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,.mkv" id="quickTemplateMedia" type="file"/></label><span class="v60-quick-media-name" id="quickTemplateMediaName">Có thể dùng B-roll hoặc video nguồn</span><select aria-label="Thời lượng template nhanh" id="quickTemplateDuration"><option value="5">Test 5 giây</option><option selected="" value="8">Test 8 giây</option><option value="12">Test 12 giây</option><option value="15">Test 15 giây</option></select><button class="v60-btn success" id="quickTemplateBtn" type="button">▶ Tạo bản test không AI</button><small>Không tốn API · giữ nguyên khung mẫu đã chọn</small></div></div></div>
+</div>
+<div class="v60-goal-row"><div class="v60-field"><label>Thời lượng &amp; khung hình</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select aria-label="Thời lượng video" id="duration"><option value="15">15 giây</option><option value="30">30 giây</option><option selected="" value="60">60 giây</option></select><select aria-label="Tỷ lệ khung hình" id="ratio"><option selected="" value="9:16">9:16 TikTok/Reels</option><option value="4:5">4:5</option><option value="1:1">1:1</option><option value="16:9">16:9</option></select></div></div></div><div class="v60-creator-grid">
+<div class="v60-field"><label>Bài viết / ý tưởng</label><textarea id="article" placeholder="Dán bài viết, kịch bản, nội dung sản phẩm hoặc mô tả bạn muốn Creator Studio bám theo..."></textarea></div>
+<div>
+<div class="v60-mini-grid"><div class="v60-field"><label>Tên kênh / thương hiệu</label><input id="brandName" placeholder="Ví dụ: QTB News" type="text"/></div><div class="v60-field"><label>Chủ đề</label><select aria-label="Chủ đề video" id="topic"><option value="auto">Tự động</option><option value="news">Tin tức</option><option value="finance">Tài chính</option><option value="drama">Drama</option><option value="tech">Công nghệ</option><option value="travel">Du lịch</option><option value="education">Giáo dục</option></select></div></div>
+<div class="v60-mini-grid" style="margin-top:8px"><div class="v60-field"><label>Cách chia cảnh</label><select aria-label="Chế độ chia cảnh" id="sceneMode"><option value="auto">Smart tự chia cảnh</option><option value="manual">Tự chỉnh từng cảnh</option></select></div><div class="v60-field"><label>Nguồn hình ảnh</label><select aria-label="Chế độ hình ảnh" id="visualMode"><option value="mixed">AI + media của tôi</option><option value="ai">AI tự tạo/chọn</option><option value="upload">Chỉ media của tôi</option><option value="stock">Stock / thư viện</option></select></div></div>
+<div class="v60-subactions"><button class="v60-btn" id="localPlanBtn" type="button">✦ Tạo cấu trúc video</button><button class="v60-btn" id="addClassicSceneBtn" type="button">+ Thêm cảnh</button></div>
+</div>
+</div>
+<details class="v60-compact-details">
+<summary>Tùy chỉnh nâng cao</summary>
+<div class="v60-compact-body">
+<div class="v60-option-grid">
+<div class="v60-field"><label>Phong cách hình ảnh</label><select aria-label="Phong cách hình ảnh" id="visualStyle"><option value="cinematic">Điện ảnh</option><option value="viral">TikTok viral</option><option value="ads">Quảng cáo</option><option value="vlog">Vlog</option><option value="news">Tin tức</option><option value="minimal">Tối giản</option></select></div>
+<div class="v60-field"><label>Tông màu</label><select aria-label="Preset màu" id="colorPreset"><option value="qtb">QTB Neon</option><option value="warm">Ấm</option><option value="cool">Lạnh</option><option value="vintage">Vintage</option><option value="clean">Sạch</option><option value="dramatic">Drama</option></select></div>
+<div class="v60-field"><label>Kiểu quay / chuyển động</label><select aria-label="Chuyển động" id="motion"><option value="auto">AI tự chọn</option><option value="close">Cận cảnh</option><option value="wide">Toàn cảnh</option><option value="pan">Pan trái/phải</option><option value="zoom">Zoom in/out</option><option value="handheld">Handheld</option><option value="drone">Drone</option><option value="slow">Slow motion</option></select></div>
+<div class="v60-field"><label>Nhịp video</label><select aria-label="Nhịp video" id="pace"><option value="medium">Vừa · cân bằng</option><option value="fast">Nhanh · viral</option><option value="slow">Chậm · cinematic</option></select></div>
+<div class="v60-field"><label>Chuyển cảnh</label><select aria-label="Chuyển cảnh" id="transition"><option value="smart">AI tự chọn</option><option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="glitch">Glitch</option><option value="flash">Flash</option><option value="match">Match cut</option></select></div>
+<div class="v60-field"><label>Kiểu phụ đề</label><select aria-label="Kiểu phụ đề" id="captionStyle"><option value="tiktok">TikTok Bold</option><option value="clean">Caption Clean</option><option value="minimal">Minimal</option><option value="karaoke">Karaoke highlight</option></select></div>
+<div class="v60-field"><label>Nhạc nền</label><select aria-label="Phong cách nhạc" id="musicMood"><option value="auto">Tự động theo nội dung</option><option value="chill">Chill</option><option value="cinematic">Cinematic</option><option value="energetic">Energetic</option><option value="news">News</option><option value="dramatic">Dramatic</option><option value="none">Không nhạc</option></select></div>
+</div>
+</div>
+</details>
+<div class="v60-local-scenes qtb-smart-scenes" id="classicDraftBox"><div class="smart-scene-empty">Nhập nội dung rồi bấm “✦ Tạo cấu trúc video” để chia 3–10 cảnh local, không gọi API.</div></div>
+<div class="v60-creator-note"><b>Mẹo:</b> nếu có video nguồn, các lựa chọn này sẽ được gửi cùng storyboard AI; nếu chỉ có bài viết, Smart Scene Builder sẽ chia cấu trúc local trước khi bạn tạo storyboard final.</div>
+</div><div class="v60-card">
+<div class="v60-card-head">
+<div class="v60-step"><span class="v60-step-no">5</span><div><b>Storyboard</b><span>Chỉnh từng cảnh trước khi xuất.</span></div></div>
+</div>
+<div class="v60-subactions"><button class="v60-btn primary" id="planBtn" type="button">Tạo storyboard</button><button class="v60-btn" id="resetPlanBtn" type="button">Xóa storyboard</button></div>
+<div class="v60-progress" id="planProgress"><div class="v60-progress-track"><div class="v60-progress-bar"></div></div></div>
+<div class="v60-message" id="planMsg"></div>
+<div class="v60-plan" id="planBox"><div class="v60-plan-summary" id="planSummary"></div><div class="v60-scene-list" id="sceneList"></div></div>
+</div><div class="v60-card v60-render-card v330-render-card">
+<div class="v60-card-head"><div class="v60-step"><span class="v60-step-no">6</span><div><b>Xuất video</b><span>Theo dõi tiến độ và tải video hoàn tất.</span></div></div><span class="v330-live-badge">AI SCENE DIRECTOR</span></div>
+<details class="studio-diagnostics"><summary>Kiểm tra trước khi xuất</summary><div class="v330-preflight" id="creatorPreflight">
+<div class="v330-preflight-head"><div><b>Preflight</b><span id="creatorPreflightSummary">Đang kiểm tra Node · FFmpeg · Remotion · browser · dung lượng…</span></div><button class="v60-btn" id="preflightBtn" type="button">↻ Kiểm tra lại</button></div>
+<div class="v330-preflight-grid" id="creatorPreflightGrid"></div>
+</div>
+</details><div class="v60-subactions v330-render-actions" style="margin-top:12px"><button class="v60-btn" id="previewRenderBtn" type="button">▶ Test 10 giây</button><button class="v60-btn primary" id="renderBtn" type="button">Tạo video hoàn chỉnh</button><button class="v60-btn danger" hidden="" id="renderCancelBtn" type="button">Hủy render</button><button class="v60-btn" hidden="" id="renderRetryBtn" type="button">↻ Thử lại</button></div>
+<div class="v60-preview-cost">Có thể xuất thử 10 giây trước khi dựng toàn bộ.</div>
+<div class="v60-progress" id="renderProgress"><div class="v60-progress-track"><div class="v60-progress-bar"></div></div></div><div class="v60-message" id="renderMsg"></div>
+<div aria-live="polite" class="v330-render-center" id="renderJobCenter">
+<div class="v330-job-top"><div><span class="v330-job-kicker">RENDER JOB</span><b id="renderJobState">Chưa có job</b><small id="renderJobMeta">Preflight trước khi render</small></div><strong id="renderJobPercent">0%</strong></div>
+<div class="v330-job-progress"><i id="renderJobProgressBar"></i></div>
+<div class="v330-stage-list" id="renderStageList">
+<span data-stage="queued">Hàng đợi</span><span data-stage="prepare">Chuẩn bị</span><span data-stage="scenes">Dựng cảnh</span><span data-stage="template">Template</span><span data-stage="finalize">Hoàn tất</span><span data-stage="completed">Xong</span>
+</div>
+<div class="v330-job-details"><code id="renderJobId">—</code><span id="renderJobElapsed">0s</span></div>
+<div class="v330-job-logs" id="renderJobLogs"><div>Chưa có log render.</div></div>
+</div>
+<div class="v60-output" id="outputBox"><video controls="" id="outputVideo" playsinline=""></video><div class="v60-output-actions"><a class="v60-btn" download="" hidden="" id="downloadSyncedSrt">Tải SRT đồng bộ</a><a class="v60-btn success" download="" id="downloadOutput">↓ Tải video</a><button class="v60-btn" id="useOutputBtn" type="button">Dùng video này ở QTB.AI</button></div></div>
+<div class="v60-note"><b>Cách hoạt động:</b> render final chạy trong worker riêng nên server vẫn trả trạng thái trong lúc FFmpeg/Remotion đang dựng. Hủy/Retry và Video Library dùng cùng render job thật, không giả lập phần trăm.</div>
+</div>
+</section>
+<aside class="v60-right">
+<div class="v60-card">
+<div class="v60-card-head"><div><b>Xem trước</b><span></span></div></div>
+<div class="v60-preview-shell">
+<div class="v60-preview-frame" id="previewFrame">
+<video controls="" id="sourcePreview" muted="" playsinline=""></video>
+<div class="v60-template-frame-layer" id="templateFrameLayer"><div class="v60-template-rail"></div><div class="v60-template-header"></div><div class="v60-template-source" id="templatePreviewPublisher">Nguồn: QTB.AI NEWS</div><div class="v60-template-date" id="templatePreviewDate">Ngày đăng: 30.08.2026</div><div class="v60-template-headline" id="templatePreviewHeadline">NHỊP SỐNG MỚI QUA NHỮNG KHUNG HÌNH NỔI BẬT</div></div>
+<div class="v60-preview-empty" id="previewEmpty"><div><div style="font-size:26px;margin-bottom:8px">▶</div>Chọn <b>Video của bạn</b> để xem trước.<br/>Storyboard sẽ dùng chính video này.</div></div>
+<div class="v60-preview-tag" id="previewTag">VIDEO CỦA BẠN</div>
+<div class="v60-preview-caption"><span id="previewCaption">Caption sẽ hiện tại đây</span></div>
+</div>
+</div>
+<div class="v60-preview-meta"><div><b>STYLE</b><span id="previewStyle">Clean / Minimal</span></div><div><b>ĐỘ DÀI</b><span id="previewDuration">60s</span></div><div><b>TỈ LỆ</b><span id="previewRatio">9:16</span></div></div>
+</div>
+</aside>
+</div>
+<div class="qtb-creator-pro" id="qtbCreatorUnified">
+<div class="qtb-creator-pro-head">
+<div><b>Trình dựng cảnh</b><span></span></div>
+<div class="qtb-autosave"><i></i><span id="qtbAutosaveText">Autosave sẵn sàng</span><span class="qtb-badge" id="qtbReadyText">Đang kiểm tra</span></div>
+</div>
+<div class="qtb-creator-tabs">
+<button aria-controls="qtbTimelinePanel" aria-pressed="true" class="qtb-creator-tab active" data-target="qtbTimelinePanel" type="button">Dựng cảnh</button>
+<button aria-controls="qtbAIToolsPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbAIToolsPanel" type="button">Công cụ AI</button>
+<button aria-controls="qtbAssetsPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbAssetsPanel" type="button">Media</button>
+<button aria-controls="qtbVoicePanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbVoicePanel" type="button">Giọng &amp; phụ đề</button>
+<button aria-controls="qtbExportPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbExportPanel" type="button">Xuất</button>
+<details class="studio-tool-menu" data-label="Trợ lý &amp; mẫu"><summary>Trợ lý &amp; mẫu</summary><div class="studio-tool-menu-items"><button aria-controls="qtbDirectorPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbDirectorPanel" type="button">AI Director</button>
+<button aria-controls="qtbCopilotPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbCopilotPanel" type="button">AI Copilot</button>
+<button aria-controls="qtbInspectorPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbInspectorPanel" type="button">Scene Inspector</button>
+<button aria-controls="qtbTemplateStudioPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbTemplateStudioPanel" type="button">Template Studio</button>
+</div></details><details class="studio-tool-menu" data-label="Dự án &amp; video"><summary>Dự án &amp; video</summary><div class="studio-tool-menu-items"><button aria-controls="qtbProjectsPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbProjectsPanel" type="button">Projects</button>
+<button aria-controls="qtbProductionPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbProductionPanel" type="button">Production</button>
+<button aria-controls="qtbHistoryPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbHistoryPanel" type="button">History</button>
+<button aria-controls="qtbQueuePanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbQueuePanel" type="button">Hàng chờ</button>
+<button aria-controls="qtbBatchPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbBatchPanel" type="button">Batch</button>
+<button aria-controls="qtbLibraryPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbLibraryPanel" type="button">Video Library</button>
+</div></details><details class="studio-tool-menu" data-label="Kiểm tra"><summary>Kiểm tra</summary><div class="studio-tool-menu-items"><button aria-controls="qtbReviewPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbReviewPanel" type="button">Review</button>
+<button aria-controls="qtbQAPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbQAPanel" type="button">Final QA</button>
+<button aria-controls="qtbOutputQAPanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbOutputQAPanel" type="button">Output QA</button>
+<button aria-controls="qtbRuntimePanel" aria-pressed="false" class="qtb-creator-tab" data-target="qtbRuntimePanel" type="button">Runtime</button>
+</div></details></div>
+<div class="qtb-creator-panel active" id="qtbTimelinePanel"><div id="qtbEditorPro"></div><div class="qtb-timeline" id="qtbTimeline"></div><div class="qtb-toolbar"><button class="v60-btn" id="qtbUndo" type="button">↶ Undo</button><button class="v60-btn" id="qtbRedo" type="button">↷ Redo</button><button class="v60-btn" id="qtbSaveNow" type="button">Lưu checkpoint</button></div></div>
+<div class="qtb-creator-panel" id="qtbAIToolsPanel"><div id="qtbAiTools"></div></div>
+<div class="qtb-creator-panel" id="qtbDirectorPanel"><div id="qtbSceneDirector"></div></div>
+<div class="qtb-creator-panel" id="qtbCopilotPanel"><div id="qtbCopilot"></div></div>
+<div class="qtb-creator-panel" id="qtbInspectorPanel"><div id="qtbInspector"></div></div>
+<div class="qtb-creator-panel" id="qtbAssetsPanel"><div id="qtbAssets"></div></div>
+<div class="qtb-creator-panel" id="qtbVoicePanel"><div id="qtbVoiceStudio"></div></div>
+<div class="qtb-creator-panel" id="qtbProductionPanel"><div id="qtbProduction"></div><div id="qtbV500Ops"></div></div>
+<div class="qtb-creator-panel" id="qtbHistoryPanel"><div class="qtb-list" id="qtbHistory"></div></div>
+<div class="qtb-creator-panel" id="qtbReviewPanel"><div id="qtbReview"></div></div>
+<div class="qtb-creator-panel" id="qtbQAPanel"><div class="qtb-quality-score"><div class="qtb-score-ring" id="qtbScoreRing"><span id="qtbScore">0</span></div><div><h3>Production Quality Score</h3><p>Chấm storyboard hiện tại ngay trong web QTB trước khi render final.</p></div></div><div class="qtb-list" id="qtbQAList" style="margin-top:10px"></div></div>
+<div class="qtb-creator-panel" id="qtbOutputQAPanel"><div id="qtbOutputQualityGate"></div></div>
+<div class="qtb-creator-panel" id="qtbTemplateStudioPanel"><div id="qtbTemplateStudio"></div></div>
+<div class="qtb-creator-panel" id="qtbQueuePanel"><div id="qtbRenderQueue"></div></div>
+<div class="qtb-creator-panel" id="qtbProjectsPanel"><div id="qtbProjects"></div></div>
+<div class="qtb-creator-panel" id="qtbExportPanel"><div class="qtb-export-grid" id="qtbExportPresets"></div><div class="qtb-note">Preset đổi trực tiếp tỉ lệ/thời lượng của Creator page hiện tại; render vẫn chạy bằng API QTB + FFmpeg/Remotion phía sau.</div></div>
+<div class="qtb-creator-panel" id="qtbBatchPanel"><div id="qtbBatch"></div></div>
+<div class="qtb-creator-panel" id="qtbLibraryPanel"><div class="v330-library-head"><div><b>Video Library</b><span>Job render gần đây của project này: đang chạy, hoàn tất, lỗi hoặc đã hủy.</span></div><button class="v60-btn" id="qtbRefreshLibrary" type="button">↻ Làm mới</button></div><div class="v330-video-library" id="qtbVideoLibrary"></div></div>
+<div class="qtb-creator-panel" id="qtbRuntimePanel"><div id="qtbRuntime"></div></div>
+</div><section class="v60-card motion-box"><div class="motion-head"><div><span class="motion-badge">CHẾ ĐỘ BỔ SUNG</span><h2 class="motion-title">Tạo video Motion Infographic</h2><p class="motion-sub">Dựng video từ bài viết và hình minh họa.</p></div><button class="motion-toggle" id="motionToggle" type="button">Mở chế độ này</button></div><div class="motion-body" id="motionBody">
+<div class="motion-grid"><div><textarea id="motionArticle" placeholder="Dán bài viết hoặc kịch bản muốn biến thành video..."></textarea><label class="motion-drop">＋ Thêm ảnh hoặc video minh họa<input accept="image/*,video/*" id="motionMedia" multiple="" type="file"/></label><p class="motion-sub">Nhạc nền có thể thêm sau trong TikTok.</p></div><div class="motion-fields"><div class="motion-field"><label>AI và phong cách</label><select aria-label="AI và phong cách" id="motionAI"><option value="openai">OpenAI · Motion hiện tại</option><option value="claude-xilo">Claude · tham khảo Xilo</option></select><small>Bản thử: Claude viết cảnh tham khảo Xilo; QTB dựng MP4 bằng bố cục có sẵn, chưa chạy skill gốc.</small></div><div class="motion-field"><label>Chủ đề</label><select aria-label="Chủ đề Motion" id="motionTopic"><option>Tự động</option><option>Bất động sản</option><option>Tài chính</option><option>Tin tức</option><option>Giáo dục</option><option>Sản phẩm</option></select></div><div class="motion-field"><label>Số cảnh</label><select aria-label="Số cảnh Motion" id="motionCount"><option value="6">6 cảnh</option><option value="8">8 cảnh</option><option value="10">10 cảnh</option></select></div><div class="motion-field"><label>Thời lượng</label><select aria-label="Thời lượng Motion" id="motionDuration"><option value="30">30 giây</option><option selected="" value="60">60 giây</option><option value="90">90 giây</option></select></div><div class="motion-field"><label>Tỉ lệ</label><select aria-label="Tỷ lệ Motion" id="motionRatio"><option selected="" value="9:16">9:16 TikTok</option><option value="16:9">16:9 YouTube</option><option value="1:1">1:1</option></select></div><div class="motion-field"><label>Giọng đọc</label><select aria-label="Giọng Motion" id="motionVoice"><option value="vi-narrator">Người dẫn chuyện</option><option value="vi-female-north">Nữ miền Bắc</option><option value="vi-female-south">Nữ miền Nam</option><option value="vi-male-north">Nam miền Bắc</option><option value="vi-male-south">Nam miền Nam</option></select></div><div class="motion-field"><label>Thương hiệu</label><input id="motionBrand" placeholder="Không bắt buộc"/></div></div></div>
+<div class="motion-actions"><button class="v60-btn primary" id="motionPlanBtn" type="button">✦ AI tạo storyboard theo mẫu</button></div><div class="motion-msg" id="motionPlanMsg"></div><div class="motion-scenes" id="motionScenes"></div><div class="motion-actions motion-scenes" id="motionRenderActions"><button class="v60-btn primary" id="motionRenderBtn" type="button">Tạo video hoàn chỉnh</button></div><div class="motion-msg" id="motionRenderMsg"></div><div class="motion-output" id="motionOutput"><video controls="" id="motionVideo"></video><div class="motion-actions"><a class="v60-btn success" download="" id="motionDownload">↓ Tải video MP4</a></div></div>
+</div></section>
+</div>
+</main>
+<script src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const BUILT_INS = {
+    podcast:{name:'Podcast Viral',summary:'Hook nhanh, caption lớn, punch zoom đúng từ khóa, cắt bỏ khoảng lặng.',pace:'fast',hookSeconds:2,averageCutSeconds:2.8,captionStyle:'bold high-contrast',captionPosition:'bottom',keywordHighlight:true,zoomStyle:'punch on emphasis',zoomFrequencyPerMinute:8,brollFrequencyPerMinute:2,transitionStyle:'hard cuts',colorStyle:'clean contrast',musicStyle:'low background',ctaStyle:'short closing CTA',notes:['Ưu tiên câu nói mạnh và phản ứng tự nhiên.']},
+    review:{name:'Review sản phẩm',summary:'Nhịp nhanh, ưu tiên B-roll sản phẩm, caption rõ và cut theo từng lợi ích.',pace:'fast',hookSeconds:2,averageCutSeconds:2.4,captionStyle:'clean keyword highlight',captionPosition:'bottom',keywordHighlight:true,zoomStyle:'gentle punch',zoomFrequencyPerMinute:6,brollFrequencyPerMinute:8,transitionStyle:'clean cuts',colorStyle:'bright product',musicStyle:'upbeat light',ctaStyle:'benefit + CTA cuối',notes:['Ưu tiên media người dùng tải lên.']},
+    story:{name:'Kể chuyện',summary:'Hook bằng câu tò mò, cảnh giữ lâu hơn, zoom nhẹ và caption ít gây nhiễu.',pace:'medium',hookSeconds:3,averageCutSeconds:4.2,captionStyle:'simple readable',captionPosition:'bottom',keywordHighlight:false,zoomStyle:'slow subtle',zoomFrequencyPerMinute:3,brollFrequencyPerMinute:4,transitionStyle:'soft cuts',colorStyle:'warm cinematic',musicStyle:'emotional low',ctaStyle:'soft ending',notes:['Giữ mạch kể chuyện và cảm xúc.']},
+    news:{name:'Tin nhanh',summary:'Vào thẳng ý chính, caption rõ, nhiều hình minh họa và chuyển đoạn dứt khoát.',pace:'very_fast',hookSeconds:1.5,averageCutSeconds:2.0,captionStyle:'headline',captionPosition:'bottom',keywordHighlight:true,zoomStyle:'punch',zoomFrequencyPerMinute:5,brollFrequencyPerMinute:10,transitionStyle:'hard cuts',colorStyle:'neutral crisp',musicStyle:'minimal pulse',ctaStyle:'one-line close',notes:['Ưu tiên dữ kiện trong transcript.']},
+    motivation:{name:'Motivation',summary:'Hook mạnh, chữ nhấn từ khóa, zoom/punch ở cao trào và nhạc cảm xúc.',pace:'medium',hookSeconds:2,averageCutSeconds:3.2,captionStyle:'bold emotional',captionPosition:'center',keywordHighlight:true,zoomStyle:'punch + slow zoom',zoomFrequencyPerMinute:7,brollFrequencyPerMinute:5,transitionStyle:'cinematic cuts',colorStyle:'high contrast cinematic',musicStyle:'rising emotional',ctaStyle:'strong final line',notes:['Giữ câu truyền cảm hứng có lực.']},
+    clean:{name:'Clean / Minimal',summary:'Ít hiệu ứng, cắt sạch, caption gọn và tập trung hoàn toàn vào nội dung.',pace:'medium',hookSeconds:2.5,averageCutSeconds:4.0,captionStyle:'minimal',captionPosition:'bottom',keywordHighlight:false,zoomStyle:'subtle',zoomFrequencyPerMinute:2,brollFrequencyPerMinute:3,transitionStyle:'clean cuts',colorStyle:'natural clean',musicStyle:'very low',ctaStyle:'minimal',notes:['Không lạm dụng hiệu ứng.']}
+  };
+  const state = {sourceFile:null,sourceUrl:'',sourceUploadRef:'',sourceUploadFileKey:'',sourceUploadPromise:null,sourceUploadController:null,sourceProxyId:'',sourceProxyUrl:'',sourceProxyTimer:0,refFile:null,refUrl:'',media:[],quickTemplateFile:null,style:{...BUILT_INS.clean},styleSource:'builtin:clean',plan:null,sourceId:'',sourceDuration:0,outputUrl:'',status:null,templateContract:null,templateData:{},templateDataDirty:{}};
+  const storageKey='qtb_video60_custom_styles_v1';
+  const fmtBytes = n => !n ? '0 MB' : n>1073741824 ? (n/1073741824).toFixed(2)+' GB' : (n/1048576).toFixed(1)+' MB';
+  const esc = s => String(s ?? '').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const msg = (id,text,type='') => {const el=$(id); el.textContent=text||''; el.className='v60-message'+(type?' '+type:'');if(type==='err')window.dispatchEvent(new CustomEvent('qtb:workflow',{detail:{type:'job',status:'failed',error:text}}));};
+  const busy = (id,on) => $(id).classList.toggle('show',!!on);
+  const uploadFileKey=file=>file?`${file.name}:${file.size}:${file.lastModified||0}`:'';
+  const fmtRate=n=>{n=Number(n)||0;if(n>=1048576)return `${(n/1048576).toFixed(1)} MB/s`;if(n>=1024)return `${(n/1024).toFixed(0)} KB/s`;return n?`${Math.round(n)} B/s`:''};
+  function resetSourceProxy(){clearTimeout(state.sourceProxyTimer);state.sourceProxyTimer=0;state.sourceProxyId='';state.sourceProxyUrl='';}
+  function resetSourceUpload(){try{state.sourceUploadController?.abort()}catch(_){}state.sourceUploadController=null;state.sourceUploadPromise=null;state.sourceUploadRef='';state.sourceUploadFileKey='';resetSourceProxy();}
+  function switchToProxy(url,key){if(!url||state.sourceUploadFileKey!==key||!state.sourceFile)return;state.sourceProxyUrl=url;const preview=$('sourcePreview'),mini=$('sourceMini');const at=Number(preview.currentTime)||0,shouldPlay=!preview.paused;const apply=video=>{if(!video)return;video.src=url;video.load?.();};apply(preview);apply(mini);preview.addEventListener('loadedmetadata',()=>{try{preview.currentTime=Math.min(at,Math.max(0,(Number(preview.duration)||at)-.05));if(shouldPlay)preview.play().catch(()=>{})}catch(_){}},{once:true});const base=`${state.sourceFile.name} · ${fmtBytes(state.sourceFile.size)}`;$('sourceMeta').textContent=`${base} · upload ✓ · preview nhẹ ✓`;window.dispatchEvent(new CustomEvent('qtb:creator-proxy-ready',{detail:{url}}));}
+  async function prepareSourceProxy(sourceRef,key){if(!sourceRef||!key||state.sourceUploadFileKey!==key)return;try{const r=await fetch('/api/storage-transfer/proxy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceRef})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success||!d.proxy)return;if(state.sourceUploadFileKey!==key)return;state.sourceProxyId=d.proxy.id||'';if(d.proxy.status==='ready'&&d.proxy.url){switchToProxy(d.proxy.url,key);return}if(!state.sourceProxyId)return;let tries=0;const poll=async()=>{if(state.sourceUploadFileKey!==key||!state.sourceProxyId)return;tries++;try{const pr=await fetch(`/api/storage-transfer/proxy/${encodeURIComponent(state.sourceProxyId)}`,{cache:'no-store'});const pd=await pr.json().catch(()=>({}));if(pr.ok&&pd.success&&pd.proxy?.status==='ready'&&pd.proxy.url){switchToProxy(pd.proxy.url,key);return}if(pd.proxy?.status==='failed')return}catch(_){}if(tries<300)state.sourceProxyTimer=setTimeout(poll,1200)};state.sourceProxyTimer=setTimeout(poll,900)}catch(_){/* local object URL vẫn dùng được nếu proxy không tạo được */}}
+  async function ensureSourceUploaded({background=false}={}){
+    const file=state.sourceFile;if(!file)throw new Error('Chưa chọn video nguồn.');const key=uploadFileKey(file);
+    if(state.sourceUploadRef&&state.sourceUploadFileKey===key){if(!state.sourceProxyUrl)prepareSourceProxy(state.sourceUploadRef,key);return state.sourceUploadRef;}
+    if(state.sourceUploadPromise&&state.sourceUploadFileKey===key)return state.sourceUploadPromise;
+    if(!window.QTBResumableUpload){if(background)return'';throw new Error('Upload nhanh chưa sẵn sàng. Hãy tải lại trang.');}
+    state.sourceUploadFileKey=key;const controller=new AbortController();state.sourceUploadController=controller;
+    const base=`${file.name} · ${fmtBytes(file.size)}`;
+    const work=window.QTBResumableUpload.upload(file,{signal:controller.signal,onProgress:p=>{if(state.sourceUploadFileKey!==key)return;const rate=fmtRate(p.speedBps),eta=Number.isFinite(p.etaSeconds)&&p.etaSeconds>0?` · còn ~${p.etaSeconds}s`:'';$('sourceMeta').textContent=`${base} · tải ${Math.round(p.percent||0)}%${rate?` · ${rate}`:''}${eta}`;}}).then(done=>{if(state.sourceUploadFileKey!==key)return'';state.sourceUploadRef=done.ref||'';$('sourceMeta').textContent=`${base} · đã tải nhanh ✓ · đang tối ưu preview…`;if(state.sourceUploadRef)prepareSourceProxy(state.sourceUploadRef,key);return state.sourceUploadRef}).catch(e=>{if(state.sourceUploadFileKey===key&&e?.name!=='AbortError'){$('sourceMeta').textContent=base;if(!background)throw e;}return''});
+    let finalPromise;finalPromise=work.finally(()=>{if(state.sourceUploadPromise===finalPromise)state.sourceUploadPromise=null;if(state.sourceUploadController===controller)state.sourceUploadController=null;});state.sourceUploadPromise=finalPromise;
+    return finalPromise;
+  }
+
+  function setPreviewRatio(){
+    const ratio=$('ratio').value, el=$('previewFrame'); el.classList.remove('r169','r11','r45');
+    if(ratio==='16:9') el.classList.add('r169'); else if(ratio==='1:1') el.classList.add('r11'); else if(ratio==='4:5') el.classList.add('r45');
+    $('previewRatio').textContent=ratio; $('previewDuration').textContent=$('duration').value+'s';
+  }
+  function templateStorageKey(templateId){return `qtb.video60.templateData.${templateId}`}
+  function updateTemplatePreview(){
+    const active=state.templateContract?.id==='news/media-showcase',frame=$('previewFrame');
+    frame.classList.toggle('template-media-showcase',active);
+    $('sourcePreview').controls=!active;
+    if(!active)return;
+    $('templatePreviewHeadline').textContent=state.templateData.headline||'';
+    $('templatePreviewDate').textContent='Ngày đăng: '+(state.templateData.publicationDate||'');
+    $('templatePreviewPublisher').textContent='Nguồn: '+(state.templateData.publisher||'');
+    $('previewStyle').textContent=state.templateContract.name;
+  }
+  function renderTemplateContract(){
+    const contract=state.templateContract,box=$('templateContractBox');
+    box.classList.toggle('show',!!contract);
+    if(!contract){$('ratio').disabled=false;updateTemplatePreview();return}
+    $('templateContractName').textContent=contract.name;
+    $('templateContractDescription').textContent=contract.description;
+    $('templateContractVersion').textContent=`KHÓA MẪU · V${contract.version}`;
+    $('templateContractVideo').src=contract.previewFile;
+    $('templateContractVideo').play().catch(()=>{});
+    $('templateContractFields').innerHTML=(contract.globalFields||[]).map((field,index)=>`<div class="v60-field ${index===0?'wide':''}"><label>${esc(field.label)} <span>${Number(field.maxLength)||0} ký tự</span></label><input type="text" data-template-field="${esc(field.key)}" maxlength="${Number(field.maxLength)||120}" value="${esc(state.templateData[field.key]||field.defaultValue||'')}"></div>`).join('');
+    $('templateContractLocks').innerHTML=(contract.lockedFeatures||[]).map(item=>`<span>🔒 ${esc(item)}</span>`).join('');
+    $('templateContractFields').querySelectorAll('[data-template-field]').forEach(input=>input.addEventListener('input',()=>{
+      const key=input.dataset.templateField;state.templateData[key]=input.value;state.templateDataDirty[key]=true;
+      try{localStorage.setItem(templateStorageKey(contract.id),JSON.stringify(state.templateData))}catch{}
+      updateTemplatePreview();clearPlan(false);
+    }));
+    $('ratio').value=contract.aspectRatio;$('ratio').disabled=true;setPreviewRatio();updateTemplatePreview();
+  }
+  let templateContractRequest = 0;
+  async function loadTemplateContract(detail){
+    const request = ++templateContractRequest;
+    const templateId=String(detail?.id||'');
+    state.templateContract=null;state.templateData={};state.templateDataDirty={};renderTemplateContract();clearPlan(false);
+    if(!templateId)return;
+    try{
+      const r=await fetch(`/api/video60/template-contract?templateId=${encodeURIComponent(templateId)}`,{cache:'no-store'}),d=await r.json();
+      if(request!==templateContractRequest)return;
+      if(!r.ok||!d.success)return;
+      state.templateContract=d.contract;state.templateData={...(d.templateData||{})};
+      try{const saved=JSON.parse(localStorage.getItem(templateStorageKey(templateId))||'null');if(saved&&typeof saved==='object'){state.templateData={...state.templateData,...saved};state.templateDataDirty=Object.fromEntries(Object.keys(saved).map(key=>[key,true]))}}catch{}
+      renderTemplateContract();
+      window.dispatchEvent(new CustomEvent('qtb:template-contract-ready'));
+    }catch(_){if(request!==templateContractRequest)return;state.templateContract=null;renderTemplateContract()}
+  }
+  window.addEventListener('qtb:template-selected',event=>loadTemplateContract(event.detail));
+  $('quickTemplateMedia').addEventListener('change',()=>{
+    state.quickTemplateFile=$('quickTemplateMedia').files?.[0]||null;
+    $('quickTemplateMediaName').textContent=state.quickTemplateFile?.name||'Có thể dùng B-roll hoặc video nguồn';
+  });
+  function updateStyleUI(){
+    $('previewStyle').textContent=state.style?.name||'Chưa chọn';
+    document.querySelectorAll('.v60-style-chip').forEach(b=>b.classList.toggle('active',b.dataset.styleKey===state.styleSource));
+  }
+  function setSource(file,options={}){
+    if(uploadFileKey(file)!==state.sourceUploadFileKey)resetSourceUpload();
+    if(state.sourceUrl) URL.revokeObjectURL(state.sourceUrl); state.sourceFile=file||null; state.sourceUrl=file?URL.createObjectURL(file):'';
+    $('sourceFile').classList.toggle('show',!!file); $('previewEmpty').classList.toggle('v60-hidden',!!file); $('sourcePreview').classList.toggle('v60-hidden',!file);
+    $('sourceTrimBox').hidden=!file;
+    if(file){$('sourceName').textContent=file.name;$('sourceMeta').textContent=fmtBytes(file.size);$('sourceMini').src=state.sourceUrl;$('sourcePreview').src=state.sourceUrl;$('trimStart').value='0';$('trimEnd').value='';$('trimHint').textContent='Đang đọc thời lượng video…';$('sourceMini').onloadedmetadata=()=>{const d=Number($('sourceMini').duration)||0;if(d){if(state.sourceFile!==file)return;if(!options.restore&&!$('trimEnd').value)$('trimEnd').value=d.toFixed(1);$('trimHint').textContent=`Video dài ${d.toFixed(1)} giây · AI sẽ chỉ dựng trong khoảng đã chọn.`;}};}
+    else{$('sourceMini').removeAttribute('src');$('sourcePreview').removeAttribute('src');$('sourceName').textContent='';$('sourceMeta').textContent='';$('trimStart').value='0';$('trimEnd').value='';$('trimHint').textContent='Để trống “Đến” để dùng toàn bộ video.';}
+    clearPlan(false);
+    window.dispatchEvent(new CustomEvent('qtb:workflow',{detail:{type:'source',ready:!!file}}));
+    if(file&&!options.restore)setTimeout(()=>ensureSourceUploaded({background:true}),80);
+  }
+  function setRef(file){
+    if(state.refUrl) URL.revokeObjectURL(state.refUrl); state.refFile=file||null; state.refUrl=file?URL.createObjectURL(file):'';
+    $('refFile').classList.toggle('show',!!file);
+    if(file){$('refName').textContent=file.name;$('refMeta').textContent=fmtBytes(file.size);$('refMini').src=state.refUrl;msg('styleMsg','Sẵn sàng phân tích video mẫu.');}
+    else{$('refMini').removeAttribute('src');$('refName').textContent='';$('refMeta').textContent='';$('styleResult').classList.remove('show');$('saveStyleBtn').disabled=true;}
+  }
+  function bindDrop(zoneId,inputId,handler){
+    const zone=$(zoneId), input=$(inputId); input.addEventListener('change',()=>handler(input.files?.[0]||null));
+    ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('drag')}));
+    ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('drag')}));
+    zone.addEventListener('drop',e=>{const f=e.dataTransfer?.files?.[0];if(f)handler(f)});
+  }
+  bindDrop('sourceDrop','sourceInput',setSource); bindDrop('refDrop','refInput',setRef);
+  $('clearSource').onclick=()=>{ $('sourceInput').value=''; setSource(null); };
+  $('clearRef').onclick=()=>{ $('refInput').value=''; setRef(null); };
+
+  $('useCurrentVideo').onclick=async()=>{
+    try{
+      const info=JSON.parse(localStorage.getItem('qtb_current_video_v1')||'null');
+      if(!info?.url) throw new Error('Chưa có video vừa tải trong QTB.AI.');
+      msg('planMsg','Đang lấy video vừa tải…');
+      const r=await fetch(info.url); if(!r.ok) throw new Error('Video cũ không còn trên server.');
+      const blob=await r.blob(); const file=new File([blob],info.name||'qtb-current-video.mp4',{type:blob.type||'video/mp4'}); setSource(file); msg('planMsg','Đã dùng video vừa tải.','good');
+    }catch(e){msg('planMsg',e.message,'err')}
+  };
+
+  function learnFlags(){const o={};document.querySelectorAll('[data-learn]').forEach(x=>o[x.dataset.learn]=x.checked);return o;}
+  $('analyzeBtn').onclick=async()=>{
+    if(!state.refFile){msg('styleMsg','Hãy chọn video tham khảo trước.','err');return}
+    const fd=new FormData();fd.append('referenceVideo',state.refFile,state.refFile.name);fd.append('learn',JSON.stringify(learnFlags()));
+    $('analyzeBtn').disabled=true;busy('styleProgress',true);msg('styleMsg','OpenAI đang xem frame + transcript và rút ra công thức dựng…');
+    try{const r=await fetch('/api/video60/analyze-style',{method:'POST',body:fd});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Phân tích thất bại.');state.style=d.style;state.styleSource='reference';renderStyleResult();updateStyleUI();$('saveStyleBtn').disabled=false;msg('styleMsg','Đã học xong phong cách từ video mẫu.','good');clearPlan(false);}catch(e){msg('styleMsg',e.message,'err')}finally{$('analyzeBtn').disabled=false;busy('styleProgress',false)}
+  };
+  function paceLabel(p){return({slow:'Chậm',medium:'Vừa',fast:'Nhanh',very_fast:'Rất nhanh'})[p]||p||'—'}
+  function renderStyleResult(){
+    const s=state.style||{};$('styleResult').classList.add('show');$('styleName').textContent=s.name||'Style từ video mẫu';$('styleSummary').textContent=s.summary||'';$('metricPace').textContent=paceLabel(s.pace);$('metricHook').textContent=(Number(s.hookSeconds)||0).toFixed(1)+'s';$('metricCut').textContent=(Number(s.averageCutSeconds)||0).toFixed(1)+'s';$('metricBroll').textContent=(Number(s.brollFrequencyPerMinute)||0).toFixed(0)+'/phút';
+  }
+  function loadCustom(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')||[]}catch(_){return[]}}
+  function saveCustom(list){localStorage.setItem(storageKey,JSON.stringify(list.slice(-20)))}
+  $('saveStyleBtn').onclick=()=>{
+    if(!state.style||state.styleSource!=='reference')return;const fallback=state.style.name||'Style của tôi';const name=prompt('Đặt tên phong cách:',fallback);if(!name)return;const list=loadCustom();list.push({id:'custom-'+Date.now(),name:name.trim().slice(0,60),style:{...state.style,name:name.trim().slice(0,60)}});saveCustom(list);renderStyles();msg('styleMsg','Đã lưu phong cách để dùng lại lần sau.','good');
+  };
+  function renderStyles(){
+    const built=$('builtInStyles');built.innerHTML=Object.entries(BUILT_INS).map(([k,s])=>`<button type="button" class="v60-style-chip" data-style-key="builtin:${k}">${esc(s.name)}</button>`).join('');
+    built.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.styleKey.split(':')[1];state.style={...BUILT_INS[k]};state.styleSource=b.dataset.styleKey;$('styleResult').classList.remove('show');updateStyleUI();clearPlan(false)});
+    const list=loadCustom(), box=$('customStyles');box.innerHTML=list.length?list.map(x=>`<button type="button" class="v60-style-chip" data-style-key="${esc(x.id)}">${esc(x.name)}</button>`).join(''):'<span class="v60-custom-empty">Chưa lưu style nào.</span>';
+    box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=list.find(z=>z.id===b.dataset.styleKey);if(!x)return;state.style={...x.style};state.styleSource=x.id;renderStyleResult();updateStyleUI();clearPlan(false)});updateStyleUI();
+  }
+  renderStyles();
+
+  $('similarity').oninput=()=>{$('similarityValue').textContent=$('similarity').value+'%';$('similarityLabel').textContent=$('similarity').value+'%';clearPlan(false)};
+  $('duration').onchange=()=>{setPreviewRatio();clearPlan(false)};$('ratio').onchange=()=>{setPreviewRatio();clearPlan(false)};setPreviewRatio();
+
+  $('mediaInput').addEventListener('change',()=>{for(const f of Array.from($('mediaInput').files||[])){if(state.media.length>=20)break;state.media.push({file:f,url:URL.createObjectURL(f)});} $('mediaInput').value='';renderMedia();clearPlan(false)});
+  $('mediaMode').onchange=()=>clearPlan(false);
+  function renderMedia(){
+    const box=$('mediaGrid');box.innerHTML=state.media.map((m,i)=>`<div class="v60-media">${m.file.type.startsWith('video/')?`<video src="${m.url}" muted></video>`:`<img src="${m.url}" alt="">`}<button class="v60-media-remove" type="button" data-i="${i}">×</button><div class="v60-media-info"><b>${esc(m.file.name)}</b><small>${fmtBytes(m.file.size)}</small></div></div>`).join('');
+    box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);const x=state.media.splice(i,1)[0];if(x)URL.revokeObjectURL(x.url);renderMedia();clearPlan(false)});
+  }
+
+  function clearPlan(clearMessages=true){state.plan=null;state.sourceId='';$('planBox').classList.remove('show');$('sceneList').innerHTML='';if(clearMessages)msg('planMsg','');$('outputBox').classList.remove('show');state.outputUrl='';}
+  $('resetPlanBtn').onclick=()=>clearPlan(true);
+
+  const CREATOR_DRAFT_KEY='qtb_creator_studio_draft_v1';
+  function creatorOptions(){
+    return {
+      article:$('article')?.value?.trim()||'', brandName:$('brandName')?.value?.trim()||'', topic:$('topic')?.value||'auto',
+      sceneMode:$('sceneMode')?.value||'auto', visualMode:$('visualMode')?.value||'mixed', visualStyle:$('visualStyle')?.value||'cinematic',
+      colorPreset:$('colorPreset')?.value||'qtb', motion:$('motion')?.value||'auto', pace:$('pace')?.value||'medium',
+      transition:$('transition')?.value||'smart', captionStyle:$('captionStyle')?.value||'tiktok', musicMood:$('musicMood')?.value||'auto',
+      directorPlan:window.QTBSceneDirector?.exportPlan?.()||null, localScenePlan:window.QTBSmartSceneBuilder?.exportPlan?.()||null
+    };
+  }
+  function mergedStyle(){
+    const o=creatorOptions(), base={...(state.style||BUILT_INS.clean)};
+    base.visualStyle=o.visualStyle; base.colorStyle=o.colorPreset; base.motionStyle=o.motion; base.pace=o.pace;
+    base.transitionStyle=o.transition==='smart'?(base.transitionStyle||'clean cuts'):o.transition;
+    base.captionStyle=o.captionStyle; base.musicStyle=o.musicMood; base.brandName=o.brandName; base.topic=o.topic;
+    return base;
+  }
+
+  $('planBtn').onclick=async()=>{
+    if(!state.sourceFile){msg('planMsg','Hãy chọn Video của bạn trước.','err');return}
+    if(!state.style){msg('planMsg','Hãy chọn một phong cách dựng.','err');return}
+    $('planBtn').disabled=true;busy('planProgress',true);msg('planMsg','Đang hoàn tất upload nhanh video nguồn…');clearPlan(false);
+    try{
+      const sourceRef=await ensureSourceUploaded();if(!sourceRef)throw new Error('Không upload được video nguồn.');
+      const fd=new FormData();fd.append('sourceRef',sourceRef);fd.append('trimStart',$('trimStart')?.value||'0');fd.append('trimEnd',$('trimEnd')?.value||'0');fd.append('duration',$('duration').value);fd.append('ratio',$('ratio').value);fd.append('similarity',$('similarity').value);fd.append('templateId',document.body.dataset.selectedTemplateId||'');fd.append('templateData',JSON.stringify(state.templateData));fd.append('templateDataDirty',JSON.stringify(state.templateDataDirty));fd.append('style',JSON.stringify(mergedStyle()));fd.append('creatorOptions',JSON.stringify(creatorOptions()));fd.append('projectId',window.QTBCreatorUnified?.projectId||'');fd.append('assetNames',JSON.stringify(state.media.map(x=>x.file.name)));fd.append('mediaMode',$('mediaMode').value);state.media.forEach(x=>fd.append('media',x.file,x.file.name));
+      msg('planMsg','Upload xong · đang nghe nội dung, xem frame và chọn những đoạn tốt nhất…');const r=await fetch('/api/video60/plan',{method:'POST',body:fd});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không tạo được storyboard.');state.plan=d.plan;state.sourceId=d.sourceId;state.sourceDuration=Number(d.sourceDuration||0);if(d.plan.templateData){state.templateData={...d.plan.templateData};renderTemplateContract()}renderPlan();msg('planMsg',`Storyboard xong: ${d.plan.scenes.length} cảnh · ${Number(d.plan.totalSeconds||0).toFixed(1)}s${d.trim?` · đã cắt ${d.trim.duration}s`:''}${d.mediaAnalyzed?` · AI đã xem ${d.mediaAnalyzed} media`:''}.`,'good');
+    }catch(e){msg('planMsg',e.message,'err')}finally{$('planBtn').disabled=false;busy('planProgress',false)}
+  };
+  function renderPlan(){
+    if(!state.plan)return;
+    window.dispatchEvent(new CustomEvent('qtb:workflow',{detail:{type:'plan',ready:!!state.plan.scenes?.length}}));
+    $('planBox').classList.add('show');
+    const lock=state.plan.templateLock||null;
+    $('planSummary').innerHTML=`<b>${esc(state.plan.title||'Video 60s')}</b>${lock?` <span style="color:#a7f3d0">🔒 KHÓA MẪU ĐANG BẬT</span>`:''}<br>${esc(state.plan.summary||'')}<br><span style="color:#c4b5fd">Hook:</span> ${esc(state.plan.hook||'')}<br><span style="color:#94a3b8">${lock?'Bố cục, giới hạn chữ và chuyển động đã được khóa theo template. Bạn chỉ đổi nội dung và hình/B-roll trong vùng an toàn.':'Bạn có thể sửa camera, nhịp chuyển động, chuyển cảnh, caption và B-roll trước khi render.'}</span>`;
+    const cameraLabels={static:'Đứng yên',push_in:'Tiến gần',pull_out:'Lùi xa',pan_left:'Pan trái',pan_right:'Pan phải',tilt_up:'Ngước lên',tilt_down:'Hạ xuống',tracking:'Bám chủ thể',parallax:'Parallax',handheld:'Cầm tay',whip_left:'Whip trái',whip_right:'Whip phải',crash_zoom:'Crash zoom'};
+    const cameraOptions=lock?.allowedCameraMoves?.length?lock.allowedCameraMoves:Object.keys(cameraLabels);
+    const motionLabels={clean:'Sạch',dynamic:'Năng động',cinematic:'Điện ảnh',viral:'Viral'};
+    const transitionLabels={cut:'Cắt thẳng',fade:'Mờ dần',slide_left:'Trượt trái',slide_right:'Trượt phải',zoom:'Zoom',whip:'Whip'};
+    const effectFromCamera=x=>x==='push_in'?'zoom_in':x==='pull_out'?'zoom_out':x==='crash_zoom'?'punch':/^(pan_|tilt_|tracking|parallax)/.test(x)?'pan':'none';
+    const motionOptions=lock?.motionMode?[lock.motionMode]:Object.keys(motionLabels);
+    const transitionOptions=lock?.allowedTransitions?.length?lock.allowedTransitions:Object.keys(transitionLabels);
+    $('sceneList').innerHTML=(state.plan.scenes||[]).map((scene,i)=>{
+      scene.cameraMove=scene.cameraMove||({zoom_in:'push_in',zoom_out:'pull_out',punch:'crash_zoom',pan:'pan_right'}[scene.effect]||'static');
+      scene.motionMode=scene.motionMode||'clean';scene.transition=scene.transition||(i===0?'fade':'cut');
+      const mediaOptions=[`<option value="-1" ${!scene.useMedia?'selected':''}>Dùng video gốc</option>`].concat(state.media.map((m,idx)=>`<option value="${idx}" ${scene.useMedia&&Number(scene.assetIndex)===idx?'selected':''}>${esc(m.file.name)}</option>`)).join('');
+      const cameras=cameraOptions.map(x=>`<option value="${x}" ${scene.cameraMove===x?'selected':''}>${cameraLabels[x]}</option>`).join('');
+      const motions=motionOptions.map(x=>`<option value="${x}" ${scene.motionMode===x?'selected':''}>${motionLabels[x]}</option>`).join('');
+      const transitions=transitionOptions.map(x=>`<option value="${x}" ${scene.transition===x?'selected':''}>${transitionLabels[x]}</option>`).join('');
+      const role=scene.sceneRole==='hook'?'HOOK':scene.sceneRole==='ending'?'KẾT':'THÂN BÀI';
+      const headlineMax=Number(lock?.headlineMax?.[scene.sceneRole]||120),bodyMax=Number(lock?.bodyMax?.[scene.sceneRole]??220);
+      const sceneDuration=Math.max(.1,Number(scene.end)-Number(scene.start));
+      const timelineWidth=Math.max(6,Math.min(100,(sceneDuration/Math.max(1,Number(state.plan.totalSeconds)||60))*100));
+      const activeMedia=scene.useMedia?state.media[Number(scene.assetIndex)]:null;
+      const previewMedia=activeMedia?(activeMedia.file.type.startsWith('video/')?`<video src="${esc(activeMedia.url)}" muted playsinline></video>`:`<img src="${esc(activeMedia.url)}" alt="Media cảnh ${i+1}">`):(state.sourceUrl?`<video src="${esc(state.sourceUrl)}#t=${Math.max(0,Number(scene.start)||0)}" muted playsinline></video>`:'');
+      return `<div class="v60-scene" data-scene="${i}"><div class="v60-scene-layout"><div class="premium-scene-thumb v60-scene-visual">${previewMedia}<span class="v60-scene-visual-label">${activeMedia?esc(activeMedia.file.name):'Video nguồn · nhấn để xem cảnh'}</span></div><div class="v60-scene-main"><div class="v60-scene-head"><span class="v60-scene-no">${i+1}</span><span class="v60-scene-time" data-time>${Number(scene.start).toFixed(1)}s → ${Number(scene.end).toFixed(1)}s</span><span class="v60-scene-duration" data-duration>${sceneDuration.toFixed(1)} GIÂY</span><span class="v60-scene-effect" data-effect-label>${esc(cameraLabels[scene.cameraMove]||scene.cameraMove)} · ${role}</span></div><div class="v60-scene-progress"><i style="width:${timelineWidth.toFixed(1)}%"></i></div><div class="v60-scene-caption" data-caption-label>${esc(scene.caption||'(không caption)')}</div><div class="v60-scene-reason" data-reason-label>${esc(scene.reason||'')}</div><div class="v60-scene-tools"><button type="button" data-preview-scene>▶ Xem cảnh</button><button type="button" data-toggle-scene aria-expanded="true">Thu gọn</button><button type="button" data-change-media>＋ Media cảnh này</button><button type="button" data-move-scene="-1" title="Đưa cảnh lên">↑</button><button type="button" data-move-scene="1" title="Đưa cảnh xuống">↓</button><input data-scene-media-input type="file" accept="image/*,video/*" hidden></div><div class="v60-scene-editor"><label>Bắt đầu (s)<input data-field="start" type="number" min="0" step="0.1" value="${Number(scene.start).toFixed(2)}"></label><label>Kết thúc (s)<input data-field="end" type="number" min="0.1" step="0.1" value="${Number(scene.end).toFixed(2)}"></label><label>Camera${lock?' · đã khóa':''}<select data-field="camera">${cameras}</select></label><label>Nhịp chuyển động${lock?' · đã khóa':''}<select data-field="motionMode">${motions}</select></label><label>Chuyển cảnh<select data-field="transition">${transitions}</select></label><label>B-roll / hình ảnh<select data-field="asset">${mediaOptions}</select></label><label class="wide">Tiêu đề · tối đa ${headlineMax} ký tự<input data-field="caption" maxlength="${headlineMax}" type="text" value="${esc(scene.caption||'')}"></label>${bodyMax>0?`<label class="wide">Nội dung phụ · tối đa ${bodyMax} ký tự<input data-field="reason" maxlength="${bodyMax}" type="text" value="${esc(scene.reason||'')}"></label>`:''}</div></div></div></div>`;
+    }).join('');
+    $('sceneList').querySelectorAll('[data-scene]').forEach(card=>{
+      const i=Number(card.dataset.scene);
+      card.querySelectorAll('[data-field]').forEach(input=>input.addEventListener('change',e=>{
+        const scene=state.plan.scenes[i], field=e.target.dataset.field;
+        if(field==='start'||field==='end'){
+          let v=Math.max(field==='start'?0:0.1,Number(e.target.value)||0);
+          if(state.sourceDuration>0)v=Math.min(v,state.sourceDuration);
+          scene[field]=v;
+          if(scene.end<=scene.start)scene.end=Math.min(state.sourceDuration||scene.start+1,scene.start+1);
+          card.querySelector('[data-time]').textContent=`${Number(scene.start).toFixed(1)}s → ${Number(scene.end).toFixed(1)}s`;
+          card.querySelector('[data-duration]').textContent=`${Math.max(.1,Number(scene.end)-Number(scene.start)).toFixed(1)} GIÂY`;
+        }else if(field==='camera'){
+          scene.cameraMove=e.target.value;scene.effect=effectFromCamera(scene.cameraMove);card.querySelector('[data-effect-label]').textContent=`${cameraLabels[scene.cameraMove]||scene.cameraMove} · ${scene.sceneRole==='hook'?'HOOK':scene.sceneRole==='ending'?'KẾT':'THÂN BÀI'}`;
+        }else if(field==='motionMode'||field==='transition'){
+          scene[field]=e.target.value;
+        }else if(field==='asset'){
+          delete scene.assetId;delete scene.assetTransform;
+          const idx=Number(e.target.value);scene.useMedia=idx>=0;scene.assetIndex=idx>=0?idx:-1;renderPlan();
+        }else if(field==='caption'){
+          scene.caption=e.target.value;card.querySelector('[data-caption-label]').textContent=scene.caption||'(không caption)';
+        }else if(field==='reason'){
+          scene.reason=e.target.value;card.querySelector('[data-reason-label]').textContent=scene.reason||'';
+        }
+      }));
+      card.querySelector('.v60-scene-head').addEventListener('click',()=>previewScene(i));
+      card.querySelector('[data-caption-label]').addEventListener('click',()=>previewScene(i));
+      card.querySelector('.v60-scene-visual').addEventListener('click',()=>previewScene(i));
+      card.querySelector('[data-preview-scene]').addEventListener('click',()=>previewScene(i));
+      const sceneMediaInput=card.querySelector('[data-scene-media-input]');
+      card.querySelector('[data-change-media]').addEventListener('click',()=>sceneMediaInput.click());
+      sceneMediaInput.addEventListener('change',()=>{const file=sceneMediaInput.files?.[0];if(!file)return;state.media.push({file,url:URL.createObjectURL(file)});const scene=state.plan.scenes[i];scene.useMedia=true;scene.assetIndex=state.media.length-1;renderMedia();renderPlan();$('outputBox').classList.remove('show');msg('renderMsg',`Đã gắn ${file.name} vào cảnh ${i+1}. Hãy tạo bản test 10 giây để kiểm tra.`,'good')});
+      card.querySelectorAll('[data-move-scene]').forEach(button=>button.addEventListener('click',()=>{const next=i+Number(button.dataset.moveScene);if(next<0||next>=state.plan.scenes.length)return;[state.plan.scenes[i],state.plan.scenes[next]]=[state.plan.scenes[next],state.plan.scenes[i]];state.plan.scenes.forEach((scene,index)=>{scene.sceneRole=index===0?'hook':index===state.plan.scenes.length-1?'ending':'body'});renderPlan();$('outputBox').classList.remove('show')}));
+      card.querySelector('[data-toggle-scene]').addEventListener('click',e=>{const collapsed=card.classList.toggle('collapsed');e.currentTarget.setAttribute('aria-expanded',String(!collapsed));e.currentTarget.textContent=collapsed?'Mở chỉnh sửa':'Thu gọn chỉnh sửa'});
+    });
+  }
+
+  function previewScene(i){document.querySelectorAll('.v60-scene').forEach((card,index)=>card.classList.toggle('active',index===i));const s=state.plan?.scenes?.[i];if(!s||!state.sourceFile)return;$('sourcePreview').currentTime=Math.max(0,Number(s.start)||0);$('previewCaption').textContent=s.caption||' ';$('previewTag').textContent=`CẢNH ${i+1} · ${s.cameraMove||s.effect||'static'}`;try{$('sourcePreview').play()}catch(_){} }
+
+  $('quickTemplateBtn').onclick=async()=>{
+    if(!state.templateContract){msg('renderMsg','Hãy chọn template có khóa mẫu trước.','err');return}
+    const quickMedia=state.quickTemplateFile||state.media[0]?.file||state.sourceFile;
+    if(!quickMedia){msg('renderMsg','Hãy chọn ảnh/video test, thêm B-roll hoặc chọn video nguồn trước.','err');return}
+    const fd=new FormData();fd.append('sourceVideo',quickMedia,quickMedia.name);fd.append('trimStart',$('trimStart')?.value||'0');fd.append('trimEnd',$('trimEnd')?.value||'0');fd.append('templateId',state.templateContract.id);fd.append('templateContractVersion',String(state.templateContract.version));fd.append('templateData',JSON.stringify(state.templateData));fd.append('duration',$('quickTemplateDuration').value);
+    $('quickTemplateBtn').disabled=true;busy('renderProgress',true);msg('renderMsg','Đang dựng bản test trực tiếp, không gọi AI…');$('outputBox').classList.remove('show');
+    try{const r=await fetch('/api/video60/render-template-test',{method:'POST',body:fd});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không tạo được bản test.');if($('downloadSyncedSrt'))$('downloadSyncedSrt').hidden=true;state.outputUrl=d.url;$('outputVideo').src=d.url;$('downloadOutput').href=d.url;$('downloadOutput').download=d.name||'qtb-template-test.mp4';$('outputBox').classList.add('show');msg('renderMsg',`Đã tạo bản test ${Number(d.duration||0).toFixed(1)}s${d.trim?` · cắt từ ${d.trim.start}s đến ${d.trim.end}s`:''} · không dùng AI.`,'good');$('outputBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){msg('renderMsg',e.message,'err')}finally{$('quickTemplateBtn').disabled=false;busy('renderProgress',false)}
+  };
+
+  let activeRenderJobId='';
+  let renderPollTimer=0;
+  let renderStartedAt=0;
+  let lastPreflight=null;
+  let pendingRenderRequestKey='';
+  const renderWaiters=new Map();
+  const renderRecoveryProjectId=()=>{try{return new URLSearchParams(location.search).get('project')||localStorage.getItem('qtb_creator_unified_project_v320')||'default'}catch(_){return'default'}};
+  const renderRecoveryKey=()=>`qtb.creator.render.v106.${renderRecoveryProjectId()}`;
+  function readRenderRecovery(){try{const v=JSON.parse(localStorage.getItem(renderRecoveryKey())||'null');return v&&v.requestKey?v:null}catch(_){return null}}
+  function writeRenderRecovery(value){try{const prev=readRenderRecovery()||{};localStorage.setItem(renderRecoveryKey(),JSON.stringify({...prev,...value,projectId:renderRecoveryProjectId(),updatedAt:Date.now()}))}catch(_){}}
+  function clearRenderRecovery(jobId=''){try{const cur=readRenderRecovery();if(!cur||!jobId||!cur.jobId||String(cur.jobId)===String(jobId))localStorage.removeItem(renderRecoveryKey())}catch(_){}}
+  const renderStageGroup=stage=>({starting:'prepare',prepare:'prepare',scenes:'scenes',join:'template',captions:'template',template:'template',remotion:'template',finalize:'finalize',completed:'completed',failed:'finalize',cancelled:'finalize',queued:'queued'}[stage]||'queued');
+  const renderStageOrder=['queued','prepare','scenes','template','finalize','completed'];
+  const renderStageLabel=stage=>({queued:'Đang chờ lượt',starting:'Đang khởi động worker',prepare:'Đang chuẩn bị',scenes:'Đang dựng cảnh',join:'Đang ghép cảnh',captions:'Đang burn subtitle',template:'Đang khóa template',remotion:'Remotion đang render',finalize:'Đang hoàn tất MP4',completed:'Hoàn tất',failed:'Render lỗi',cancelled:'Đã hủy'}[stage]||stage||'Render job');
+  function currentTemplateId(){return document.body.dataset.selectedTemplateId||state.plan?.templateId||state.templateContract?.id||''}
+  function setRenderButtons(running,terminal=''){$('renderBtn').disabled=!!running;$('previewRenderBtn').disabled=!!running;$('renderCancelBtn').hidden=!running;$('renderRetryBtn').hidden=!(terminal==='failed'||terminal==='cancelled')}
+  function renderPreflight(d){lastPreflight=d;const grid=$('creatorPreflightGrid');const summary=$('creatorPreflightSummary');if(!grid||!summary)return;const checks=Array.isArray(d?.checks)?d.checks:[];grid.innerHTML=checks.map(x=>`<div class="v330-check ${x.ok?'ok':x.required?'bad':'warn'}"><i></i><div><b>${esc(x.label)}${x.required?' <em>BẮT BUỘC</em>':''}</b><span>${esc(x.detail||'')}</span>${!x.ok&&x.fix?`<small>${esc(x.fix)}</small>`:''}</div></div>`).join('');const blockers=checks.filter(x=>x.required&&!x.ok);summary.textContent=d?.ready?`Sẵn sàng render${d.templateId?' template':''} · ${checks.filter(x=>x.ok).length}/${checks.length} check OK`:blockers.length?`Chưa sẵn sàng · ${blockers.map(x=>x.label).join(', ')}`:'Không đọc được trạng thái';$('creatorPreflight').classList.toggle('ready',!!d?.ready);$('creatorPreflight').classList.toggle('blocked',!d?.ready)}
+  async function loadPreflight(){const templateId=currentTemplateId();$('preflightBtn').disabled=true;try{const r=await fetch(`/api/video60/preflight?templateId=${encodeURIComponent(templateId)}`,{cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không kiểm tra được môi trường.');renderPreflight(d);return d}catch(e){const d={success:false,ready:false,checks:[]};renderPreflight(d);$('creatorPreflightSummary').textContent=e.message;return d}finally{$('preflightBtn').disabled=false}}
+  function resolveRenderWaiter(jobId,value){const item=renderWaiters.get(jobId);if(item){renderWaiters.delete(jobId);item.resolve(value)}}
+  function setJobUi(job){if(!job)return;activeRenderJobId=job.id||activeRenderJobId;const pct=Math.max(0,Math.min(100,Number(job.progress)||0));const stage=renderStageGroup(job.stage);$('renderJobState').textContent=renderStageLabel(job.stage);$('renderJobPercent').textContent=`${pct}%`;$('renderJobProgressBar').style.width=`${pct}%`;$('renderJobId').textContent=job.id?`#${job.id}`:'—';const started=Number(job.startedAt||job.createdAt||renderStartedAt||Date.now());const elapsed=Math.max(0,Math.round((Date.now()-started)/1000));$('renderJobElapsed').textContent=`${elapsed}s`;const details=[];if(job.queuePosition)details.push(`hàng đợi #${job.queuePosition}`);if(job.currentScene&&job.totalScenes)details.push(`cảnh ${job.currentScene}/${job.totalScenes}`);if(job.duration)details.push(`${Number(job.duration).toFixed(1)}s`);if(job.cacheReused)details.push(`reuse ${job.cacheReused} cache`);$('renderJobMeta').textContent=details.join(' · ')||job.sourceName||'Creator render worker';const currentIndex=renderStageOrder.indexOf(stage);$('renderStageList').querySelectorAll('[data-stage]').forEach(el=>{const idx=renderStageOrder.indexOf(el.dataset.stage);el.classList.toggle('active',idx===currentIndex&&!['failed','cancelled'].includes(job.status));el.classList.toggle('done',idx<currentIndex||job.status==='completed');el.classList.toggle('bad',['failed','cancelled'].includes(job.status)&&el.dataset.stage==='finalize')});const logs=Array.isArray(job.logs)?job.logs.slice(-18):[];$('renderJobLogs').innerHTML=logs.length?logs.map(x=>`<div class="${x.level||'info'}"><time>${new Date(x.at||Date.now()).toLocaleTimeString('vi-VN')}</time><span>${esc(x.message||'')}</span></div>`).join(''):'<div>Chưa có log render.</div>';$('renderJobLogs').scrollTop=$('renderJobLogs').scrollHeight;busy('renderProgress',job.status==='queued'||job.status==='running');const legacyBar=$('renderProgress').querySelector('.v60-progress-bar');if(legacyBar){legacyBar.style.animation='none';legacyBar.style.transform='none';legacyBar.style.width=`${pct}%`}
+    if(job.status==='completed'){clearRenderRecovery(job.id);const subLink=$('downloadSyncedSrt');if(subLink){subLink.hidden=!job.subtitlesUrl;subLink.href=job.subtitlesUrl||'#';subLink.textContent=job.captionSync==='scene'?'Tải SRT theo cảnh':'Tải SRT đồng bộ';}clearTimeout(renderPollTimer);setRenderButtons(false,'completed');busy('renderProgress',false);state.outputUrl=job.outputUrl||'';$('outputVideo').src=job.outputUrl||'';$('downloadOutput').href=job.outputUrl||'#';$('downloadOutput').download=job.outputName||'qtb-creator-studio.mp4';$('outputBox').classList.add('show');msg('renderMsg',`${job.preview?'Bản test':'Video hoàn chỉnh'}: ${job.scenes||0} cảnh · ${Number(job.duration||0).toFixed(1)}s${job.cacheReused?` · reuse ${job.cacheReused} scene cache`:''}.`,'good');$('outputVideo').play().catch(()=>{});resolveRenderWaiter(job.id,{success:true,...job});}
+    else if(job.status==='failed'){clearRenderRecovery(job.id);clearTimeout(renderPollTimer);setRenderButtons(false,'failed');busy('renderProgress',false);msg('renderMsg',job.error||'Render thất bại.','err');resolveRenderWaiter(job.id,null)}
+    else if(job.status==='cancelled'){clearRenderRecovery(job.id);clearTimeout(renderPollTimer);setRenderButtons(false,'cancelled');busy('renderProgress',false);msg('renderMsg','Đã hủy render.','err');resolveRenderWaiter(job.id,null)}
+    else{writeRenderRecovery({jobId:job.id||activeRenderJobId,status:job.status||'running'});setRenderButtons(true,'');}
+    window.dispatchEvent(new CustomEvent('qtb:creator-render-update',{detail:{job}}));
+  }
+  async function fetchRenderJob(jobId){const r=await fetch(`/api/video60/render-job/${encodeURIComponent(jobId)}`,{cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không đọc được render job.');return d.job}
+  async function pollRenderJob(jobId){clearTimeout(renderPollTimer);try{const job=await fetchRenderJob(jobId);setJobUi(job);if(job&&['queued','running'].includes(job.status))renderPollTimer=setTimeout(()=>pollRenderJob(jobId),900)}catch(e){msg('renderMsg',`Mất kết nối trạng thái render: ${e.message}`,'err');renderPollTimer=setTimeout(()=>pollRenderJob(jobId),1800)}}
+  function waitForRenderJob(jobId){return new Promise(resolve=>renderWaiters.set(jobId,{resolve}))}
+  function buildRenderJobForm(previewSeconds=0,overrides={}){
+    const fd=new FormData();
+    fd.append('sourceId',state.sourceId);fd.append('plan',JSON.stringify(state.plan));fd.append('templateId',currentTemplateId());fd.append('templateContractVersion',String(state.templateContract?.version||state.plan?.templateContract?.version||''));fd.append('templateData',JSON.stringify(state.templateData));fd.append('style',JSON.stringify({...mergedStyle(),...(overrides.style||{})}));fd.append('ratio',overrides.ratio||$('ratio').value);fd.append('projectId',window.QTBCreatorUnified?.projectId||'');fd.append('creatorSuite',JSON.stringify(window.QTBCreatorSuite?.exportState?.()||{}));
+    if(Number.isInteger(overrides.previewSceneIndex))fd.append('previewSceneIndex',String(overrides.previewSceneIndex));
+    if(overrides.clientRequestId)fd.append('clientRequestId',String(overrides.clientRequestId));if(previewSeconds>0)fd.append('previewSeconds',String(previewSeconds));if(overrides.priority)fd.append('priority',String(overrides.priority));if(overrides.label)fd.append('label',String(overrides.label));if(overrides.batchGroup)fd.append('batchGroup',String(overrides.batchGroup));if(overrides.exportPreset)fd.append('exportPreset',String(overrides.exportPreset));
+    state.media.forEach(x=>fd.append('media',x.file,x.file.name));return fd;
+  }
+  async function enqueueRenderJob(previewSeconds=0,overrides={}){
+    if(!state.plan||!state.sourceId)throw new Error('Hãy tạo storyboard trước.');
+    if(window.QTBSceneTools?.check().some(x=>x.level==='error'))throw new Error('Có cảnh cần sửa. Xem mục Kiểm tra trước khi xuất.');
+    if(previewSeconds<=0&&!overrides.skipQA&&window.QTBCreatorUnified?.quality){const q=window.QTBCreatorUnified.quality();if(q.score<50||q.issues?.some(x=>x[0]==='bad'))throw new Error('Final QA đang có blocker. Mở tab Final QA và sửa trước khi render.');window.QTBCreatorUnified.commit?.('pre-render')}
+    if(window.QTBCreatorUpgrade){const report=await window.QTBCreatorUpgrade.check();if(!report.ready)throw Error('Có lỗi ở mục Kiểm tra và phụ đề. Sửa trước khi xuất.');const voice=window.QTBCreatorSuite?.exportState?.()||{};if((['tts','mix'].includes(voice.voice?.mode)||voice.subtitles?.enabled!==false&&voice.subtitles?.sync==='audio')&&!confirm('Lượt dựng này dùng dịch vụ giọng đọc/nhận dạng trên máy chủ. Creator không trừ Coin render riêng; phí API của chủ web được tính theo dịch vụ đang cấu hình. Tiếp tục?'))throw Error('Đã giữ bản nháp, chưa gửi render.');}
+    if(!overrides.skipPreflight){const preflight=await loadPreflight();if(!preflight?.ready)throw new Error('Preflight còn blocker bắt buộc. Sửa các mục màu đỏ rồi kiểm tra lại.');}
+    const requestKey=overrides.clientRequestId||pendingRenderRequestKey||(`cr_${Date.now()}_${Math.random().toString(36).slice(2,12)}`);pendingRenderRequestKey=requestKey;writeRenderRecovery({requestKey,jobId:'',status:'pending',createdAt:Date.now(),previewSeconds:Number(previewSeconds)||0});const form=buildRenderJobForm(previewSeconds,{...overrides,clientRequestId:requestKey});const r=await fetch('/api/video60/render-job',{method:'POST',headers:{'X-Idempotency-Key':requestKey},body:form});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không tạo được render job.');pendingRenderRequestKey='';writeRenderRecovery({requestKey,jobId:d.job?.id||'',status:d.job?.status||'queued'});return d.job;
+  }
+  async function renderVideo(previewSeconds=0,overrides={}){
+    setRenderButtons(true,'');busy('renderProgress',true);$('outputBox').classList.remove('show');renderStartedAt=Date.now();msg('renderMsg',Number.isInteger(overrides.previewSceneIndex)?'Đang dựng bản xem thử cảnh…':previewSeconds>0?'Đang tạo render job cho 10 giây đầu…':'Đang tạo render job final…');
+    try{const job=await enqueueRenderJob(previewSeconds,overrides);activeRenderJobId=job.id;const waitPromise=waitForRenderJob(activeRenderJobId);setJobUi(job);msg('renderMsg',job.queuePosition?`Đã vào hàng đợi #${job.queuePosition}.`:'Render worker đã nhận job.');pollRenderJob(activeRenderJobId);return await waitPromise}catch(e){setRenderButtons(false,'failed');busy('renderProgress',false);msg('renderMsg',e.message,'err');return null}
+  }
+  async function cancelActiveRender(){if(!activeRenderJobId)return;try{const r=await fetch(`/api/video60/render-job/${encodeURIComponent(activeRenderJobId)}/cancel`,{method:'POST'});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không hủy được render.');setJobUi(d.job)}catch(e){msg('renderMsg',e.message,'err')}}
+  async function retryActiveRender(){if(!activeRenderJobId)return null;try{const r=await fetch(`/api/video60/render-job/${encodeURIComponent(activeRenderJobId)}/retry`,{method:'POST'});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Không retry được render.');renderStartedAt=Date.now();const waitPromise=waitForRenderJob(activeRenderJobId);setJobUi(d.job);pollRenderJob(activeRenderJobId);return await waitPromise}catch(e){msg('renderMsg',e.message,'err');return null}}
+  async function attachRenderJob(jobId){if(!jobId)return;try{const job=await fetchRenderJob(jobId);activeRenderJobId=job.id;renderStartedAt=Number(job.startedAt||job.createdAt||Date.now());setJobUi(job);if(['queued','running'].includes(job.status))pollRenderJob(job.id);$('renderJobCenter')?.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){msg('renderMsg',e.message,'err')}}
+  async function restoreRenderAfterReload(){const rec=readRenderRecovery();if(!rec?.requestKey)return;const age=Date.now()-Number(rec.createdAt||rec.updatedAt||0);if(age>6*60*60*1000){clearRenderRecovery();return}pendingRenderRequestKey=String(rec.requestKey||'');try{let job=null;if(rec.jobId){try{job=await fetchRenderJob(rec.jobId)}catch(_){job=null}}if(!job){const r=await fetch(`/api/video60/render-job/by-request/${encodeURIComponent(rec.requestKey)}`,{cache:'no-store'});if(r.ok){const d=await r.json();if(d.success)job=d.job}}if(!job)return;pendingRenderRequestKey='';activeRenderJobId=job.id;writeRenderRecovery({requestKey:rec.requestKey,jobId:job.id,status:job.status});renderStartedAt=Number(job.startedAt||job.createdAt||Date.now());setJobUi(job);if(['queued','running'].includes(job.status)){msg('renderMsg','Đã khôi phục render đang chạy sau khi tải lại trang.','good');pollRenderJob(job.id)}}catch(_){/* giữ requestKey để lần bấm Render tiếp theo dùng lại idempotency key */}}
+  $('previewRenderBtn').onclick=()=>renderVideo(10);
+  $('renderBtn').onclick=()=>renderVideo(0);
+  $('renderCancelBtn').onclick=cancelActiveRender;
+  $('renderRetryBtn').onclick=retryActiveRender;
+  $('preflightBtn').onclick=()=>loadPreflight();
+  setTimeout(loadPreflight,350);
+  setTimeout(restoreRenderAfterReload,900);
+  $('useOutputBtn').onclick=()=>{if(!state.outputUrl)return;try{localStorage.setItem('qtb_current_video_v1',JSON.stringify({url:state.outputUrl,name:'qtb-creator-studio.mp4',source:'Creator Studio',savedAt:Date.now()}));msg('renderMsg','Đã đặt video này làm video hiện tại của QTB.AI.','good')}catch(e){msg('renderMsg','Không lưu được video hiện tại.','err')}};
+
+  async function loadStatus(){
+    try{const r=await fetch('/api/video60/status',{cache:'no-store'});const d=await r.json();state.status=d;const pill=$('apiPill');if(d.ready){pill.classList.add('ok');$('apiText').textContent='OpenAI + FFmpeg sẵn sàng'}else{pill.classList.add('bad');const missing=[];if(!d.components?.openaiReady)missing.push('OPENAI_API_KEY');if(!d.components?.renderReady)missing.push('FFmpeg');$('apiText').textContent='Thiếu: '+(missing.join(' + ')||'cấu hình')}}catch(_){$('apiPill').classList.add('bad');$('apiText').textContent='Không đọc được trạng thái server'}
+  }
+  async function applyReferenceAIStoryboard(jobId,draft){
+    if(!state.sourceFile)throw Error('Chọn Video của bạn trước khi áp dụng storyboard.');
+    if(state.templateContract||currentTemplateId())throw Error('Template đang khóa. Chuyển sang dựng tự do trước; bản nháp AI vẫn được giữ.');
+    if(activeRenderJobId){const job=await fetchRenderJob(activeRenderJobId);if(['queued','running'].includes(job.status))throw Error('Chờ render hiện tại hoàn tất trước.');}
+    if(!confirm('Áp dụng bản nháp này vào video nguồn và thay storyboard hiện tại? Script TTS riêng nếu có sẽ dùng lời đọc của bản nháp. Bước này không tạo giọng hay gọi AI thêm.'))return false;
+    const file=state.sourceFile,draftFingerprint=JSON.stringify(draft);const sourceRef=await ensureSourceUploaded();
+    const response=await fetch(`/api/video60/reference-ai/${encodeURIComponent(jobId)}/prepare-source`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sourceRef,plan:draft,trimStart:$('trimStart').value,trimEnd:$('trimEnd').value})}),data=await response.json();
+    if(!response.ok||!data.success)throw Error(data.error||'Không áp dụng được storyboard.');
+    if(file!==state.sourceFile||state.templateContract||currentTemplateId()||JSON.stringify(window.QTBSceneDirector?.exportPlan?.())!==draftFingerprint)throw Error('Nguồn, bản nháp hoặc template vừa đổi. Kiểm tra lại rồi áp dụng.');
+    window.QTBCreatorUnified?.commit?.('before-reference-ai-source');state.plan=data.plan;state.sourceId=data.sourceId;state.sourceDuration=data.sourceDuration;state.outputUrl='';$('outputBox').classList.remove('show');
+    if($('downloadSyncedSrt'))$('downloadSyncedSrt').hidden=true;const suite=window.QTBCreatorSuite?.exportState?.();if(suite?.voice){suite.voice.script='';window.QTBCreatorSuite.importState(suite)}$('duration').value=String(draft.totalSeconds);$('ratio').value=draft.ratio||'9:16';setPreviewRatio();renderPlan();window.QTBCreatorUnified?.commit?.('reference-ai-source');return true;
+  }
+  async function beginReferenceFreeMode(){
+    if(activeRenderJobId){const job=await fetchRenderJob(activeRenderJobId);if(['queued','running'].includes(job.status))throw Error('Chờ render hoàn tất trước khi đổi chế độ.');}
+    if(!window.confirm('Chuyển sang dựng tự do sẽ bỏ lựa chọn template và storyboard hiện tại. Video nguồn, ảnh và nội dung nhập vẫn được giữ. Tiếp tục?'))return false;
+    window.QTBCreatorUnified?.commit?.('before-reference-free-mode');
+    window.QTBCreatorTemplateCenter?.clearSelection?.();
+    delete document.body.dataset.selectedTemplateId;loadTemplateContract({id:''});
+    window.QTBCreatorUnified?.commit?.('reference-free-mode');return true;
+  }
+  async function applyReferenceTiming(report){
+    const original=state.plan,sourceId=state.sourceId;
+    if(!original||!sourceId)throw Error('Chọn video của bạn và tạo storyboard trước, rồi quay lại áp dụng nhịp mẫu.');
+    if(state.templateContract||currentTemplateId())throw Error('Template đang khóa bố cục. Chuyển sang dựng tự do để áp dụng nhịp mẫu.');
+    if(activeRenderJobId){const job=await fetchRenderJob(activeRenderJobId);if(['queued','running'].includes(job.status))throw Error('Chờ render hiện tại hoàn tất trước khi đổi storyboard.');}
+    if(state.plan!==original||state.sourceId!==sourceId)throw Error('Dự án vừa thay đổi. Hãy thử áp dụng lại.');
+    const next=window.QTBReferenceStructure.apply(original,report,state.sourceDuration);
+    if(!window.confirm(`Thay nhịp storyboard hiện tại bằng ${next.scenes.length} cảnh từ mẫu? Nội dung lấy từ video nguồn của bạn. Có thể Hoàn tác trong Creator.`))return;
+    window.QTBCreatorUnified?.commit?.('before-reference-timing');
+    state.plan=next;state.outputUrl='';$('outputBox').classList.remove('show');
+    if($('downloadSyncedSrt'))$('downloadSyncedSrt').hidden=true;
+    renderPlan();window.QTBCreatorUnified?.commit?.('reference-timing');return true;
+  }
+  const PROJECT_FIELDS=['ratio','duration','article','brandName','topic','sceneMode','visualMode','visualStyle','colorPreset','motion','pace','transition','captionStyle','musicMood','mediaMode','similarity','trimStart','trimEnd','quickTemplateDuration'];
+  function exportProjectData(){return {fields:Object.fromEntries(PROJECT_FIELDS.map(id=>[id,$(id)?.value||''])),learn:[...document.querySelectorAll('#learnChecks [data-learn]')].map(el=>({key:el.dataset.learn,checked:el.checked})),templateId:currentTemplateId(),templateContract:state.templateContract,templateDataDirty:state.templateDataDirty,sourceDuration:state.sourceDuration,directorPlan:window.QTBSceneDirector?.exportPlan?.()||null,localScenePlan:window.QTBSmartSceneBuilder?.exportPlan?.()||null};}
+  function projectFiles(){return {source:state.sourceFile,reference:state.refFile,quick:state.quickTemplateFile,media:state.media.map(m=>m.missing?null:m.file),sourceId:state.sourceId};}
+  async function restoreProjectData(data,files={},sourceId=''){
+    ++templateContractRequest;resetSourceUpload();setSource(files.source||null,{restore:true});setRef(files.reference||null);
+    for(const m of state.media)if(m.url)URL.revokeObjectURL(m.url);
+    state.media=(files.media||[]).map((f,i)=>({file:f||new File([],data.projectFiles?.media?.[i]?.name||'Tệp bị thiếu',{type:data.projectFiles?.media?.[i]?.mime||'image/jpeg'}),url:f?URL.createObjectURL(f):'',missing:!f}));
+    state.quickTemplateFile=files.quick||null;$('quickTemplateMediaName').textContent=files.quick?.name||'Có thể dùng B-roll hoặc video nguồn';
+    const settings=data.projectSettings||{};for(const [id,value]of Object.entries(settings.fields||{}))if(PROJECT_FIELDS.includes(id)&&$(id))$(id).value=String(value);
+    for(const row of settings.learn||[]){const el=[...document.querySelectorAll('#learnChecks [data-learn]')].find(e=>e.dataset.learn===row.key);if(el)el.checked=!!row.checked}
+    state.templateContract=settings.templateContract||null;state.templateData=data.templateData?JSON.parse(JSON.stringify(data.templateData)):{};state.templateDataDirty=settings.templateDataDirty||{};
+    if(settings.templateId)document.body.dataset.selectedTemplateId=settings.templateId;else delete document.body.dataset.selectedTemplateId;
+    window.QTBCreatorTemplateCenter?.restoreSelection?.(settings.templateId||'');renderTemplateContract();
+    state.plan=data.plan?JSON.parse(JSON.stringify(data.plan)):null;state.sourceId=sourceId;state.sourceDuration=Number(settings.sourceDuration)||0;state.outputUrl='';$('outputBox').classList.remove('show');
+    if(data.style)state.style=JSON.parse(JSON.stringify(data.style));state.styleSource=data.styleSource||state.styleSource;updateStyleUI();setPreviewRatio();renderMedia();renderPlan();
+    window.QTBSceneDirector?.restorePlan?.(settings.directorPlan||null);window.QTBSmartSceneBuilder?.restorePlan?.(settings.localScenePlan||null);
+    window.QTBCreatorSuite?.importState?.(data.creatorSuite||null);
+  }
+  window.QTBCreatorCore={ensureSourceUploaded,exportProjectData,projectFiles,restoreProjectData,applyReferenceAIStoryboard,beginReferenceFreeMode,applyReferenceTiming,state,renderPlan,previewScene,renderVideo,enqueueRenderJob,attachRenderJob,setPreviewRatio,clearPlan,mergedStyle,creatorOptions,loadStatus,loadPreflight,currentTemplateId,renderTemplateContract,updateTemplatePreview};
+  window.dispatchEvent(new CustomEvent('qtb:creator-core-ready'));
+  loadStatus();
+})();
+</script>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id);let motionPlan=null;const message=(id,text,type='')=>{const el=$(id);el.textContent=text||'';el.className='motion-msg'+(type?' '+type:'')};const escapeHtml=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('motionToggle').onclick=()=>{const open=$('motionBody').classList.toggle('show');$('motionToggle').textContent=open?'Đóng chế độ':'Mở chế độ này'};
+$('motionPlanBtn').onclick=async()=>{const article=$('motionArticle').value.trim();if(article.length<30){message('motionPlanMsg','Hãy nhập bài viết dài hơn một chút.','err');return}$('motionPlanBtn').disabled=true;message('motionPlanMsg','AI đang viết lời đọc và chia bố cục infographic…');try{const r=await fetch('/api/motion/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({article,creatorAi:$('motionAI').value,topic:$('motionTopic').value,scenes:$('motionCount').value,duration:$('motionDuration').value,brand:$('motionBrand').value})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Không tạo được storyboard');motionPlan=d.plan;renderMotionScenes();message('motionPlanMsg',`Đã tạo ${motionPlan.scenes.length} cảnh bằng ${d.provider||'AI'}. Kiểm tra lời đọc trước khi xuất.`,'good')}catch(e){message('motionPlanMsg',e.message,'err')}finally{$('motionPlanBtn').disabled=false}};
+function renderMotionScenes(){const box=$('motionScenes');box.classList.add('show');$('motionRenderActions').classList.add('show');box.innerHTML=motionPlan.scenes.map((s,i)=>`<div class="motion-scene"><i>${i+1}</i><div><input data-motion-head="${i}" value="${escapeHtml(s.headline)}"><textarea data-motion-text="${i}">${escapeHtml(s.text)}</textarea><span style="color:#77828f;font-size:7px">${escapeHtml(s.layout)} · ${Number(s.seconds).toFixed(1)}s</span></div></div>`).join('');box.querySelectorAll('[data-motion-head]').forEach(x=>x.oninput=()=>motionPlan.scenes[+x.dataset.motionHead].headline=x.value);box.querySelectorAll('[data-motion-text]').forEach(x=>x.oninput=()=>{motionPlan.scenes[+x.dataset.motionText].text=x.value;motionPlan.narration=motionPlan.scenes.map(s=>s.text).join(' ')})}
+$('motionRenderBtn').onclick=async()=>{if(!motionPlan)return;$('motionRenderBtn').disabled=true;message('motionRenderMsg','Đang tạo giọng đọc, nền chuyển động, phụ đề và xuất video…');try{const fd=new FormData();fd.append('plan',JSON.stringify(motionPlan));fd.append('ratio',$('motionRatio').value);fd.append('voice',$('motionVoice').value);[...$('motionMedia').files].forEach(f=>fd.append('media',f,f.name));const r=await fetch('/api/motion/render',{method:'POST',body:fd});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'Không xuất được video');$('motionVideo').src=d.url;$('motionDownload').href=d.url;$('motionDownload').download=d.name;$('motionOutput').classList.add('show');message('motionRenderMsg',`Đã xuất ${d.scenes} cảnh · ${Number(d.duration).toFixed(1)} giây.`,'good')}catch(e){message('motionRenderMsg',e.message,'err')}finally{$('motionRenderBtn').disabled=false}};
+})();
+</script>
+<script defer="" src="/js/qtb-reference-structure.js?v=1.0.20"></script>
+<script defer="" src="/js/qtb-reference-analysis.js?v=1.0.24"></script>
+<script defer="" src="/js/qtb-reference-ai.js?v=1.0.22"></script>
+<script defer="" src="/js/qtb-creator-persistence.js?v=1.0.24"></script>
+<script defer="" src="/js/qtb-creator-integrated.js?v=1.0.27"></script>
+<script defer="" src="/js/qtb-creator-complete.js?v=1.0.23"></script>
+<script defer="" src="/js/qtb-scene-director.js?v=1.0.23"></script>
+<script defer="" src="/js/qtb-eleven-voices-v142.js?v=1.0.42"></script>
+<script defer="" src="/js/qtb-creator-suite.js?v=1.0.24"></script>
+<script defer src="/js/qtb-creator-upgrade.js?v=1.0.24"></script>
+<script defer="" src="/js/qtb-creator-editor-v1000.js?v=1.0.27"></script>
+<script defer="" src="/js/qtb-creator-easy-edit-v103.js?v=1.0.3"></script>
+<script defer="" src="/js/qtb-creator-ai-v1000.js?v=10.00.0"></script>
+<script defer="" src="/js/qtb-v500-production.js?v=5.00.0"></script>
+<script defer="" src="/js/qtb-creator-copilot.js?v=6.30.0"></script>
+<script defer="" src="/js/qtb-quality-gate.js?v=6.50.0"></script>
+<script defer="" src="/js/qtb-ai-router-v860.js?v=8.60.0"></script>
+<script defer="" src="/js/qtb-desktop-bridge.js?v=6.50.0"></script>
+<script src="/js/qtb-smart-scene-engine-v1034.js?v=10.34.0"></script>
+<script src="/js/qtb-smart-asset-matcher-v1036.js?v=10.36.0"></script>
+<script src="/js/qtb-visual-consistency-v1036.js?v=10.36.0"></script>
+<script src="/js/qtb-edit-history.js?v=1.0.9-features1"></script>
+<script src="/js/qtb-creator-smart-scenes-v1036.js?v=1.0.23"></script>
+<script src="/js/qtb-template-smart-engine-v1033.js?v=10.33.0"></script>
+<script src="/js/qtb-premium.js?v=1.0.23"></script>
+<script defer="" src="/js/qtb-creator-oneclick-v1040.js?v=10.40.0"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=1.0.19"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=1.0.20"></script>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>

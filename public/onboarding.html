@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>QTB.AI — Thiết lập ban đầu</title><link href="/css/qtb-brand.css" rel="stylesheet"/><link href="/css/qtb-onboarding.css" rel="stylesheet"/><link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=1.0.13-touch1"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head><body class="qtb-consistent qtb-unified" data-qtb-page="onboarding">
+<main class="setup-shell">
+<header class="setup-head"><a class="brand" href="/">QTB.AI</a><div><h1>Thiết lập ban đầu</h1><p>Kiểm tra máy, cấu hình AI và chạy thử trước khi dùng Creator.</p></div><span class="status" id="overall">Đang kiểm tra…</span></header>
+<section class="progress"><div id="bar"></div></section>
+<nav class="steps" id="stepsNav"></nav>
+<section class="panel active" data-step="1"><h2>1. Kiểm tra hệ thống</h2><p>QTB.AI tự kiểm tra Node, FFmpeg, Creator/Remotion, browser, ổ lưu và database.</p><div class="health-grid" id="healthList"></div><div class="actions"><button id="refreshHealth">Kiểm tra lại</button><button class="secondary" id="repair">Tự sửa lỗi an toàn</button></div><pre class="log" hidden="" id="repairLog"></pre></section>
+<section class="panel" data-step="2"><h2>2. Cấu hình AI</h2><p>Chỉ nhập dịch vụ bạn dùng. Key được lưu vào <code>.env</code> trên máy local; trang không hiển thị lại key đã lưu.</p><div class="form-grid"><label>Gemini API Key<input autocomplete="off" id="GEMINI_API_KEY" placeholder="Gemini TTS" type="password"/></label><label>ElevenLabs API Key<input autocomplete="off" id="ELEVENLABS_API_KEY" placeholder="TTS cao cấp" type="password"/></label><label>ElevenLabs Voice ID<input autocomplete="off" id="ELEVENLABS_VOICE_ID" placeholder="Voice ID"/></label><label>Groq API Key<input autocomplete="off" id="GROQ_API_KEY" placeholder="STT" type="password"/></label><label>STT API Key<input autocomplete="off" id="STT_API_KEY" placeholder="Fallback STT" type="password"/></label><label>OpenAI API Key<input autocomplete="off" id="OPENAI_API_KEY" placeholder="AI storyboard/director" type="password"/></label></div><div class="actions"><button id="saveConfig">Lưu cấu hình</button><span id="configMsg"></span></div></section>
+<section class="panel" data-step="3"><h2>3. Kiểm tra Creator</h2><p>Chạy preflight của Creator để chắc queue, template engine và renderer đã sẵn sàng.</p><div class="health-grid" id="creatorHealth"></div><div class="actions"><button id="creatorCheck">Chạy Creator Preflight</button><a class="button secondary" href="/video60.html">Mở Creator</a></div></section>
+<section class="panel" data-step="4"><h2>4. Test giọng nói</h2><p>Nghe thử TTS trước khi tạo video. Nếu chưa có API key, bước này có thể bỏ qua.</p><div class="voice-test"><input aria-label="Nội dung đọc thử" id="voiceText" value="Xin chào, đây là bài kiểm tra giọng nói của QTB.AI."/><button id="voiceTest">Tạo voice thử</button><audio controls="" hidden="" id="voiceAudio"></audio><span id="voiceMsg"></span></div></section>
+<section class="panel" data-step="5"><h2>5. Hoàn tất</h2><div class="finish-card"><div class="checkmark">✓</div><h3>Máy đã sẵn sàng</h3><p>Bạn có thể mở Creator, tạo storyboard, chọn template và đưa video vào hàng chờ render.</p><div class="actions center"><button id="complete">Hoàn tất thiết lập</button><a class="button secondary" href="/video60.html">Vào Creator</a></div></div></section>
+<footer class="nav-actions"><button class="secondary" id="prev">← Quay lại</button><span id="stepText"></span><button id="next">Tiếp tục →</button></footer>
+</main><script src="/js/qtb-onboarding.js"></script><script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body></html>

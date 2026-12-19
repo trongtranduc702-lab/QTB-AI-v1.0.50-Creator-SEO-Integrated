@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Threads City</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/qtb-dashboard.css?v=2.36.1">
+  <link rel="stylesheet" href="/css/qtb-brand.css?v=2.24.3">
+  <link rel="stylesheet" href="/css/qtb-declutter-v104.css?v=1.0.4">
+  <link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1">
+  <link rel="stylesheet" href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1">
+  <link rel="stylesheet" href="/css/qtb-v233-app.css?v=2.33.0">
+  <link rel="stylesheet" href="/css/qtb-v234-product.css?v=utility-spacing-1">
+  <link rel="stylesheet" href="/css/qtb-v236-personal.css?v=utility-spacing-1">
+  <link rel="stylesheet" href="/css/qtb-qubi.css?v=1.0.28">
+  <link rel="stylesheet" href="/css/qtb-threads-studio.css?v=voice-preview-2">
+
+  <script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+  <script defer src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+  <script defer src="/js/qtb-qubi.js?v=1.0.28"></script>
+<link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<script defer src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-unified" data-qtb-page="threads">
+<main class="qtb-dashboard-main tc-page">
+  <header class="tc-heading"><h1>Threads City</h1><p>Chọn clip nền, thêm ảnh theo cảnh rồi tạo giọng đọc.</p></header>
+  <section id="tcWork" class="tc-work" data-stage="idle" aria-label="Qubi theo dõi công việc">
+    <div class="tc-work-row"><button id="tcWorkToggle" class="tc-qubi-label" type="button" aria-expanded="false" aria-controls="tcWorkMore">Qubi · 1/4</button><strong id="tcWorkTitle" role="status" aria-live="polite">Chọn clip nền để bắt đầu</strong><a id="tcWorkLink" href="#tcBackground">Chọn clip nền</a></div>
+    <p id="tcStatus" role="status" aria-live="polite"></p>
+    <progress id="tcWorkProgress" max="100" hidden aria-label="Tiến độ công việc"></progress>
+    <div id="tcWorkMore" hidden>
+      <p id="tcWorkDetail">Qubi báo tiến độ nhận chữ, tạo giọng và xuất video tại đây.</p>
+      <small id="tcSaveState" role="status" aria-live="polite">Đang kết nối nơi lưu bản nháp…</small>
+    </div>
+    <div class="tc-work-actions">
+      <button class="tc-secondary" id="tcSaveProject" type="button" hidden>Thử đồng bộ lại</button>
+      <button class="tc-secondary" id="tcSaveCopy" type="button" hidden>Lưu bản sao</button>
+      <button class="tc-secondary" id="tcLoadServer" type="button" hidden>Mở bản máy chủ</button>
+      <button class="tc-secondary" id="tcCancelJob" type="button" hidden>Hủy tác vụ</button>
+      <button class="tc-secondary" id="tcRetryJob" type="button" hidden>Thử lại phần chưa xong</button>
+      <button class="tc-secondary" id="tcResumeJob" type="button" hidden>Theo dõi lại</button>
+    </div>
+  </section>
+  <div class="tc-layout">
+    <form id="tcForm" class="tc-form">
+      <details class="tc-section tc-step" id="tcSources" open>
+        <summary class="tc-step-heading"><span><b>1</b> Clip nền</span></summary>
+        <label class="tc-upload tc-background-upload">
+          <span class="tc-background-title">Chọn clip nền trước</span>
+          <span id="tcBackgroundName">MP4, MOV, WEBM · tối đa 50 MB · tự tắt tiếng nền.</span>
+          <input id="tcBackground" type="file" accept="video/mp4,video/quicktime,video/webm" aria-label="Chọn clip nền">
+        </label>
+      </details>
+      <details class="tc-section tc-step" id="tcImageSection" hidden>
+        <summary class="tc-step-heading"><span><b>2</b> Ảnh và lời đọc</span><small id="tcCount">0/10 ảnh</small></summary>
+        <label class="tc-upload tc-upload-main">Chọn nhiều ảnh<input id="tcShots" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <small>Chọn ảnh theo thứ tự xuất hiện, tối đa 10 ảnh và 20 MB mỗi ảnh.</small>
+        <p class="tc-hint" id="tcReadHint">Bấm Nhận chữ phần còn thiếu để điền lời đọc từ ảnh. Bạn có thể sửa chữ trong từng cảnh.</p>
+        <div id="tcList" class="tc-list"></div>
+        <div class="tc-scene-actions"><button id="tcAddScene" class="tc-secondary" type="button">Thêm cảnh</button><button id="tcReadAll" class="tc-secondary" type="button">Nhận chữ phần còn thiếu</button></div>
+        <button id="tcContinueVoice" class="tc-primary" type="button" hidden>Tiếp tục sang giọng đọc</button>
+      </details>
+      <details class="tc-section tc-step" id="tcVoiceSection" hidden>
+        <summary class="tc-step-heading"><span><b>3</b> Giọng đọc</span></summary>
+        <div class="tc-voice-card">
+          <div class="tc-voice-picker">
+            <div class="tc-voice-choice">
+              <label class="tc-field" for="tcVoice">Giọng ElevenLabs mặc định</label>
+              <select id="tcVoice"></select>
+            </div>
+            <button type="button" id="tcVoicePreview" class="tc-secondary tc-voice-trigger" aria-controls="tcVoiceTimeline">
+              <span class="tc-voice-icon" aria-hidden="true"></span><span id="tcVoicePreviewLabel">Nghe thử</span>
+            </button>
+          </div>
+          <div id="tcVoiceTimeline" class="tc-voice-timeline" hidden>
+            <input id="tcVoiceSeek" type="range" min="0" max="1" value="0" step="0.05" aria-label="Vị trí phát mẫu giọng">
+            <output for="tcVoiceSeek" id="tcVoiceClock">0:00 / 0:00</output>
+          </div>
+          <audio id="tcVoiceSample" preload="none" aria-hidden="true" hidden></audio>
+          <p id="tcVoiceStatus" class="tc-voice-status" role="status"></p>
+        </div>
+        <button id="tcMakeVoice" type="button" class="tc-primary">Tạo giọng đọc</button>
+        <p id="tcVoiceState" class="tc-hint"></p>
+      </details>
+      <details class="tc-section tc-step" id="tcExportSection" hidden>
+        <summary class="tc-step-heading"><span><b>4</b> Xuất video</span><small id="tcTotal">Chưa tạo giọng</small></summary>
+        <details class="tc-settings"><summary>Căn ảnh trên video</summary><label class="tc-field" for="tcWidth">Độ rộng ảnh <output id="tcWidthValue">92%</output></label><input id="tcWidth" type="range" min="70" max="96" value="92"><label class="tc-field" for="tcTop">Cách mép trên <output id="tcTopValue">12%</output></label><input id="tcTop" type="range" min="5" max="35" value="12"></details>
+        <button id="tcOpenPreview" class="tc-secondary tc-preview-link" type="button">Xem trước video</button>
+        <button id="tcExport" class="tc-primary" type="submit">Xuất video MP4</button><small>9:16 · 720 × 1280 · thời lượng theo giọng đọc, tối đa 10 phút.</small>
+        <div id="tcResult" hidden><video id="tcOutput" controls playsinline></video><a id="tcDownload" class="tc-primary" download="threads-city.mp4">Tải video MP4</a><button id="tcStartAnother" class="tc-secondary" type="button">Làm video khác</button></div>
+      </details>
+    </form>
+    <details id="tcPreviewPanel" class="tc-preview-panel" hidden><summary class="tc-preview-head"><span>Xem trước</span><span>9:16</span></summary><div class="tc-preview-body"><div id="tcCanvas" class="tc-canvas"><video id="tcVideo" muted playsinline loop preload="metadata"></video><span id="tcPlaceholder">Clip nền của bạn</span><img id="tcOverlay" alt="Ảnh Threads đang xem trước" hidden></div><div class="tc-playback"><button id="tcPlay" type="button">Phát thử</button><span id="tcTime">0:00 / 0:00</span></div><audio id="tcNarration" preload="auto" hidden></audio></div></details>
+  </div>
+</main>
+<script src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<script defer src="/js/qtb-final-polish-v106.js?v=1.0.6"></script>
+<script defer src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script>
+<script defer src="/js/qtb-eleven-voices-v142.js?v=voice-preview-2"></script>
+<script defer src="/js/qtb-threads-studio.js?v=voice-preview-2"></script>
+<script defer src="/js/qtb-threads-projects.js?v=qubi-steps-1"></script>
+</body></html>

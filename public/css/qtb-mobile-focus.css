@@ -1,0 +1,37 @@
+/* v10.30 Mobile keyboard/Safari hardening. Form focus and scroll position are never forced. */
+/* Hide the mascot body while typing, but keep the guide launcher/state mounted so the tour resumes after blur. */
+.qubi-input-active [data-qubi] .qubi-body,
+.qubi-input-active .qubi-guide,
+.qubi-input-active .qubi-job-toast{visibility:hidden!important;pointer-events:none!important}
+
+/* When the software keyboard truly consumes the visual viewport, remove non-essential fixed chrome. */
+.qtb-mobile-keyboard-open .qtb-mobile-dock,
+.qtb-mobile-keyboard-open .qtb-sync-state,
+.qtb-mobile-keyboard-open .qtb-personal-trigger,
+.qtb-mobile-keyboard-open .qtb-notify-center,
+.qtb-mobile-keyboard-open .qubi-guide,
+.qtb-mobile-keyboard-open .qubi-job-toast{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.qtb-mobile-keyboard-open.qtb-has-mobile-dock{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+
+@media(max-width:700px),(pointer:coarse){
+ html{min-height:100%;min-height:var(--qtb-visual-height,100dvh)}
+ body{min-height:100%;min-height:var(--qtb-visual-height,100dvh)}
+ .qtb-page-vietsub input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),.qtb-page-vietsub textarea,.qtb-page-vietsub select,
+ .qtb-page-video60 input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),.qtb-page-video60 textarea,.qtb-page-video60 select,
+ .qtb-page-history input,.qtb-page-history select{font-size:16px!important}
+ .qubi-guide-actions{gap:8px}.qubi-guide-actions>button,.qubi-guide-actions>a{min-height:44px;flex:1 1 auto;white-space:normal}
+ .qubi-guide,.qubi-job-toast{overflow-wrap:anywhere;overscroll-behavior:contain}
+ .qubi-job-toast{max-height:45vh;max-height:calc(var(--qubi-view-height,100dvh)*.45);overflow-y:auto}
+ .qubi-job-toast a,.qubi-job-toast button{min-height:44px;box-sizing:border-box;max-width:100%;white-space:normal;margin-bottom:4px}
+ .qubi-guide{max-height:42vh;max-height:calc(var(--qubi-view-height,100dvh)*.42)}
+ .qubi-guide h2,.qubi-job-toast p{overflow-wrap:anywhere}
+ #go,#pickVideoBtnTop,#albumVideoBtnTop,#planBtn,#renderBtn,#previewRenderBtn,#downloadOutput,#vsReconnect,#vsJobsLink{min-height:44px;touch-action:manipulation}
+ #statusText{overflow-wrap:anywhere;min-width:0}
+ .qubi-guide-target{outline-offset:2px}
+ /* Bottom sheets and dialogs must fit the visible iOS viewport rather than the layout viewport behind the keyboard. */
+ .qtb-mobile-keyboard-open .album-sheet,
+ .qtb-mobile-keyboard-open .modal-box,
+ .qtb-mobile-keyboard-open .qtb-hub-sheet{max-height:calc(var(--qtb-visual-height,100dvh) - 12px)!important}
+}
+@media(max-width:360px){.qubi-guide,.qubi-job-toast{left:12px;right:12px;width:auto;padding:12px}.qubi-guide-actions>button,.qubi-guide-actions>a{padding:9px 10px}.qubi-guide h2{font-size:18px}}
+@media(max-height:480px) and (pointer:coarse){.qubi-guide,.qubi-job-toast{max-height:35vh;max-height:calc(var(--qubi-view-height,100dvh)*.35)}}

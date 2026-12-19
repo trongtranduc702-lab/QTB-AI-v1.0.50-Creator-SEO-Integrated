@@ -1,0 +1,11 @@
+✔ ElevenLabs synth uses chosen voice ID, produces real MP3 and WAV with isolated mock (77.229742ms)
+✔ missing ElevenLabs key and unknown voice ID never return fake audio (1.073874ms)
+✔ TTS preview route returns actual audio with mocked ElevenLabs and configured key (170.962755ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 464.002319

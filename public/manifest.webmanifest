@@ -1,0 +1,81 @@
+{
+  "name": "QTB.AI",
+  "short_name": "QTB.AI",
+  "description": "AI creative workspace tối ưu cho mobile",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07080e",
+  "theme_color": "#0b0d14",
+  "lang": "vi-VN",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/images/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tạo video",
+      "short_name": "Video",
+      "url": "/video60.html",
+      "icons": [
+        {
+          "src": "/images/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Giọng nói AI",
+      "short_name": "Voice",
+      "url": "/tts.html",
+      "icons": [
+        {
+          "src": "/images/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Vietsub",
+      "short_name": "Vietsub",
+      "url": "/vietsub.html",
+      "icons": [
+        {
+          "src": "/images/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Bài viết thành video",
+      "short_name": "Bài viết → Video",
+      "url": "/threads.html",
+      "icons": [
+        {"src": "/images/pwa-192.png", "sizes": "192x192"}
+      ]
+    },
+    {
+      "name": "Lịch sử",
+      "short_name": "Lịch sử",
+      "url": "/history.html",
+      "icons": [
+        {
+          "src": "/images/pwa-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

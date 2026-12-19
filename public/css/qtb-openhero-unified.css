@@ -1,0 +1,764 @@
+/* QTB.AI v3.21 — OpenHero-inspired monochrome system
+   Black/white first. Purple is an accent, never a full-surface color. */
+:root{
+  --qtb-bg:#060606;
+  --qtb-panel:#0b0b0c;
+  --qtb-panel-2:#101012;
+  --qtb-line:#242428;
+  --qtb-text:#f6f6f7;
+  --qtb-muted:#9a9aa2;
+  --qtb-accent:#8b5cf6;
+  --qtb-accent-soft:rgba(139,92,246,.10);
+  --qtb-focus:rgba(139,92,246,.18);
+  --qtb-success:#4ade80;
+  --qtb-danger:#fb7185;
+  --qtb-warning:#fbbf24;
+  --bg:#060606;
+  --bg2:#09090a;
+  --bg3:#0d0d0f;
+  --card:#0b0b0c;
+  --border:#26262b;
+  --border2:#202024;
+  --text:#f6f6f7;
+  --white:#fafafa;
+  --muted:#9b9ba3;
+  --dim:#6f6f78;
+  --purple:#8b5cf6;
+  --violet:#a78bfa;
+  --cyan:#c4c4ca;
+  --pink:#b7b7bd;
+}
+html{background:#060606!important;color-scheme:dark}
+body,
+body.qtb-dashboard-page,
+body.qtb-redesign{
+  background:#060606!important;
+  color:#f6f6f7!important;
+}
+body:before,body:after{filter:saturate(.15)!important;opacity:.18!important}
+::selection{background:rgba(139,92,246,.36);color:#fff}
+
+/* Navigation: thin, neutral, no giant glow */
+nav,.navbar,.qtb-header,.qtb-sidebar,.studio-topbar,.topbar{
+  background:rgba(6,6,6,.94)!important;
+  border-color:#202024!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(18px)!important;
+}
+.qtb-sidebar{background:#070708!important}
+.nav-link,.qtb-nav a,.studio-nav a{color:#a7a7af!important}
+.nav-link:hover,.qtb-nav a:hover,.studio-nav a:hover{color:#fff!important;background:#0f0f11!important}
+.nav-link.active,.qtb-nav a.active,.studio-nav a.active{
+  color:#fff!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.nav-link.active:after,.qtb-nav a.active:before,.studio-nav a.active:after{background:#8b5cf6!important}
+
+/* Typography: white/gray, no large rainbow text */
+h1,h2,h3,h4,h5,h6,.qtb-heading h1,.section-label h2,.sec-head h3,.card-title{
+  color:#f7f7f8!important;
+  background:none!important;
+  -webkit-text-fill-color:initial!important;
+  text-shadow:none!important;
+}
+p,.muted,small,.qtb-heading p,.card-desc,.hero-sub{color:#96969f!important}
+
+/* Primary actions use one purple accent; everything else stays monochrome. */
+.qtb-primary,.btn-primary,.gen-btn,button.go,.v60-btn.primary,.music-actions .mix,.qtb-export-button,
+.hero-pill-cta.primary,.aff-enter-btn{
+  background:#8b5cf6!important;
+  border-color:#8b5cf6!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  background-image:none!important;
+}
+.qtb-primary:hover,.btn-primary:hover,.gen-btn:hover,button.go:hover,.v60-btn.primary:hover,.music-actions .mix:hover,
+.hero-pill-cta.primary:hover,.aff-enter-btn:hover{background:#9b70f8!important;filter:none!important;transform:none!important}
+.qtb-secondary,.btn-secondary,.v60-btn,.hero-pill-cta.secondary{
+  background:#0b0b0d!important;
+  color:#ececef!important;
+  border:1px solid #2c2c31!important;
+  box-shadow:none!important;
+}
+.qtb-secondary:hover,.btn-secondary:hover,.v60-btn:hover,.hero-pill-cta.secondary:hover{background:#111114!important;border-color:#45454c!important;color:#fff!important}
+
+/* Inputs */
+input,select,textarea,.txt-area,
+.v60-field select,.v60-field input,.music-field input,.music-field select{
+  background:#0b0b0d!important;
+  border-color:#2a2a2f!important;
+  color:#f4f4f5!important;
+  box-shadow:none!important;
+}
+input:focus,select:focus,textarea:focus,.txt-area:focus,.v60-field select:focus,.v60-field input:focus{
+  border-color:#8b5cf6!important;
+  box-shadow:0 0 0 3px rgba(139,92,246,.12)!important;
+}
+input[type="range"]{accent-color:#8b5cf6!important}
+
+/* Common surfaces: thin neutral panels instead of glowing full cards. */
+.qtb-card,.panel,.opt-card,.studio-side-card,.download-live-preview,.download-studio,.history-card,.setting-card,
+.music-card,.music-preview,.music-source-picker,.music-quality,.music-range,.music-file,.music-source-choice,
+.aff-card,.aff-stat,.aff-guest,.coin-package-card,.qr-box,.db-job-card,.qtb-settings-shell,
+.v60-card,.qtb-creator-pro,.qtb-creator-panel,.qtb-note,.qtb-list-item{
+  background:#0a0a0b!important;
+  background-image:none!important;
+  border:1px solid #222226!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.qtb-card:hover,.panel:hover,.opt-card:hover,.db-job-card:hover,.music-source-choice:hover,.coin-package-card:hover,
+.v60-card:hover{border-color:#34343a!important;transform:none!important;box-shadow:none!important}
+
+/* Home: remove the huge quote-card wall and keep a clean OpenHero-like hero. */
+.hero.hero-purple-home{
+  max-width:1180px!important;
+  margin:0 auto!important;
+  padding:72px 24px 50px!important;
+  min-height:auto!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.hero.hero-purple-home:before,.hero.hero-purple-home:after{opacity:.18!important;filter:grayscale(1)!important}
+.hero-badge{
+  color:#c5c5cb!important;
+  background:transparent!important;
+  border:1px solid #2b2b30!important;
+  box-shadow:none!important;
+  letter-spacing:.12em!important;
+}
+.hero.hero-purple-home h1{font-size:clamp(38px,6vw,70px)!important;line-height:1.02!important;letter-spacing:-.055em!important;margin:18px auto 16px!important;max-width:950px!important}
+.hero.hero-purple-home h1 .grad,.hero.hero-purple-home h1 .line1{color:#f8f8f8!important;background:none!important;-webkit-text-fill-color:initial!important}
+.hero.hero-purple-home h1 .grad{color:#b9b9c1!important}
+.hero-sub{max-width:700px!important;margin:0 auto!important;font-size:15px!important;line-height:1.75!important}
+.hero-slogan-row{margin:22px auto 0!important;gap:22px!important;color:#8e8e97!important;font-size:12px!important}
+.hero-slogan-row span{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.hero-cta-row{margin-top:26px!important}
+.hero-quote-grid{display:none!important}
+.filter-section{border-top:1px solid #1f1f23!important;border-bottom:1px solid #1f1f23!important;background:#070708!important}
+.filter-bar{background:transparent!important;border:0!important;box-shadow:none!important}
+.filter-pill{background:transparent!important;color:#9c9ca5!important;border:1px solid transparent!important;box-shadow:none!important}
+.filter-pill:hover{color:#fff!important;background:#0f0f11!important}
+.filter-pill.active{color:#fff!important;background:#111113!important;border-color:#303036!important}
+.sec-divider,.section-label,.grid-wrap{max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+.sec-head-icon{background:#101012!important;border:1px solid #29292e!important;box-shadow:none!important;filter:grayscale(.8)!important}
+
+/* Model cards are compact content tiles, not tall full cards. */
+.model-grid{gap:14px!important}
+.model-card{
+  background:#0a0a0b!important;
+  border:1px solid #222226!important;
+  border-radius:14px!important;
+  padding:12px!important;
+  gap:9px!important;
+  box-shadow:none!important;
+}
+.model-card::before{display:none!important}
+.model-card:hover{border-color:#3a3a40!important;transform:none!important;box-shadow:none!important}
+.card-media{height:145px!important;border-color:#202024!important;border-radius:10px!important;background:#050505!important}
+.card-media::after{background:linear-gradient(to top,rgba(0,0,0,.42),transparent 55%)!important}
+.card-demo-tag{background:rgba(5,5,5,.78)!important;color:#eee!important;border:1px solid rgba(255,255,255,.12)!important}
+.card-title{font-size:13px!important}
+.card-desc{font-size:11.5px!important;line-height:1.5!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.card-cta{background:transparent!important;color:#e5e5e8!important;border-color:#2d2d32!important;box-shadow:none!important;padding:9px!important}
+.card-cta:hover{background:#111114!important;border-color:#4a4a51!important;color:#fff!important;box-shadow:none!important}
+.card-cta.image,.card-cta.audio{background:transparent!important;color:#e5e5e8!important;border-color:#2d2d32!important}
+
+/* Creator: neutral production UI. Purple only selection/focus. */
+:root{--v60-line:#26262b!important;--v60-panel:#0a0a0b!important;--v60-panel2:#080809!important;--v60-muted:#92929b!important;--v60-purple:#8b5cf6!important;--v60-cyan:#b5b5bd!important}
+.v60-card,.v60-upload,.v60-file,.v60-check,.v60-style-result,.v60-metric,.v60-style-chip,.v60-media,
+.v60-preview-shell,.v60-preview-meta>div,.v60-plan-summary,.v60-scene,.v60-note,.v60-creator-note{
+  background:#0a0a0b!important;
+  background-image:none!important;
+  border-color:#25252a!important;
+  box-shadow:none!important;
+}
+.v60-card{border-radius:14px!important;padding:16px!important}
+.v60-kicker,.v60-status-pill,.v60-optional{background:transparent!important;color:#aaaab2!important;border-color:#2c2c31!important;box-shadow:none!important}
+.v60-step-no{background:#111113!important;color:#d8d8dd!important;border-color:#303036!important}
+.v60-style-chip.active,.v60-check:has(input:checked){background:rgba(139,92,246,.08)!important;border-color:#8b5cf6!important;box-shadow:none!important}
+.v60-preview-shell{background:#050506!important}
+.v60-preview-empty{background:#070708!important;color:#9999a2!important}
+.v60-template-frame-layer{filter:saturate(.25)!important}
+.qtb-creator-pro-head,.qtb-creator-tabs{background:#080809!important;border-color:#242429!important}
+.qtb-creator-tab{background:transparent!important;color:#9999a2!important;border-color:transparent!important}
+.qtb-creator-tab.active{background:#111113!important;color:#fff!important;border-color:#2d2d33!important;box-shadow:none!important}
+
+/* Audio Studio */
+.music-shell{gap:16px!important}
+.music-card,.music-preview{border-radius:14px!important}
+.music-drop{background:#080809!important;border-color:#303036!important}
+.music-drop:after{background:#111113!important;border-color:#303036!important;color:#e8e8eb!important}
+.music-source-choice.active,.music-quality-preset.active{background:rgba(139,92,246,.07)!important;border-color:#8b5cf6!important}
+.music-quality-title i{background:#111113!important;border-color:#2c2c31!important;color:#d0d0d5!important}
+.music-toggle input:checked+span{background:#8b5cf6!important;border-color:#8b5cf6!important;box-shadow:none!important}
+.music-preview-box{background:#050505!important;border-color:#242428!important}
+
+/* New TikTok-style segment picker */
+.qtb-audio-trimmer{grid-column:1/-1;border:1px solid #29292f;border-radius:16px;background:#080809;padding:15px 15px 13px;margin:0;overflow:hidden}
+.qtb-audio-trimmer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.qtb-audio-trimmer-head b{font-size:12px;color:#f4f4f5}.qtb-audio-trimmer-head span{font-size:10px;color:#888891}
+.qtb-wave-shell{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 34px;gap:10px;align-items:center}
+.qtb-wave-btn{width:38px;height:38px;border-radius:50%;border:1px solid #34343a;background:#0d0d0f;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:15px;padding:0}
+.qtb-wave-btn:hover{background:#151518;border-color:#505058}
+.qtb-wave-clear{border-radius:10px;width:32px;height:32px;color:#b7b7bf}
+.qtb-wave-stage{position:relative;height:96px;border:1px solid #2b2b30;border-radius:14px;background:#050506;overflow:hidden;touch-action:none;cursor:ew-resize}
+#musicWaveCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.qtb-wave-selection{position:absolute;top:8px;bottom:8px;border:1px solid #a78bfa;border-radius:10px;background:rgba(139,92,246,.09);box-shadow:0 0 0 1px rgba(139,92,246,.06) inset;pointer-events:none}
+.qtb-wave-selection:before,.qtb-wave-selection:after{content:"";position:absolute;top:50%;width:5px;height:36px;transform:translateY(-50%);border-radius:4px;background:#f4f4f5;box-shadow:0 0 0 2px #8b5cf6}
+.qtb-wave-selection:before{left:-3px}.qtb-wave-selection:after{right:-3px}
+.qtb-wave-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.qtb-wave-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:11px}
+.qtb-wave-meta strong{color:#f3f3f4}.qtb-wave-time{font-variant-numeric:tabular-nums;color:#9a9aa3}.qtb-wave-time b{color:#fff;font-size:15px}
+.qtb-wave-help{margin-top:6px;color:#73737d;font-size:9px}
+
+/* Ticker and promo strips should not become giant colored cards. */
+.ticker-wrap,.page-note-premium,.note,.smart-help,.music-note{background:#080809!important;border-color:#222226!important;box-shadow:none!important}
+.ticker-item{color:#a7a7af!important}.ticker-item span{color:#8b5cf6!important}
+
+/* Modals */
+.modal,.modal-box,.modal-content,.music-album-sheet{background:#0b0b0d!important;background-image:none!important;border-color:#2a2a30!important;box-shadow:0 24px 80px rgba(0,0,0,.55)!important}
+
+/* Exact user intro video · v3.21.1 reliability fix. */
+#introOverlay.qtb-video-intro{
+  position:fixed!important;inset:0!important;z-index:3000!important;padding:0!important;
+  background:
+    radial-gradient(circle at 50% 42%,rgba(124,58,237,.10),transparent 34%),
+    radial-gradient(circle at 50% 58%,rgba(255,255,255,.035),transparent 48%),
+    #020203!important;
+  display:grid!important;place-items:center!important;overflow:hidden!important;
+  transition:opacity .45s ease,visibility .45s ease!important;cursor:default!important;
+}
+#introOverlay.qtb-video-intro.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#introOverlay.qtb-video-intro .intro-video-ambient{
+  position:absolute;inset:-7%;z-index:0;pointer-events:none;opacity:.16;
+  background:url('/images/intro/qtb-intro-poster.jpg?v=3.21.1') center/cover no-repeat;
+  filter:blur(44px) saturate(.82) brightness(.52);transform:scale(1.08);
+}
+#introOverlay.qtb-video-intro video{
+  position:relative;z-index:1;display:block!important;
+  width:min(100vw,calc(100dvh * 16 / 9))!important;
+  height:min(100dvh,calc(100vw * 9 / 16))!important;
+  max-width:100vw!important;max-height:100dvh!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  object-fit:contain!important;background:#000!important;
+}
+#introOverlay.qtb-video-intro .intro-skip{
+  position:absolute!important;top:max(16px,env(safe-area-inset-top))!important;right:max(16px,env(safe-area-inset-right))!important;z-index:3!important;
+  background:rgba(0,0,0,.52)!important;border:1px solid rgba(255,255,255,.18)!important;color:#eeeef2!important;
+  backdrop-filter:blur(12px)!important;border-radius:999px!important;padding:7px 13px!important;font-size:12px!important;
+}
+#introOverlay.qtb-video-intro .intro-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  min-width:136px;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(7,7,9,.78);color:#fff;font:700 13px var(--font);backdrop-filter:blur(14px);cursor:pointer;
+  box-shadow:0 10px 36px rgba(0,0,0,.35);
+}
+#introOverlay.qtb-video-intro .intro-play[hidden]{display:none!important}
+#introOverlay.qtb-video-intro .intro-video-hint{
+  position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;
+  color:rgba(255,255,255,.62);font-size:11px;letter-spacing:.04em;white-space:nowrap;
+  background:rgba(0,0,0,.24);padding:6px 10px;border-radius:999px;backdrop-filter:blur(10px);
+}
+@media(max-width:700px){#introOverlay.qtb-video-intro video{object-fit:contain!important;background:#000!important}.hero.hero-purple-home{padding:54px 18px 38px!important}.hero-slogan-row{display:none!important}.model-grid{grid-template-columns:1fr 1fr!important}.card-media{height:120px!important}}
+@media(max-width:480px){.model-grid{grid-template-columns:1fr!important}.qtb-wave-stage{height:84px}.qtb-audio-trimmer{padding:12px}.qtb-wave-shell{grid-template-columns:38px minmax(0,1fr) 32px;gap:8px}}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   QTB.AI v3.22 — OpenHero depth + cross-page alignment polish
+   Black/white first, soft light falloff, one restrained violet accent.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --qtb-bg-0:#040404;
+  --qtb-bg-1:#070707;
+  --qtb-bg-2:#0b0b0c;
+  --qtb-surface:rgba(12,12,13,.82);
+  --qtb-surface-strong:#0c0c0d;
+  --qtb-line-soft:rgba(255,255,255,.075);
+  --qtb-line-mid:rgba(255,255,255,.12);
+  --qtb-white:#f7f7f8;
+  --qtb-gray:#a1a1aa;
+  --qtb-violet:#8b5cf6;
+  --qtb-violet-soft:rgba(139,92,246,.11);
+}
+
+/* One background language on every real QTB page. */
+body,
+body.qtb-dashboard-page,
+body.qtb-redesign,
+body.qtb-page-home,
+body.qtb-redesign.qtb-page-home,
+body.qtb-page-download,
+body.qtb-page-background,
+body.qtb-page-enhance,
+body.qtb-page-history,
+body.qtb-page-music,
+body.qtb-page-settings,
+body.qtb-page-video60,
+body.qtb-route-video60,
+body.qtb-redesign.qtb-page-tts,
+body.qtb-redesign.qtb-page-vietsub,
+body.qtb-redesign.qtb-page-coin,
+body.qtb-redesign.qtb-page-admin{
+  background:
+    radial-gradient(980px 520px at 50% -90px,rgba(255,255,255,.095) 0%,rgba(255,255,255,.038) 34%,transparent 68%),
+    radial-gradient(760px 520px at 82% 24%,rgba(139,92,246,.055) 0%,transparent 70%),
+    radial-gradient(680px 460px at 10% 72%,rgba(255,255,255,.025) 0%,transparent 72%),
+    linear-gradient(180deg,#080808 0%,#050505 48%,#030303 100%)!important;
+  background-attachment:fixed!important;
+  color:var(--qtb-white)!important;
+}
+
+/* Remove legacy colored auroras that fight the shared background. */
+body.qtb-redesign::before,
+body.qtb-redesign::after,
+body.qtb-page-home::before,
+body.qtb-page-home::after,
+body.qtb-page-download::before,
+body.qtb-page-download::after,
+body.qtb-page-music::before,
+body.qtb-page-music::after,
+body.qtb-page-video60::before,
+body.qtb-page-video60::after,
+body.qtb-redesign.qtb-page-tts::before,
+body.qtb-redesign.qtb-page-tts::after,
+body.qtb-redesign.qtb-page-vietsub::before,
+body.qtb-redesign.qtb-page-vietsub::after{
+  opacity:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+
+/* Keep large page wrappers open; actual controls keep their own surfaces. */
+#page-home,
+#page-dashboard,
+.qtb-page-content,
+body.qtb-page-download>.wrap,
+body.qtb-redesign.qtb-page-tts>.wrap,
+body.qtb-redesign.qtb-page-vietsub>.wrap,
+.v60-wrap,
+.coin-page,
+.admin-shell{
+  background:transparent!important;
+  background-image:none!important;
+}
+
+/* Header / navigation: same glass-black material everywhere. */
+nav,
+.navbar,
+.qtb-header,
+.qtb-sidebar,
+.studio-topbar,
+.topbar,
+.admin-topbar{
+  background:rgba(7,7,8,.78)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.026),rgba(255,255,255,0))!important;
+  border-color:var(--qtb-line-soft)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.025) inset!important;
+  backdrop-filter:blur(18px) saturate(110%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(110%)!important;
+}
+
+/* Neutralize legacy purple/pink nav fills; violet becomes a small state accent. */
+.nav-link,
+.studio-nav-btn,
+.qtb-nav a,
+.studio-nav a{
+  background:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  color:#a7a7af!important;
+}
+.nav-link:hover,
+.studio-nav-btn:hover,
+.qtb-nav a:hover,
+.studio-nav a:hover{
+  background:rgba(255,255,255,.045)!important;
+  border-color:rgba(255,255,255,.06)!important;
+  color:#fff!important;
+}
+.nav-link.active,
+.studio-nav-btn.active,
+.qtb-nav a.active,
+.studio-nav a.active{
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(255,255,255,.11)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+
+/* Remove the injected "Truy cập nhanh / Gần đây" wall completely. */
+.qtb-smart-panel,
+.qtb-smart-panel-inner,
+.qtb-smart-card{
+  display:none!important;
+}
+
+/* Utility/filter strip: compact, monochrome, vertically aligned. */
+.filter-section{
+  background:rgba(5,5,5,.62)!important;
+  border-color:rgba(255,255,255,.07)!important;
+  box-shadow:none!important;
+}
+.filter-bar{
+  min-height:58px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding-top:9px!important;
+  padding-bottom:9px!important;
+}
+.filter-label{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:38px!important;
+  line-height:1!important;
+  color:#9b9ba3!important;
+}
+.filter-pill{
+  min-height:38px!important;
+  height:38px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0 13px!important;
+  line-height:1!important;
+  vertical-align:middle!important;
+  background:transparent!important;
+  color:#a8a8b0!important;
+  border:1px solid transparent!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+}
+.filter-pill:hover{
+  background:rgba(255,255,255,.045)!important;
+  border-color:rgba(255,255,255,.07)!important;
+  color:#fff!important;
+}
+.filter-pill.active{
+  background:rgba(255,255,255,.07)!important;
+  border-color:rgba(255,255,255,.16)!important;
+  color:#fff!important;
+  box-shadow:0 0 0 1px rgba(139,92,246,.10) inset!important;
+}
+.filter-divider{background:rgba(255,255,255,.10)!important}
+
+/* Shared button/pill centering. Fixes legacy text sitting too high. */
+.nav-link,
+.coin-btn,
+.btn-login,
+.hero-pill-cta,
+.filter-pill,
+.btn,
+.btn-primary,
+.btn-secondary,
+.studio-nav-btn,
+.studio-coin-btn,
+.quick-upload-btn,
+.music-actions button,
+.music-album-btn,
+.qtb-wave-btn,
+.v60-btn,
+.v60-style-chip,
+.qtb-creator-tab,
+.card-cta,
+.qtb-primary,
+.qtb-secondary{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1.1!important;
+  vertical-align:middle!important;
+}
+
+/* Compact content surfaces use the same top-light material instead of colored slabs. */
+.qtb-card,
+.panel,
+.opt-card,
+.quick-tool-card,
+.audio-preview-card,
+.history-demo-card,
+.right-cost-shell,
+.music-card,
+.music-preview,
+.music-source-picker,
+.music-quality,
+.music-range,
+.music-file,
+.music-source-choice,
+.v60-card,
+.v60-upload,
+.v60-file,
+.v60-check,
+.v60-style-result,
+.v60-metric,
+.v60-media,
+.v60-preview-shell,
+.v60-plan-summary,
+.v60-scene,
+.aff-card,
+.aff-stat,
+.coin-package-card,
+.qr-box,
+.setting-card,
+.history-card,
+.db-job-card,
+.acct>section,
+.box,
+body>main.card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 36%),
+    rgba(10,10,11,.78)!important;
+  border-color:rgba(255,255,255,.075)!important;
+  box-shadow:none!important;
+}
+
+/* Legacy TTS / Vietsub / Download blocks share the same material. */
+.studio-hero-aurora,
+.studio-step-ribbon,
+.studio-step,
+.feature-strip,
+.feature-pill,
+.platform-pill,
+.quick-upload-access,
+.download-studio,
+.download-side,
+.vietsub-left,
+.vietsub-right,
+.tts-studio,
+.tts-main{
+  background-color:rgba(9,9,10,.70)!important;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,0))!important;
+  border-color:rgba(255,255,255,.07)!important;
+  box-shadow:none!important;
+}
+
+/* Step and feature chips: center labels inside their boxes. */
+.studio-step,
+.feature-pill,
+.platform-pill,
+.lang-tab,
+.v60-style-chip,
+.qtb-creator-tab{
+  align-items:center!important;
+  justify-content:center!important;
+  line-height:1.15!important;
+}
+.studio-step{min-height:44px!important}
+.studio-step b,
+.studio-step span,
+.feature-pill span,
+.platform-pill span{line-height:1.2!important}
+
+/* Home: open layout, no giant quote/smart cards, soft light behind headline. */
+.hero.hero-purple-home{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  padding-top:76px!important;
+  padding-bottom:42px!important;
+}
+.hero.hero-purple-home::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:-1!important;
+  width:min(760px,82vw)!important;
+  height:330px!important;
+  left:50%!important;
+  top:2px!important;
+  transform:translateX(-50%)!important;
+  background:
+    radial-gradient(ellipse at center,rgba(255,255,255,.09) 0%,rgba(255,255,255,.028) 38%,transparent 72%),
+    radial-gradient(ellipse at 58% 44%,rgba(139,92,246,.05),transparent 68%)!important;
+  filter:blur(8px)!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+.hero.hero-purple-home::after{display:none!important}
+.hero-quote-grid{display:none!important}
+
+/* Ticker becomes a quiet monochrome information line. */
+.ticker-wrap{
+  background:rgba(5,5,5,.78)!important;
+  border-color:rgba(255,255,255,.065)!important;
+  box-shadow:none!important;
+}
+.ticker-item{color:#a3a3ab!important;text-shadow:none!important}
+.ticker-item span{color:#a78bfa!important}
+
+/* Model tiles: preserve thumbnail-first OpenHero layout. */
+.model-card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.022),transparent 28%),
+    rgba(9,9,10,.78)!important;
+  border-color:rgba(255,255,255,.075)!important;
+}
+.model-card:hover{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.034),transparent 34%),
+    rgba(11,11,12,.90)!important;
+  border-color:rgba(255,255,255,.14)!important;
+}
+.card-title{line-height:1.25!important}
+.card-desc{line-height:1.5!important}
+
+/* Audio: keep the TikTok waveform; neutral shell + one violet selection. */
+.qtb-audio-trimmer{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.022),transparent 40%),
+    rgba(8,8,9,.88)!important;
+  border-color:rgba(255,255,255,.085)!important;
+}
+.qtb-wave-stage{
+  background:#050505!important;
+  border-color:rgba(255,255,255,.12)!important;
+}
+.qtb-wave-selection{
+  background:rgba(139,92,246,.08)!important;
+  border-color:#8b5cf6!important;
+  box-shadow:none!important;
+}
+
+/* Creator: neutralize the old teal/orange route background from legacy CSS. */
+body.qtb-page-video60 .qtb-route-video60,
+body.qtb-route-video60,
+.qtb-route-video60{
+  --v60-line:rgba(255,255,255,.08)!important;
+  --v60-panel:rgba(9,9,10,.82)!important;
+  --v60-panel2:#070708!important;
+  --v60-muted:#9a9aa3!important;
+  --v60-purple:#8b5cf6!important;
+  --v60-cyan:#c5c5cc!important;
+  background:transparent!important;
+  background-image:none!important;
+}
+.qtb-route-video60 .v60-hero,
+.qtb-route-video60 .v60-card,
+.qtb-route-video60 .v60-progress-strip span{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.025),transparent 42%),
+    rgba(9,9,10,.80)!important;
+  border-color:rgba(255,255,255,.075)!important;
+  box-shadow:none!important;
+}
+.qtb-route-video60 .v60-btn.primary{
+  background:#8b5cf6!important;
+  border-color:#8b5cf6!important;
+  box-shadow:none!important;
+}
+.qtb-route-video60 .v60-step-no,
+.qtb-route-video60 .v60-kicker,
+.qtb-route-video60 .v60-status-pill{
+  background:rgba(255,255,255,.045)!important;
+  border-color:rgba(255,255,255,.09)!important;
+  color:#e6e6ea!important;
+}
+
+/* Focus states are the only place violet glows slightly. */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid rgba(167,139,250,.9)!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 4px rgba(139,92,246,.10)!important;
+}
+
+@media(max-width:760px){
+  body,
+  body.qtb-redesign,
+  body[class*="qtb-page-"]{
+    background:
+      radial-gradient(620px 360px at 50% -30px,rgba(255,255,255,.085),transparent 68%),
+      radial-gradient(520px 380px at 92% 26%,rgba(139,92,246,.045),transparent 72%),
+      linear-gradient(180deg,#070707,#030303 72%)!important;
+    background-attachment:fixed!important;
+  }
+  .filter-bar{min-height:54px!important}
+  .filter-pill{height:36px!important;min-height:36px!important}
+  .hero.hero-purple-home{padding-top:54px!important}
+}
+
+
+/* Remaining legacy page cards join the same monochrome material. */
+.card,
+.content-card,
+.overview-card,
+.balance-card,
+.pay-card,
+.glass-card,
+.proof-submit-card,
+.summary-card,
+.sidebar-bottom-card,
+.cost-spot-card,
+.script-cta-card,
+.voice-history-card,
+.voice-card,
+.sub-style-card,
+.integrated-bg-card,
+.qtb-bg-preview-card,
+.qtb-bg-source-card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 36%),
+    rgba(10,10,11,.78)!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 36%)!important;
+  border-color:rgba(255,255,255,.075)!important;
+  box-shadow:none!important;
+}
+.sub-style-card.active,
+.voice-card.selected{
+  border-color:rgba(167,139,250,.48)!important;
+  background:
+    linear-gradient(180deg,rgba(139,92,246,.055),transparent 52%),
+    rgba(10,10,11,.84)!important;
+}
+
+
+/* v10.23 SMOOTH INTRO MEDIA · reconstructed from Work branch */
+#introOverlay.qtb-video-intro{transition:opacity .58s cubic-bezier(.22,.76,.22,1),visibility .58s ease!important;contain:layout paint style}
+#introOverlay.qtb-video-intro .intro-video-ambient{will-change:opacity,transform;transform:translate3d(0,0,0) scale(1.075);transition:opacity .45s ease}
+#introOverlay.qtb-video-intro video{opacity:.001;transform:translate3d(0,0,0) scale(1.002);will-change:opacity,transform;backface-visibility:hidden;transition:opacity .42s cubic-bezier(.2,.72,.22,1),transform .75s ease!important}
+#introOverlay.qtb-video-intro.intro-media-ready video{opacity:1;transform:translate3d(0,0,0) scale(1)}
+#introOverlay.qtb-video-intro.intro-media-ready .intro-video-ambient{opacity:.10}
+#introOverlay.qtb-video-intro.intro-dismissing video{transform:translate3d(0,0,0) scale(1.006)}
+@media(max-width:700px){#introOverlay.qtb-video-intro{height:100svh;min-height:100svh}#introOverlay.qtb-video-intro .intro-video-ambient{filter:blur(34px) saturate(.78) brightness(.48);transform:translate3d(0,0,0) scale(1.055)}#introOverlay.qtb-video-intro video{width:100vw!important;height:100svh!important;object-fit:contain!important}}
+@media(prefers-reduced-motion:reduce){#introOverlay.qtb-video-intro,#introOverlay.qtb-video-intro video,#introOverlay.qtb-video-intro .intro-video-ambient{transition:none!important;animation:none!important}}
+
+/* v10.25 MOBILE INTRO PERFORMANCE · coarse pointer / low-memory friendly */
+#introOverlay.qtb-video-intro.intro-mobile{
+  height:100svh;min-height:100svh;overscroll-behavior:none;touch-action:manipulation;
+}
+#introOverlay.qtb-video-intro.intro-mobile .intro-video-ambient{
+  filter:blur(24px) saturate(.72) brightness(.44);opacity:.08;transform:translate3d(0,0,0) scale(1.035);
+}
+#introOverlay.qtb-video-intro.intro-mobile video{
+  width:100vw!important;height:100svh!important;max-width:100vw!important;max-height:100svh!important;
+  object-fit:contain!important;transform:translate3d(0,0,0);backface-visibility:hidden;
+}
+#introOverlay.qtb-video-intro.intro-mobile .intro-skip{
+  top:max(12px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important;
+  min-height:42px;padding:9px 14px!important;
+}
+#introOverlay.qtb-video-intro.intro-mobile .intro-video-hint{
+  bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis;
+}
+#introOverlay.qtb-video-intro.intro-mobile-lite .intro-video-ambient{display:none!important}
+#introOverlay.qtb-video-intro.intro-mobile-lite video{
+  will-change:auto!important;transition:opacity .18s ease!important;transform:none!important;
+}
+#introOverlay.qtb-video-intro.intro-mobile-lite .intro-skip,
+#introOverlay.qtb-video-intro.intro-mobile-lite .intro-play,
+#introOverlay.qtb-video-intro.intro-mobile-lite .intro-video-hint{backdrop-filter:none!important}
+@media(max-width:430px){
+  #introOverlay.qtb-video-intro .intro-video-hint{font-size:10px;padding:5px 9px}
+  #introOverlay.qtb-video-intro .intro-play{min-width:128px;min-height:46px;font-size:13px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #introOverlay.qtb-video-intro .intro-video-hint{display:none}
+  #introOverlay.qtb-video-intro .intro-skip{top:max(8px,env(safe-area-inset-top))!important;right:max(8px,env(safe-area-inset-right))!important}
+}

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0,viewport-fit=cover" name="viewport"/>
+<title>QTB.AI – Nền Tảng AI Sáng Tạo Nội Dung Hàng Đầu</title>
+<meta name="description" content="QTB.AI hỗ trợ tạo video, lồng tiếng, phụ đề và biên tập nội dung bằng AI trong một không gian làm việc."/>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml"/>
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:       #08080f;
+  --bg2:      #0f0f1a;
+  --bg3:      #14141f;
+  --card:     #111120;
+  --border:   rgba(124,58,237,.18);
+  --border2:  rgba(255,255,255,.06);
+  --purple:   #7c3aed;
+  --purple2:  #6d28d9;
+  --violet:   #a855f7;
+  --pink:     #ec4899;
+  --cyan:     #22d3ee;
+  --green:    #10b981;
+  --yellow:   #f59e0b;
+  --text:     #e2e8f0;
+  --muted:    #94a3b8;
+  --dim:      #475569;
+  --white:    #ffffff;
+  --glow:     0 0 20px rgba(124,58,237,.35),0 0 60px rgba(124,58,237,.15);
+  --glow-cyan:0 0 20px rgba(34,211,238,.3);
+  --radius:   14px;
+  --font:     'Inter',system-ui,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ─── TICKER ─── */
+.ticker-wrap{background:linear-gradient(90deg,#4f1d96,#7c3aed,#ec4899,#7c3aed,#4f1d96);padding:9px 0;overflow:hidden;position:relative}
+.ticker-wrap::before,.ticker-wrap::after{content:'';position:absolute;top:0;width:80px;height:100%;z-index:2}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,#4f1d96,transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(270deg,#4f1d96,transparent)}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:ticker 38s linear infinite}
+.ticker-item{font-size:12.5px;font-weight:600;color:#fff;letter-spacing:.3px;padding:0 40px}
+.ticker-item span{opacity:.7;margin:0 6px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── NAVBAR ─── */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2)}
+.nav-inner{max-width:1180px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:6px;height:60px}
+
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:12px;flex-shrink:0}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,#7c3aed,#ec4899);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;letter-spacing:-1px;box-shadow:var(--glow)}
+.logo-text{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.logo-text .q{color:#a78bfa}.logo-text .t{color:#e2e8f0}.logo-text .b{color:#a78bfa}
+.logo-text .dot{color:#ec4899}.logo-text .ai{color:var(--cyan)}
+
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-link{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .2s;cursor:pointer;border:none;background:none;font-family:var(--font)}
+.nav-link:hover,.nav-link.active{color:var(--white);background:rgba(124,58,237,.18)}
+.home-admin-access{max-width:1180px;margin:18px auto 0;padding:0 20px}
+.home-admin-access-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;border:1px solid rgba(167,139,250,.26);border-radius:16px;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(14,165,233,.07));box-shadow:0 12px 36px rgba(0,0,0,.16)}
+.home-admin-access-copy{display:flex;align-items:center;gap:13px;min-width:0}.home-admin-access-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.28);font-size:19px}.home-admin-access-copy h2{font-size:15px;margin:0 0 3px;color:var(--white)}.home-admin-access-copy p{font-size:12.5px;color:var(--muted);margin:0}.home-admin-access-btn{flex:none;padding:9px 14px;border-radius:10px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:750;background:linear-gradient(135deg,var(--purple),#2563eb);border:1px solid rgba(255,255,255,.13)}
+@media(max-width:640px){.home-admin-access-card{align-items:flex-start;flex-direction:column}.home-admin-access-btn{width:100%;text-align:center}}
+
+
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-dash{padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border2);background:transparent;transition:all .2s;cursor:pointer;font-family:var(--font)}
+.btn-dash:hover{color:var(--white);border-color:var(--purple)}
+.btn-login{padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;color:var(--white);background:linear-gradient(135deg,var(--purple),var(--pink));border:none;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.btn-login:hover{opacity:.88;box-shadow:var(--glow)}
+.coin-btn{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--yellow);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);cursor:pointer;transition:all .2s;font-family:var(--font)}
+.coin-btn:hover{background:rgba(245,158,11,.18)}
+
+/* ─── HERO ─── */
+.hero{text-align:center;padding:56px 20px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(ellipse at center,rgba(124,58,237,.2) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.35);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:#a78bfa;letter-spacing:.5px;margin-bottom:18px}
+.hero-badge::before{content:'✦';color:var(--violet)}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1.15;letter-spacing:-1.5px;margin-bottom:14px}
+.hero h1 .line1{color:var(--white)}
+.hero h1 .grad{background:linear-gradient(90deg,#a78bfa,#ec4899,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--muted);font-size:16px;max-width:520px;margin:0 auto 28px;line-height:1.6}
+.hero-cta{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn-primary{padding:13px 28px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-family:var(--font);font-size:14px;font-weight:700;border:none;border-radius:10px;cursor:pointer;transition:all .25s;box-shadow:0 4px 24px rgba(124,58,237,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,58,237,.55)}
+.btn-secondary{padding:12px 24px;background:transparent;color:var(--text);font-family:var(--font);font-size:14px;font-weight:600;border:1px solid var(--border2);border-radius:10px;cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:rgba(124,58,237,.5);color:var(--white)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:32px;margin-top:36px;padding-top:28px;border-top:1px solid var(--border2)}
+.stat-num{font-size:22px;font-weight:800;color:var(--white)}
+.stat-num span{background:linear-gradient(90deg,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* ─── CARD DEMO VIDEO (preview on each service) ─── */
+.card-media{position:relative;width:100%;height:170px;border-radius:11px;overflow:hidden;background:#05050a;border:1px solid var(--border2)}
+.card-media video{width:100%;height:100%;object-fit:cover;display:block;background:#05050a;pointer-events:none;opacity:1}
+.card-media.video-error::before{content:'Không tải được demo';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(236,72,153,.12));z-index:1}
+.card-img-cover{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:transform .4s ease}
+.card-media-empty{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 28% 22%,rgba(240,171,252,.34),transparent 34%),radial-gradient(circle at 78% 76%,rgba(34,211,238,.24),transparent 38%),linear-gradient(145deg,#17132f,#080b18);position:relative;overflow:hidden}.card-media-empty::before{content:'♪';font-size:62px;font-weight:900;color:#fff;text-shadow:0 0 28px rgba(139,92,246,.72),0 0 18px rgba(34,211,238,.38)}.card-media-empty::after{content:'AI AUDIO';position:absolute;bottom:14px;left:14px;font-size:10px;font-weight:900;letter-spacing:.14em;color:#c4b5fd}
+.model-card:hover .card-img-cover{transform:scale(1.04)}
+.card-media::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(5,5,10,.55),transparent 55%)}
+.card-demo-tag{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:#fff;background:rgba(124,58,237,.85);backdrop-filter:blur(8px)}
+.card-badges-over{position:absolute;top:10px;right:10px;z-index:2}
+
+/* ─── FILTER BAR ─── */
+.filter-section{max-width:1180px;margin:0 auto;padding:0 20px 24px}
+.filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 0 0}
+.filter-label{font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.8px;margin-right:4px;flex-shrink:0}
+.filter-pill{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;color:var(--muted);background:var(--bg3);border:1px solid var(--border2);cursor:pointer;transition:all .2s;font-family:var(--font);flex-shrink:0}
+.filter-pill:hover{color:var(--white);border-color:rgba(124,58,237,.4)}
+.filter-pill.active{color:var(--white);background:rgba(124,58,237,.25);border-color:var(--purple);box-shadow:0 0 12px rgba(124,58,237,.25)}
+.filter-divider{width:1px;height:20px;background:var(--border2);flex-shrink:0;margin:0 4px}
+
+/* ─── SECTION LABEL ─── */
+.section-label{max-width:1180px;margin:0 auto;padding:0 20px 16px;display:flex;align-items:center;justify-content:space-between}
+.section-label h2{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.section-label h2::before{content:'';width:3px;height:14px;background:linear-gradient(to bottom,var(--purple),var(--pink));border-radius:2px;display:inline-block}
+.count-badge{font-size:11.5px;font-weight:600;color:var(--dim);background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:3px 10px}
+
+/* ─── GRID ─── */
+.grid-wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+
+/* ─── CARD ─── */
+.model-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.model-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.12),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.model-card:hover{border-color:rgba(124,58,237,.5);transform:translateY(-3px);box-shadow:0 8px 32px rgba(124,58,237,.2),0 0 0 1px rgba(124,58,237,.15)}
+.model-card:hover::before{opacity:1}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card-icon-wrap{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ic-video{background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.25)}
+.ic-image{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.2)}
+.ic-audio{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.2)}
+.ic-sale{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.2)}
+
+.card-badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.badge{font-size:10px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:5px;flex-shrink:0}
+.badge-new{background:rgba(34,211,238,.15);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.badge-hot{background:rgba(236,72,153,.15);color:var(--pink);border:1px solid rgba(236,72,153,.3)}
+.badge-pro{background:rgba(124,58,237,.2);color:#c4b5fd;border:1px solid rgba(124,58,237,.35)}
+.badge-v5{background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.25)}
+.badge-2k{background:rgba(245,158,11,.15);color:var(--yellow);border:1px solid rgba(245,158,11,.25)}
+
+.card-title{font-size:14px;font-weight:700;color:var(--white);line-height:1.35}
+.card-desc{font-size:12.5px;color:var(--muted);line-height:1.55;flex:1}
+.card-meta{display:flex;align-items:center;gap:8px}
+.meta-type{font-size:11px;font-weight:600;color:var(--dim);display:flex;align-items:center;gap:4px;text-transform:uppercase;letter-spacing:.5px}
+.meta-type.video{color:#a78bfa}.meta-type.image{color:var(--cyan)}.meta-type.audio{color:#6ee7b7}
+.meta-dur{font-size:11px;color:var(--dim);background:var(--bg2);padding:2px 7px;border-radius:5px;border:1px solid var(--border2);margin-left:auto}
+
+.card-cta{width:100%;padding:10px;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.25);border-radius:9px;color:#c4b5fd;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.card-cta:hover{background:rgba(124,58,237,.25);border-color:var(--purple);color:var(--white);box-shadow:0 0 16px rgba(124,58,237,.25)}
+.card-cta.image{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.2);color:var(--cyan)}
+.card-cta.image:hover{background:rgba(34,211,238,.15);box-shadow:var(--glow-cyan)}
+.card-cta.audio{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2);color:#6ee7b7}
+.card-cta.audio:hover{background:rgba(16,185,129,.15)}
+
+/* ─── SECTION DIVIDER ─── */
+.sec-divider{max-width:1180px;margin:0 auto 28px;padding:0 20px}
+.sec-divider-line{height:1px;background:linear-gradient(90deg,transparent,rgba(124,58,237,.4),transparent)}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-top:8px}
+.sec-head-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.shi-v{background:rgba(124,58,237,.2);box-shadow:0 0 12px rgba(124,58,237,.2)}
+.shi-i{background:rgba(34,211,238,.12);box-shadow:0 0 12px rgba(34,211,238,.15)}
+.shi-a{background:rgba(16,185,129,.12);box-shadow:0 0 12px rgba(16,185,129,.15)}
+.sec-head h3{font-size:18px;font-weight:800;color:var(--white)}
+.sec-head p{font-size:12.5px;color:var(--muted)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg2);border-top:1px solid var(--border2);padding:40px 20px 24px}
+.footer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.footer-brand .logo{margin-bottom:10px}
+.footer-brand p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.tg-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);border-radius:8px;color:var(--cyan);font-size:13px;font-weight:600;text-decoration:none;transition:all .2s}
+.tg-btn:hover{background:rgba(34,211,238,.18)}
+.footer-col h4{font-size:13px;font-weight:700;color:var(--white);margin-bottom:12px;letter-spacing:.3px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-col ul li a:hover{color:var(--violet)}
+.footer-bottom{max-width:1180px;margin:28px auto 0;padding-top:20px;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
+.footer-bottom a{color:var(--dim);text-decoration:none}
+.footer-bottom a:hover{color:var(--muted)}
+
+
+.intro-launch{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.20);color:#fff;border-radius:12px;cursor:pointer;transition:all .2s;font:600 14px var(--font)}
+.intro-launch:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.42);box-shadow:0 12px 28px rgba(124,58,237,.18)}
+.intro-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,6,16,.74);backdrop-filter:blur(10px);z-index:120}
+.intro-modal.open{display:flex}
+.intro-modal-box{position:relative;width:min(100%,960px);padding:16px;border-radius:24px;background:linear-gradient(145deg,rgba(16,20,38,.98),rgba(8,10,21,.97));border:1px solid rgba(167,139,250,.2);box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.intro-modal-box video{display:block;width:100%;max-height:78vh;border-radius:16px;background:#000}
+.intro-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:18px}
+@media(max-width:768px){.intro-launch{width:100%;justify-content:center}}
+
+/* ─── HIDDEN ─── */
+.hidden{display:none!important}
+
+/* ─── GOOGLE LOGIN BUTTON ─── */
+.btn-login{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--white);background:var(--bg3);border:1px solid var(--border2);cursor:pointer;transition:all .2s;font-family:var(--font);display:flex;align-items:center;gap:5px}
+.btn-login:hover{border-color:rgba(66,133,244,.6);background:rgba(66,133,244,.1)}
+
+/* ─── NAV USER INFO ─── */
+.nav-user-info{display:flex;align-items:center;gap:10px}
+.nav-user-balance{font-size:13px;font-weight:700;color:var(--yellow);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:8px;padding:5px 10px}
+.nav-user-avatar-wrap{position:relative;display:flex;align-items:center;gap:7px;cursor:pointer;padding:4px 10px 4px 4px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);transition:all .2s}
+.nav-user-avatar-wrap:hover{border-color:rgba(124,58,237,.4)}
+.nav-user-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.nav-user-name{font-size:13px;font-weight:600;color:var(--white);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:6px;min-width:160px;box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:200;display:none}
+.nav-user-avatar-wrap:hover .nav-user-dropdown{display:block}
+.nav-dropdown-item{display:block;width:100%;padding:8px 12px;font-size:13px;font-weight:500;color:var(--text);background:none;border:none;border-radius:7px;cursor:pointer;font-family:var(--font);text-align:left;transition:all .15s}
+.nav-dropdown-item:hover{background:rgba(124,58,237,.15);color:var(--white)}
+
+/* ─── USER PROFILE PANEL (inside coin modal) ─── */
+.user-profile-section{margin-bottom:20px}
+.profile-card{display:flex;align-items:center;gap:14px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:12px;padding:14px 18px}
+.profile-avatar-wrap{flex-shrink:0}
+.profile-avatar-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(124,58,237,.4)}
+.profile-avatar-placeholder-icon{width:48px;height:48px;border-radius:50%;background:rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:22px}
+.profile-info{flex:1;min-width:0}
+.profile-name{font-size:15px;font-weight:700;color:var(--white)}
+.profile-email{font-size:12px;color:var(--muted);margin-top:2px}
+.profile-balance-row{font-size:13px;color:var(--text);margin-top:6px;display:flex;gap:8px}
+.profile-balance-val{font-weight:700;color:var(--yellow)}
+.btn-logout-small{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;color:#f9a8d4;background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.25);cursor:pointer;font-family:var(--font);flex-shrink:0;transition:all .2s}
+.btn-logout-small:hover{background:rgba(236,72,153,.18)}
+.profile-login-prompt{text-align:center;padding:20px;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.15);border-radius:12px}
+.profile-avatar-placeholder{font-size:40px;margin-bottom:10px}
+.profile-login-prompt p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.btn-google-login{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--bg3);border:1px solid rgba(66,133,244,.4);border-radius:9px;color:var(--white);font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;font-family:var(--font)}
+.btn-google-login:hover{background:rgba(66,133,244,.12);border-color:rgba(66,133,244,.7)}
+.coin-history-login-msg{font-size:13px;color:var(--muted);text-align:center;padding:16px;background:rgba(124,58,237,.05);border:1px solid var(--border2);border-radius:8px}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(124,58,237,.4);border-radius:3px}
+
+@media(max-width:768px){
+  .hero h1{font-size:28px}
+  .hero-stats{gap:20px}
+  .nav-links{display:none}
+  .model-grid{grid-template-columns:1fr 1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .btn-dash{display:none}
+}
+@media(max-width:500px){
+  .model-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+
+/* ─── DASHBOARD PAGE ─── */
+.db-wrap{max-width:1100px;margin:0 auto;padding:36px 20px 80px}
+.db-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.db-title{font-size:22px;font-weight:800;color:var(--white);margin-bottom:6px}
+.db-subtitle{font-size:13px;color:var(--muted);margin-bottom:6px}
+.db-note{font-size:12px;color:var(--dim);background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.14);border-radius:8px;padding:8px 12px;display:inline-block}
+.db-header-stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.db-stat-pill{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:7px 16px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.db-stat-pill span{font-size:18px;font-weight:800;color:var(--white)}
+.db-stat-pill.processing span{color:var(--cyan)}
+.db-stat-pill.queued span{color:var(--yellow)}
+.db-stat-pill.done span{color:var(--green)}
+.db-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.db-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.db-filter-tab{padding:7px 14px;border-radius:20px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg3);border:1px solid var(--border2);cursor:pointer;font-family:var(--font);transition:all .2s}
+.db-filter-tab.active{color:var(--white);background:rgba(124,58,237,.25);border-color:var(--purple)}
+.db-filter-tab:hover:not(.active){border-color:rgba(124,58,237,.35);color:var(--text)}
+.db-search-wrap{display:flex;align-items:center;gap:10px}
+.db-search{padding:8px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--white);font-family:var(--font);font-size:13px;width:220px}
+.db-search:focus{outline:none;border-color:var(--purple)}
+.db-count-badge{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.db-page-info{font-size:12px;color:var(--dim);white-space:nowrap}
+/* Job cards */
+.db-job-list{display:flex;flex-direction:column;gap:14px}
+.db-job-card{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:18px 20px;transition:border-color .2s}
+.db-job-card:hover{border-color:rgba(124,58,237,.3)}
+.db-job-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.db-job-type-icon{width:42px;height:42px;border-radius:10px;background:rgba(124,58,237,.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid rgba(124,58,237,.2)}
+.db-job-type-icon.image{background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.2)}
+.db-job-type-icon.audio{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.2)}
+.db-job-title-wrap{flex:1;min-width:0}
+.db-job-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:7px;line-height:1.4}
+.db-job-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.db-status-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:6px;display:inline-flex;align-items:center;gap:4px}
+.st-queued{background:rgba(245,158,11,.1);color:var(--yellow);border:1px solid rgba(245,158,11,.25)}
+.st-processing{background:rgba(34,211,238,.1);color:var(--cyan);border:1px solid rgba(34,211,238,.25)}
+.st-done{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.25)}
+.st-failed{background:rgba(236,72,153,.1);color:var(--pink);border:1px solid rgba(236,72,153,.25)}
+.db-dur-badge{font-size:11px;font-weight:600;color:var(--muted);background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:2px 8px}
+.db-cost-badge{font-size:11px;font-weight:600;color:#fbbf24;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);border-radius:5px;padding:2px 8px}
+/* Progress bar */
+.db-progress-wrap{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.db-progress-track{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.db-progress-fill{height:100%;border-radius:99px;transition:width .6s ease;background:linear-gradient(90deg,#7c3aed,#22d3ee)}
+.db-progress-fill.animated{background-size:200% 100%;animation:db-shimmer 1.5s linear infinite;background:linear-gradient(90deg,#7c3aed,#22d3ee,#7c3aed)}
+@keyframes db-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.db-progress-pct{font-size:12px;font-weight:700;color:var(--cyan);min-width:35px;text-align:right}
+/* Footer row */
+.db-job-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.db-time-label{font-size:11.5px;color:var(--dim)}
+.db-eta{font-size:12px;font-weight:600;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);border-radius:6px;padding:3px 9px}
+.db-admin-note{font-size:12px;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:7px;padding:7px 12px;margin-top:10px}
+/* Card actions */
+.db-card-actions{display:flex;gap:8px;flex-shrink:0}
+.db-btn-download{padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:var(--green);color:#fff;border:none;cursor:pointer;font-family:var(--font);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:opacity .2s}
+.db-btn-download:hover{opacity:.85}
+.db-btn-cancel{padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;background:rgba(236,72,153,.1);color:var(--pink);border:1px solid rgba(236,72,153,.3);cursor:pointer;font-family:var(--font);transition:all .2s}
+.db-btn-cancel:hover{background:rgba(236,72,153,.2)}
+/* Empty / guest states */
+.db-empty,.db-guest-msg{text-align:center;padding:60px 20px;color:var(--muted);font-size:14px}
+.db-link{color:var(--purple);text-decoration:none;font-weight:600}
+.db-link:hover{text-decoration:underline}
+.db-btn-goto-models{margin-top:18px;padding:10px 22px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;cursor:pointer;font-family:var(--font)}
+/* ─── COIN TOPUP MODAL ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,5,12,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;opacity:0;visibility:hidden;transition:opacity .25s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:18px;max-width:880px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--glow);position:relative;transform:translateY(20px);transition:transform .25s}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border2);position:sticky;top:0;background:var(--bg2);z-index:2;border-radius:18px 18px 0 0}
+.modal-head h2{font-size:18px;font-weight:800;color:var(--white);display:flex;align-items:center;gap:8px}
+.modal-close{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;line-height:1;padding:4px 8px;border-radius:8px;transition:all .2s}
+.modal-close:hover{color:var(--white);background:rgba(124,58,237,.18)}
+.modal-body{padding:24px}
+
+.modal-balance{display:flex;align-items:center;justify-content:space-between;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px 18px;margin-bottom:22px;font-size:13px;color:var(--muted)}
+.modal-balance b{color:var(--yellow);font-size:18px;font-weight:800}
+
+.section-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';width:3px;height:13px;background:linear-gradient(to bottom,var(--purple),var(--pink));border-radius:2px;display:inline-block}
+
+.coin-package-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.coin-package-card{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.coin-package-card:hover{border-color:rgba(124,58,237,.5);transform:translateY(-2px)}
+.coin-package-card.selected{border-color:var(--purple);background:rgba(124,58,237,.1);box-shadow:0 0 16px rgba(124,58,237,.25)}
+.coin-package-card .pc-coins{font-size:18px;font-weight:800;color:var(--white)}
+.coin-package-card .pc-price{font-size:12px;color:var(--muted);margin-top:4px}
+.coin-package-card .pc-bonus{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;color:var(--green);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);padding:2px 8px;border-radius:6px}
+
+.coin-topup-form{display:none}
+.coin-topup-form.show{display:block}
+.qr-box{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:18px;margin-bottom:20px}
+@keyframes coinSpin{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(180deg)}}
+.qr-box img{width:160px;height:160px;border-radius:10px;border:1px solid var(--border2);object-fit:cover;background:#fff}
+.bank-info{flex:1;min-width:200px}
+.bank-info p{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--border2);padding-bottom:6px}
+.bank-info p:last-child{border-bottom:none}
+.bank-info p b,.bank-info p span.val{color:var(--white);font-weight:700}
+.bank-info p span.val.note-val{color:var(--cyan);font-family:monospace}
+
+.coin-input-group{margin-bottom:16px}
+.coin-input-group label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.coin-input-group input{width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--white);font-family:var(--font);font-size:14px;transition:all .2s}
+.coin-input-group input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.coin-input-group input[readonly]{color:var(--muted);cursor:not-allowed}
+
+.coin-note{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6}
+
+.coin-history table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+.coin-history th,.coin-history td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border2);color:var(--text)}
+.coin-history th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.coin-history .st-pending{color:var(--yellow);font-weight:700}
+.coin-history .st-approved{color:var(--green);font-weight:700}
+.coin-history .st-rejected{color:var(--pink);font-weight:700}
+.coin-history-empty{font-size:13px;color:var(--dim);padding:14px 0;text-align:center}
+
+.modal-toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 20px;color:var(--text);font-size:13px;box-shadow:var(--glow);z-index:1100;opacity:0;transform:translateY(10px);transition:all .25s;max-width:320px}
+.modal-toast.show{opacity:1;transform:translateY(0)}
+.modal-toast.error{border-color:rgba(236,72,153,.4)}
+
+/* ─── AFFILIATE / REFERRAL PAGE ─── */
+.aff-wrap{max-width:1180px;margin:0 auto;padding:32px 20px 60px}
+.aff-hero{text-align:center;margin-bottom:28px}
+.aff-hero h1{font-size:30px;font-weight:800;color:var(--white);display:flex;align-items:center;justify-content:center;gap:10px}
+.aff-hero h1 span.grad,.aff-hero .grad{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.aff-hero p{color:var(--muted);font-size:14px;margin-top:8px}
+.aff-guest{text-align:center;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:40px 20px}
+.aff-guest p{color:var(--muted);margin-bottom:16px}
+.aff-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.aff-stat{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:18px}
+.aff-stat-lbl{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.aff-stat-num{font-size:26px;font-weight:800;color:var(--white);margin-top:8px}
+.aff-stat-num.green{color:var(--green)}
+.aff-stat-sub{font-size:11.5px;color:var(--dim);margin-top:4px}
+.aff-stat-next{font-size:13px;font-weight:700;color:var(--yellow);margin-top:8px}
+.aff-progress{height:6px;border-radius:6px;background:var(--bg3);overflow:hidden;margin-top:10px}
+.aff-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--yellow));transition:width .5s}
+.aff-progress-lbl{font-size:11px;color:var(--dim);margin-top:6px;text-align:right}
+.aff-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.aff-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius);padding:22px}
+.aff-card-title{font-size:16px;font-weight:800;color:var(--white);margin-bottom:16px}
+.aff-field{margin-bottom:14px}
+.aff-field label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:6px}
+.aff-copy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:12px 14px}
+.aff-link-row{background:rgba(124,58,237,.12);border:1px dashed rgba(124,58,237,.5)}
+.aff-link-row span{color:var(--violet);font-weight:600;font-size:13px;word-break:break-all}
+.aff-code-row{background:rgba(16,185,129,.1);border:1px dashed rgba(16,185,129,.5)}
+.aff-code-row span{color:var(--green);font-weight:800;font-size:18px;letter-spacing:.5px}
+.aff-copy-btn{flex-shrink:0;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;color:var(--white);background:rgba(255,255,255,.08);border:1px solid var(--border2);cursor:pointer;transition:all .2s;font-family:var(--font)}
+.aff-copy-btn:hover{background:var(--purple);border-color:var(--purple)}
+.aff-info-box{margin-top:16px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:16px}
+.aff-info-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.aff-tier{font-size:13px;color:var(--text);margin:8px 0 4px}
+.aff-tier.gold b{color:var(--yellow)}
+.aff-info-box ul{margin:0 0 4px;padding-left:18px}
+.aff-info-box li{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:4px}
+.green{color:var(--green)}.gold{color:var(--yellow)}
+.aff-muted{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.aff-linked{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);border-radius:10px;padding:12px 14px;color:var(--green);font-size:13px;font-weight:600}
+.aff-enter-row{display:flex;gap:8px}
+.aff-enter-row input{flex:1;padding:11px 14px;border-radius:10px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:13px;font-family:var(--font);outline:none}
+.aff-enter-row input:focus{border-color:var(--purple)}
+.aff-enter-btn{padding:11px 20px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;cursor:pointer;font-family:var(--font)}
+.aff-enter-btn:disabled{opacity:.6;cursor:not-allowed}
+.aff-error{margin-top:8px;font-size:12px;color:var(--pink)}
+.aff-lock{font-size:11.5px;color:var(--dim);margin-top:10px}
+.aff-rank-table{margin-top:20px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:16px}
+.aff-rank-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.aff-rank-slider{display:flex;align-items:center;gap:10px}
+.aff-rank-end{font-size:11px;color:var(--muted);text-align:center;flex-shrink:0}
+.aff-rank-end .dot{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 6px}
+.aff-rank-end .dot.silver{background:#cbd5e1}
+.aff-rank-end .dot.gold{background:var(--yellow);box-shadow:0 0 12px var(--yellow)}
+.aff-rank-track{flex:1;height:5px;border-radius:5px;background:linear-gradient(90deg,#94a3b8,var(--yellow))}
+.aff-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.aff-mini{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:12px 14px}
+.aff-mini-lbl{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.aff-mini-val{font-size:14px;font-weight:800;color:var(--white);margin-top:4px}
+.aff-contact{display:flex;flex-direction:column;gap:2px;margin-top:16px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.35);border-radius:12px;padding:14px;text-decoration:none;transition:all .2s}
+.aff-contact:hover{background:rgba(124,58,237,.2)}
+.aff-contact span{font-size:13px;font-weight:700;color:var(--white)}
+.aff-contact small{font-size:12px;color:var(--violet)}
+.aff-bottom{margin-top:4px}
+.aff-tabs{display:flex;gap:24px;border-bottom:1px solid var(--border2);margin-bottom:20px}
+.aff-tab{background:none;border:none;border-bottom:2px solid transparent;padding:0 0 12px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--font)}
+.aff-tab.active{color:var(--white);border-bottom-color:var(--purple)}
+.aff-empty{text-align:center;padding:36px 12px;color:var(--dim)}
+.aff-empty-ic{font-size:34px;margin-bottom:10px;opacity:.6}
+.aff-empty p{font-size:13px}
+.aff-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border2)}
+.aff-row:last-child{border-bottom:none}
+.aff-row-left{display:flex;align-items:center;gap:12px}
+.aff-row-av{width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;overflow:hidden}
+.aff-row-av img{width:100%;height:100%;object-fit:cover}
+.aff-row-name{font-size:13px;font-weight:600;color:var(--text)}
+.aff-row-date{font-size:11.5px;color:var(--dim)}
+.aff-row-amt{font-size:14px;font-weight:800;color:var(--green)}
+@media(max-width:900px){.aff-stats{grid-template-columns:repeat(2,1fr)}.aff-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.aff-stats{grid-template-columns:1fr}}
+/* ─── INTRO SPLASH OVERLAY ─── */
+#introOverlay{position:fixed;inset:0;z-index:3000;background:radial-gradient(circle at 50% 35%,rgba(124,58,237,.16),transparent 44%),#05050a;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .55s ease;padding:28px}
+#introOverlay.hide{opacity:0;pointer-events:none}
+#introOverlay video{width:min(760px,82vw);height:auto;max-height:54vh;border-radius:24px;box-shadow:0 18px 70px rgba(124,58,237,.28),0 0 0 1px rgba(167,139,250,.20);background:#000;object-fit:contain}
+.intro-cta{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:introPulse 1.8s ease-in-out infinite}
+.intro-cta-main{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:40px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;box-shadow:0 8px 30px rgba(124,58,237,.5);font-family:var(--font);letter-spacing:.3px}
+.intro-cta-hint{font-size:12.5px;color:var(--muted);letter-spacing:.5px}
+@keyframes introPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.intro-skip{position:absolute;top:18px;right:22px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--border2);border-radius:20px;padding:6px 16px;cursor:pointer;font-family:var(--font);transition:all .2s}
+.intro-skip:hover{color:#fff;border-color:var(--purple)}
+@media(max-width:560px){#introOverlay{padding:18px}#introOverlay video{width:min(92vw,520px);max-height:48vh}.intro-cta-main{font-size:14px;padding:12px 22px}.intro-cta-hint{font-size:11px}}
+
+/* ─── QTB coin icon ─── */
+.coin-ic{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.17em;flex:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJjIiBjeD0iMzglIiBjeT0iMzAlIiByPSI3OCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZmY3ZGEiLz48c3RvcCBvZmZzZXQ9IjQyJSIgc3RvcC1jb2xvcj0iI2ZiYmYyNCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2I0NTMwOSIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Q5NzcwNiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjE1IiBmaWxsPSJ1cmwoI3IpIi8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTMuMiIgZmlsbD0idXJsKCNjKSIgc3Ryb2tlPSIjZmNkMzRkIiBzdHJva2Utd2lkdGg9IjAuOCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY3ZGEiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPjx0ZXh0IHg9IjE2IiB5PSIyMS4yIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQuNSIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzhhNGIwNiI+UTwvdGV4dD48ZWxsaXBzZSBjeD0iMTEuNSIgY3k9IjEwIiByeD0iMy40IiByeT0iMiIgZmlsbD0iI2ZmZmJlOCIgb3BhY2l0eT0iMC41NSIvPjwvc3ZnPg==") center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(180,83,9,.45))}
+
+/* v60 — intro splash compact, đúng tone tím */
+#introOverlay{
+  background:
+    radial-gradient(520px 320px at 50% 34%,rgba(124,58,237,.24),transparent 62%),
+    radial-gradient(420px 260px at 70% 22%,rgba(217,70,239,.10),transparent 60%),
+    #050612 !important;
+  padding:24px !important;
+}
+#introOverlay video{
+  width:min(520px,76vw) !important;
+  max-height:40vh !important;
+  border-radius:20px !important;
+  box-shadow:0 18px 56px rgba(124,58,237,.24),0 0 0 1px rgba(196,181,253,.20) !important;
+}
+.intro-cta{margin-top:14px !important}
+.intro-cta-main{
+  padding:11px 22px !important;
+  font-size:14px !important;
+  background:linear-gradient(135deg,#7c3aed,#8b5cf6 52%,#d946ef) !important;
+  box-shadow:0 12px 34px rgba(124,58,237,.30) !important;
+}
+.intro-cta-hint{font-size:11.5px !important;color:#b8b0d8 !important}
+.intro-skip{font-size:12px !important;padding:5px 13px !important}
+@media(max-width:560px){
+  #introOverlay video{width:min(82vw,360px) !important;max-height:34vh !important}
+  .intro-cta-main{font-size:13px !important;padding:10px 18px !important}
+}
+
+
+/* ─── v2.29 CINEMATIC INTRO · CURRENT QTB BRAND ─── */
+#introOverlay{
+  position:fixed!important;inset:0!important;z-index:3000!important;overflow:hidden!important;
+  display:grid!important;place-items:center!important;padding:clamp(20px,4vw,48px)!important;cursor:default!important;
+  background:
+    radial-gradient(920px 620px at 50% 36%,rgba(124,58,237,.11),transparent 60%),
+    radial-gradient(720px 520px at 84% 78%,rgba(236,72,153,.055),transparent 62%),
+    linear-gradient(180deg,#04050a 0%,#060710 58%,#030409 100%)!important;
+  transition:opacity .62s cubic-bezier(.2,.75,.25,1),visibility .62s ease!important;
+  isolation:isolate;
+}
+#introOverlay::before{content:"";position:absolute;inset:-18%;z-index:-3;pointer-events:none;background:conic-gradient(from 220deg at 50% 50%,transparent 0 22%,rgba(124,58,237,.08) 31%,transparent 42% 67%,rgba(236,72,153,.045) 75%,transparent 86%);filter:blur(48px)}
+#introOverlay::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.28;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 1px,transparent 1.5px),radial-gradient(circle at 75% 58%,rgba(255,255,255,.12) 0 1px,transparent 1.5px);background-size:120px 120px,160px 160px;mask-image:linear-gradient(to bottom,transparent,black 25%,black 72%,transparent)}
+#introOverlay.hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.intro-cine{width:min(100%,900px);min-height:min(720px,90vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.intro-topline{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;color:#696f7e;font:650 10px var(--font);letter-spacing:.16em}
+.intro-topline-brand{display:flex;align-items:center;gap:10px;color:#d8dbe4;letter-spacing:.08em}.intro-topline-brand img{width:24px;height:24px;object-fit:contain}.intro-topline span:last-child{opacity:.8}
+.intro-brand-stage{position:relative;width:190px;height:190px;display:grid;place-items:center;margin-bottom:34px;animation:introRise .9s cubic-bezier(.18,.78,.22,1) both}
+.intro-brand-stage::before,.intro-brand-stage::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.intro-brand-stage::before{inset:4px;border:1px solid rgba(167,139,250,.28);box-shadow:0 0 70px rgba(124,58,237,.17),inset 0 0 48px rgba(124,58,237,.06);animation:introRing 9s linear infinite}
+.intro-brand-stage::after{inset:-24px;border:1px solid rgba(236,72,153,.09);border-top-color:rgba(167,139,250,.36);border-right-color:rgba(236,72,153,.22);animation:introRingReverse 13s linear infinite}
+.intro-brand-halo{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.18),rgba(236,72,153,.055) 45%,transparent 72%);filter:blur(8px);animation:introBreath 3.6s ease-in-out infinite}
+.intro-current-logo{position:relative;z-index:2;width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 18px 36px rgba(124,58,237,.2));animation:introLogoFloat 4.2s ease-in-out infinite}
+.intro-kicker{margin:0 0 15px;color:#8f95a3;font:700 10.5px var(--font);letter-spacing:.21em;text-transform:uppercase;animation:introFadeUp .7s .15s both}
+#introTitle{margin:0;max-width:760px;color:#f7f8fb;font-size:clamp(44px,7.3vw,78px);line-height:.95;letter-spacing:-.06em;font-weight:850;text-wrap:balance;animation:introFadeUp .8s .25s both}
+#introTitle .accent{background:linear-gradient(95deg,#f7f8fb 4%,#c8b5ff 48%,#f3a5bf 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.intro-copy{max-width:540px;margin:20px auto 0;color:#8e94a2;font-size:clamp(13px,1.8vw,15px);line-height:1.7;text-wrap:balance;animation:introFadeUp .8s .36s both}
+.intro-wordflow{height:36px;margin-top:27px;display:flex;align-items:center;justify-content:center;gap:22px;color:#858b99;font:750 10.5px var(--font);letter-spacing:.14em;text-transform:uppercase;animation:introFadeUp .8s .48s both}
+.intro-wordflow span{position:relative}.intro-wordflow span:not(:last-child)::after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#615f70;right:-13px;top:50%;transform:translateY(-50%)}
+.intro-wordflow .hot{color:#c9b7ff;text-shadow:0 0 22px rgba(124,58,237,.32)}
+.intro-enter{margin-top:28px;min-width:220px;min-height:52px;padding:0 16px 0 22px;display:inline-flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(255,255,255,.12);border-radius:16px;color:#fff;background:linear-gradient(135deg,rgba(124,58,237,.94),rgba(139,92,246,.90) 52%,rgba(236,72,153,.86));box-shadow:0 18px 56px rgba(124,58,237,.20),inset 0 1px 0 rgba(255,255,255,.16);font:760 14px var(--font);cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;animation:introFadeUp .8s .60s both}
+.intro-enter:hover{transform:translateY(-2px);box-shadow:0 22px 64px rgba(124,58,237,.29),inset 0 1px 0 rgba(255,255,255,.2);filter:saturate(1.08)}.intro-enter:active{transform:scale(.985)}
+.intro-enter-arrow{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;background:rgba(5,6,8,.20);font-size:17px}
+.intro-cta-hint{margin-top:10px!important;font-size:10.5px!important;color:#5f6572!important;letter-spacing:.03em!important;animation:introFadeUp .8s .68s both}
+.intro-skip{position:absolute!important;top:max(18px,env(safe-area-inset-top))!important;right:max(18px,env(safe-area-inset-right))!important;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:8px 12px!important;border-radius:11px!important;background:rgba(255,255,255,.025)!important;border:1px solid rgba(255,255,255,.07)!important;color:#767c89!important;font:650 11px var(--font)!important;cursor:pointer;backdrop-filter:blur(16px);transition:.2s ease}.intro-skip:hover{color:#fff!important;border-color:rgba(255,255,255,.15)!important;background:rgba(255,255,255,.05)!important}
+.intro-enter:focus-visible,.intro-skip:focus-visible{outline:2px solid rgba(199,178,255,.9);outline-offset:4px}
+@keyframes introAura{to{transform:rotate(360deg)}}@keyframes introRing{to{transform:rotate(360deg)}}@keyframes introRingReverse{to{transform:rotate(-360deg)}}@keyframes introBreath{50%{transform:scale(1.08);opacity:.78}}@keyframes introLogoFloat{50%{transform:translateY(-5px)}}@keyframes introRise{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}@keyframes introFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:560px){#introOverlay{padding:calc(24px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))!important}.intro-cine{min-height:82vh}.intro-topline{top:2px}.intro-topline span:last-child{display:none}.intro-brand-stage{width:142px;height:142px;margin-bottom:26px}.intro-current-logo{width:88px;height:88px}#introTitle{font-size:clamp(42px,13vw,58px)}.intro-copy{max-width:345px;margin-top:17px;line-height:1.6}.intro-wordflow{gap:15px;margin-top:20px}.intro-wordflow span:not(:last-child)::after{right:-9px}.intro-enter{width:min(100%,320px);min-height:54px;margin-top:23px}.intro-skip{top:max(14px,env(safe-area-inset-top))!important;right:max(14px,env(safe-area-inset-right))!important}}
+@media(max-height:650px){.intro-brand-stage{width:120px;height:120px;margin-bottom:18px}.intro-current-logo{width:76px;height:76px}#introTitle{font-size:clamp(36px,8.4vh,54px)}.intro-copy{margin-top:12px}.intro-wordflow{margin-top:14px}.intro-enter{margin-top:15px}}
+#introOverlay.intro-mobile-lite::before{filter:none!important;animation:none!important}
+#introOverlay.intro-mobile-lite .intro-brand-stage,
+#introOverlay.intro-mobile-lite .intro-brand-stage::before,
+#introOverlay.intro-mobile-lite .intro-brand-stage::after,
+#introOverlay.intro-mobile-lite .intro-brand-halo,
+#introOverlay.intro-mobile-lite .intro-current-logo,
+#introOverlay.intro-mobile-lite .intro-kicker,
+#introOverlay.intro-mobile-lite #introTitle,
+#introOverlay.intro-mobile-lite .intro-copy,
+#introOverlay.intro-mobile-lite .intro-wordflow,
+#introOverlay.intro-mobile-lite .intro-enter,
+#introOverlay.intro-mobile-lite .intro-cta-hint{animation:none!important}
+@media(prefers-reduced-motion:reduce){#introOverlay::before,.intro-brand-stage,.intro-brand-stage::before,.intro-brand-stage::after,.intro-brand-halo,.intro-current-logo,.intro-kicker,#introTitle,.intro-copy,.intro-wordflow,.intro-enter,.intro-cta-hint{animation:none!important}.intro-enter{transition:none!important}}
+
+/* ─── v3.20.1 BRAND ORBS INTRO · RESTORED ─── */
+#introOverlay.intro-brand-orbs{
+  background:
+    radial-gradient(circle at 50% 42%,rgba(115,76,255,.13),transparent 30%),
+    radial-gradient(circle at 50% 52%,rgba(224,72,255,.045),transparent 42%),
+    #050608!important;
+  padding:clamp(20px,4vw,42px)!important;
+  overflow:hidden;
+}
+#introOverlay.intro-brand-orbs::before{
+  content:"";position:absolute;inset:-15%;pointer-events:none;z-index:-1;
+  background:conic-gradient(from 10deg at 50% 48%,transparent 0 18%,rgba(124,58,237,.055) 28%,transparent 39% 63%,rgba(236,72,153,.035) 73%,transparent 84%);
+  filter:blur(48px);
+}
+#introOverlay.intro-brand-orbs::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.23;
+  background-image:radial-gradient(circle,rgba(255,255,255,.23) 0 .7px,transparent .85px);
+  background-size:72px 72px;mask-image:radial-gradient(circle at 50% 45%,black,transparent 68%);
+}
+.intro-orbs-shell{width:min(100%,760px);min-height:min(720px,90vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.intro-orbs-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;color:#656a76;font:650 10px var(--font);letter-spacing:.16em}
+.intro-orbs-top img{display:block;width:auto;height:22px;max-width:110px;object-fit:contain;opacity:.88}
+.intro-orb-stage{position:relative;width:220px;height:220px;display:grid;place-items:center;margin-bottom:28px;animation:introRise .85s cubic-bezier(.18,.78,.22,1) both}
+.intro-orb-glow{position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle,rgba(151,78,200,.16),rgba(250,140,70,.06) 44%,transparent 70%);filter:blur(18px);animation:introBreath 3.6s ease-in-out infinite}
+.intro-orb-viewport{position:relative;width:72px;height:72px;display:grid;place-items:center;transform:scale(2.65);transform-origin:center;filter:drop-shadow(0 0 28px rgba(151,78,200,.28)) drop-shadow(0 0 42px rgba(250,140,70,.10));}
+.intro-orb-viewport iframe{display:block;width:72px;height:72px;border:0;background:transparent;pointer-events:none;border-radius:50%}
+.intro-orbs-kicker{margin:0 0 12px;color:#777d8a;font:750 10px var(--font);letter-spacing:.26em;text-transform:uppercase;animation:introFadeUp .7s .12s both}
+#introOverlay.intro-brand-orbs #introTitle{margin:0;max-width:720px;color:#f7f8fb;font-size:clamp(38px,6.7vw,68px);line-height:.98;letter-spacing:-.055em;font-weight:850;text-wrap:balance;animation:introFadeUp .78s .22s both}
+#introOverlay.intro-brand-orbs #introTitle span{background:linear-gradient(95deg,#c69cff 0%,#ff9b76 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.intro-orbs-copy{max-width:520px;margin:18px auto 0;color:#858b98;font-size:clamp(13px,1.7vw,15px);line-height:1.7;text-wrap:balance;animation:introFadeUp .78s .32s both}
+.intro-orbs-flow{margin-top:25px;display:flex;align-items:center;justify-content:center;gap:12px;color:#6f7581;font:750 9.5px var(--font);letter-spacing:.16em;animation:introFadeUp .78s .42s both}
+.intro-orbs-flow i{width:3px;height:3px;border-radius:50%;background:#4f465b;box-shadow:0 0 12px rgba(183,112,255,.24)}
+.intro-orbs-enter{margin-top:26px!important;min-width:210px!important;min-height:50px!important;border-radius:14px!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 18px 50px rgba(0,0,0,.26)!important;backdrop-filter:blur(18px);animation:introFadeUp .78s .52s both!important}
+.intro-orbs-enter:hover{background:rgba(255,255,255,.085)!important;border-color:rgba(198,156,255,.30)!important;box-shadow:0 20px 56px rgba(124,58,237,.13)!important}
+#introOverlay.intro-brand-orbs .intro-enter-arrow{background:linear-gradient(135deg,rgba(151,78,200,.25),rgba(250,140,70,.18))!important}
+#introOverlay.intro-brand-orbs .intro-cta-hint{color:#555b66!important;animation:introFadeUp .78s .60s both!important}
+#introOverlay.intro-brand-orbs .intro-skip{background:transparent!important;border-color:rgba(255,255,255,.065)!important;color:#6f7580!important}
+@media(max-width:560px){
+  .intro-orbs-shell{min-height:82vh}.intro-orbs-top span{display:none}.intro-orbs-top{justify-content:center}.intro-orbs-top img{height:20px}
+  .intro-orb-stage{width:176px;height:176px;margin-bottom:22px}.intro-orb-viewport{transform:scale(2.22)}
+  #introOverlay.intro-brand-orbs #introTitle{font-size:clamp(38px,12vw,54px)}.intro-orbs-copy{max-width:340px}.intro-orbs-flow{gap:9px;font-size:8.5px;letter-spacing:.12em}
+  .intro-orbs-enter{width:min(100%,300px)}
+}
+@media(max-height:650px){.intro-orb-stage{width:140px;height:140px;margin-bottom:14px}.intro-orb-viewport{transform:scale(1.8)}.intro-orbs-copy{margin-top:10px}.intro-orbs-flow{margin-top:12px}.intro-orbs-enter{margin-top:14px!important}}
+@media(prefers-reduced-motion:reduce){#introOverlay.intro-brand-orbs::before,.intro-orb-stage,.intro-orb-glow,.intro-orbs-kicker,#introOverlay.intro-brand-orbs #introTitle,.intro-orbs-copy,.intro-orbs-flow,.intro-orbs-enter,#introOverlay.intro-brand-orbs .intro-cta-hint{animation:none!important}}
+
+
+</style>
+<link href="css/qtb-redesign-pro.css" rel="stylesheet"/>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<script src="/js/qtb-ui.js"></script>
+<link href="/css/qtb-premium-v2243.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-flat-unified-v863.css?v=8.60.3-ui1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-telemetry-v8.js"></script><link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=utility-rail-2"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=utility-rail-2">
+<style>.qr-box img#coinQrImage{object-fit:contain!important;width:min(240px,72vw)!important;height:auto!important;max-height:350px;background:#fff}.qr-image-wrap #coinQrLarge{display:block;color:#c4b5fd;margin-top:6px;font-size:13px}.qr-method-card{cursor:pointer;color:inherit;font:inherit}</style>
+<link href="/css/qtb-home-v131.css" rel="stylesheet"/>
+<link href="/css/qtb-pin-home.css?v=1.0.38" rel="stylesheet"/>
+<script defer src="/js/qtb-partylabs-hero.js?v=1.0.41"></script>
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+<link rel="stylesheet" href="/css/qtb-refine-v140.css?v=1.0.40">
+</head>
+<body class="qtb-consistent qtb-redesign qtb-page-home home-premium-tight qtb-unified" data-qtb-page="index" data-ui-version="2.33.0">
+<!-- ════════════ INTRO SPLASH · EXACT USER VIDEO · QTB.AI ════════════ -->
+<div aria-label="QTB.AI intro" aria-modal="true" class="qtb-video-intro" id="introOverlay" role="dialog">
+<div aria-hidden="true" class="intro-video-ambient"></div>
+<video autoplay="" id="qtbIntroVideo" muted="" playsinline="" poster="/images/intro/qtb-intro-poster.jpg?v=3.22.1" preload="auto">
+<source src="/videos/intro/qtb-intro-mobile-v4.mp4?v=1.0.15" media="(orientation: portrait)" type="video/mp4"/>
+<source src="/videos/intro/qtb-intro-smooth-v3.mp4?v=3.22.1" type="video/mp4"/>
+</video>
+<button class="intro-play" hidden="" id="introPlay" type="button">Phát intro</button>
+<button aria-label="Bỏ qua phần giới thiệu" class="intro-skip" id="introSkip" type="button">Bỏ qua</button>
+</div>
+<!-- TICKER -->
+<!-- NAVBAR -->
+<nav>
+<div class="nav-inner">
+<a class="logo" href="#">
+<div class="logo-mark"></div>
+<div class="logo-text">QTB.AI</div>
+</a>
+<div class="nav-links unified-navigation"><details class="unified-menu"><summary>Công cụ</summary><div class="unified-menu-items"><a class="nav-link" href="/#tools">Khám phá công cụ</a><a class="nav-link" href="/download.html">Tải video</a><a class="nav-link" href="/vietsub.html">Vietsub</a><a class="nav-link" href="/tts.html">Giọng đọc AI</a><a class="nav-link" href="/music.html">Audio Studio</a><a class="nav-link" href="/motion-graphics.html">AI Motion Graphics</a><a class="nav-link" href="/html-video.html">HTML → MP4</a></div></details><a class="nav-link" href="/video60.html">Creator Studio</a><a class="nav-link" href="/threads.html">Threads City</a><details class="unified-menu"><summary>Workspace</summary><div class="unified-menu-items"><a class="nav-link" href="/workspace.html">Dự án &amp; Team</a><a class="nav-link" href="/content-automation.html">Campaigns</a><a class="nav-link" href="/publish.html">Publish</a><a class="nav-link" href="/analytics.html">Analytics</a><a class="nav-link" href="/collaboration.html">Cộng tác</a><a class="nav-link" href="/marketplace.html">Marketplace</a><a class="nav-link" href="/release-manager.html">LTS / Update</a></div></details></div><div class="nav-right">
+<a class="coin-btn" href="/coin-topup.html"><span class="coin-mini">Q</span> Gói &amp; Coin</a>
+<!-- Guest: login button -->
+<button class="btn-login" id="navLoginBtn">
+<svg height="15" style="vertical-align:middle;margin-right:5px" viewbox="0 0 48 48" width="15"><path d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" fill="#EA4335"></path><path d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" fill="#4285F4"></path><path d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" fill="#FBBC05"></path><path d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" fill="#34A853"></path></svg>
+        Đăng Nhập Gmail
+      </button>
+<!-- Logged in: user info -->
+<div class="nav-user-info hidden" id="navUserInfo">
+<span class="nav-user-balance" id="navUserBalance"><span class="coin-ic"></span> 0</span>
+<div class="nav-user-avatar-wrap" id="navUserAvatarWrap">
+<img alt="" class="nav-user-avatar" id="navUserAvatar" src=""/>
+<span class="nav-user-name" id="navUserName"></span>
+<div class="nav-user-dropdown" id="navUserDropdown">
+<button class="nav-dropdown-item" data-action="page:dashboard">📊 Bảng Điều Khiển</button>
+<button class="nav-dropdown-item" data-action="page:referral">🎁 Giới Thiệu</button>
+<a class="nav-dropdown-item" href="/coin-topup.html"><span class="coin-mini">Q</span> Gói &amp; Coin</a>
+<a class="nav-dropdown-item hidden" href="/admin.html" id="navAdminLink">🛡️ Quản trị hệ thống</a>
+<button class="nav-dropdown-item" id="navLogoutBtn">🚪 Đăng xuất</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<!-- ════════════ PAGE: HOME ════════════ -->
+<div id="page-home">
+<!-- HERO -->
+<!-- Adapted from OpenHero Hero.tsx (MIT); see licenses/openhero-NOTICE.txt. -->
+<section aria-labelledby="home-hero-title" class="hero hero-purple-home oh-hero pin-hero">
+<div class="pin-gallery" aria-hidden="true"><span class="pin-float pin-float-1"><img src="/images/template-thumbs/reference-cinematic-motivation.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-2"><img src="/images/template-thumbs/news-tech-dark.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-3"><img src="/images/template-thumbs/news-travel-postcard-light.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-4"><img src="/images/template-thumbs/reference-digital-flow-neon.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-5"><img src="/images/template-thumbs/creative-free-style.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-6"><img src="/images/template-thumbs/news-current-affairs-dark.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-7"><img src="/images/template-thumbs/news-health-briefing-light.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-8"><img src="/images/template-thumbs/news-sports-arena-dark.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-9"><img src="/images/template-thumbs/news-education-campus-light.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-10"><img src="/images/template-thumbs/reference-ai-system-explainer.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-11"><img src="/images/template-thumbs/creative-pixel-style.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float pin-float-12"><img src="/images/template-thumbs/news-entertainment-magazine-light.jpg" alt="" loading="eager" width="320" height="180"/></span><span class="pin-float home-photo-fallback home-photo-1"><img data-home-personal src="/images/home-photos/photo-01.jpg" alt=""/></span><span class="pin-float home-photo-fallback home-photo-2"><img data-home-personal src="/images/home-photos/photo-02.jpg" alt=""/></span><span class="pin-float home-photo-fallback home-photo-3"><img data-home-personal src="/images/home-photos/photo-03.jpg" alt=""/></span><span class="pin-float home-photo-fallback home-photo-4"><img data-home-personal src="/images/home-photos/photo-04.jpg" alt=""/></span></div>
+<div class="oh-hero-inner pin-center"><p class="pin-eyebrow"><span aria-hidden="true">✦</span> KHÔNG GIAN SÁNG TẠO CỦA BẠN</p><h1 id="home-hero-title"><span class="line1">Ý tưởng của bạn.</span><span class="grad">Thành video sống động.</span></h1><p class="hero-sub">Tạo video, giọng đọc và phụ đề trong cùng một không gian sáng tạo.</p><div class="hero-cta-row"><a class="hero-pill-cta primary" href="/video60.html">Mở Creator Studio <span aria-hidden="true">↗</span></a><a class="hero-pill-cta secondary" href="/video60.html?demo=1">Xem thử miễn phí</a></div></div><aside aria-label="Linh vật Qubi" data-qubi="">
+<div class="qubi-body" id="qubi-body">
+<button aria-label="Chạm Qubi để đổi biểu cảm" class="qubi-character" type="button">
+<span aria-hidden="true" class="qubi-layer qubi-direction"></span>
+<span aria-hidden="true" class="qubi-layer qubi-reaction"></span>
+</button>
+<p class="qubi-caption">Qubi · Chạm để tương tác</p>
+</div>
+<button aria-controls="qubi-body" aria-expanded="true" class="qubi-toggle" type="button">Ẩn Qubi</button>
+</aside></section>
+<section class="home-paths" id="tools" aria-label="Bắt đầu sáng tạo"><div class="home-paths-label"><span>BẮT ĐẦU TẠI ĐÂY</span><h2>Bạn muốn tạo gì?</h2></div><div class="home-paths-links"><a href="/video60.html"><span>01</span><strong>Creator Studio</strong><small>Tạo video từ ý tưởng</small><b aria-hidden="true">↗</b></a><a href="/vietsub.html"><span>02</span><strong>Vietsub</strong><small>Thêm phụ đề cho video</small><b aria-hidden="true">↗</b></a><a href="/tts.html"><span>03</span><strong>Giọng đọc AI</strong><small>Chuyển văn bản thành giọng nói</small><b aria-hidden="true">↗</b></a></div></section>
+<section class="home-admin-access hidden" id="homeAdminAccess" aria-label="Quản trị hệ thống">
+  <div class="home-admin-access-card">
+    <div class="home-admin-access-copy"><span class="home-admin-access-icon" aria-hidden="true">🛡️</span><div><h2>Quản trị hệ thống</h2><p>Chỉ hiển thị cho tài khoản Google quản trị đã được cho phép.</p></div></div>
+    <a class="home-admin-access-btn" href="/admin.html">Mở Admin <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<!-- FOOTER -->
+</div><!-- /page-home -->
+<!-- ════════════ PAGE: DASHBOARD ════════════ -->
+<div class="hidden" id="page-dashboard">
+<div class="db-wrap">
+<!-- Header row -->
+<div class="db-header">
+<div class="db-header-left">
+<h1 class="db-title">📊 Bảng Điều Khiển</h1>
+<p class="db-subtitle">Theo dõi tiến độ video, xem trước và tải xuống khi video hoàn tất.</p>
+<p class="db-note">💡 Bạn có thể thoát trình duyệt, không cần treo máy trong lúc đợi AI tạo video</p>
+</div>
+<div class="db-header-stats">
+<div class="db-stat-pill"><span id="dbTotalJobs">0</span> <em>tổng</em></div>
+<div class="db-stat-pill processing"><span id="dbProcessingJobs">0</span> <em>đang xử lý</em></div>
+<div class="db-stat-pill queued"><span id="dbQueuedJobs">0</span> <em>xếp hàng</em></div>
+<div class="db-stat-pill done"><span id="dbDoneJobs">0</span> <em>hoàn thành</em></div>
+</div>
+</div>
+<!-- Filter / search bar -->
+<div class="db-toolbar">
+<div class="db-filter-tabs">
+<button class="db-filter-tab active" data-status="">✦ Tất cả</button>
+<button class="db-filter-tab" data-status="queued">⏳ Hàng đợi</button>
+<button class="db-filter-tab" data-status="processing">⚡ Đang xử lý</button>
+<button class="db-filter-tab" data-status="done">✅ Hoàn thành</button>
+<button class="db-filter-tab" data-status="failed">❌ Chưa thành công</button>
+</div>
+<div class="db-search-wrap">
+<input class="db-search" id="dbSearch" placeholder="🔍 Tìm theo tiêu đề..." type="text"/>
+<span class="db-count-badge" id="dbJobCount">0 jobs</span>
+<span class="db-page-info">Page: 0/0</span>
+</div>
+</div>
+<!-- Job list -->
+<div class="db-job-list" id="dbJobList"></div>
+</div>
+</div>
+<!-- ĐIỀU KHOẢN -->
+<div class="hidden" id="page-terms">
+<div style="max-width:860px;margin:0 auto;padding:40px 20px">
+<h1 style="font-size:28px;margin-bottom:6px">Điều Khoản Sử Dụng</h1>
+<p style="color:var(--muted);font-size:13px;margin-bottom:24px">Cập nhật lần cuối: 06/2026</p>
+<div style="color:var(--text);line-height:1.8;font-size:14.5px">
+<h3 style="margin:22px 0 8px">1. Giới thiệu</h3>
+<p>Khi sử dụng QTB.AI, bạn đồng ý với các điều khoản dưới đây. Nếu không đồng ý, vui lòng ngừng sử dụng dịch vụ.</p>
+<h3 style="margin:22px 0 8px">2. Tài khoản &amp; Coin</h3>
+<p>Bạn nạp Coin để sử dụng các dịch vụ tạo nội dung AI (video, ảnh, âm thanh) và tải video. Mỗi lượt tạo/tải sẽ trừ một số Coin tương ứng được hiển thị trước khi thực hiện. Coin không phải tiền mặt và không quy đổi ngược thành tiền (trừ phần hoa hồng tiếp thị theo chính sách riêng).</p>
+<h3 style="margin:22px 0 8px">3. Thanh toán &amp; Hoàn tiền</h3>
+<p>Coin được cộng sau khi chúng tôi xác nhận khoản chuyển khoản của bạn. Khi một lượt tạo đã <b>thành công</b>, số Coin đã dùng <b>không được hoàn lại</b>. Nếu lượt tạo thất bại do lỗi hệ thống, Coin sẽ được hoàn tự động.</p>
+<h3 style="margin:22px 0 8px">4. Nội dung bị cấm</h3>
+<p>Bạn không được dùng dịch vụ để tạo nội dung vi phạm pháp luật, xâm phạm bản quyền, mạo danh, hoặc nội dung gây hại. Bạn chịu trách nhiệm về nội dung mình tạo và tải lên.</p>
+<h3 style="margin:22px 0 8px">5. Giới hạn trách nhiệm</h3>
+<p>Dịch vụ cung cấp "nguyên trạng". Chúng tôi nỗ lực duy trì hoạt động ổn định nhưng không đảm bảo không gián đoạn. Chất lượng kết quả AI phụ thuộc nhà cung cấp mô hình bên thứ ba.</p>
+<h3 style="margin:22px 0 8px">6. Thay đổi điều khoản</h3>
+<p>Chúng tôi có thể cập nhật điều khoản theo thời gian. Việc tiếp tục sử dụng đồng nghĩa bạn chấp nhận các thay đổi.</p>
+<h3 style="margin:22px 0 8px">7. Liên hệ</h3>
+<p>Mọi thắc mắc, vui lòng liên hệ Zalo: <a href="https://zalo.me/0816429510" rel="noopener" style="color:var(--violet)" target="_blank">0816429510</a>.</p>
+</div>
+</div>
+</div>
+<!-- CHÍNH SÁCH -->
+<div class="hidden" id="page-privacy">
+<div style="max-width:860px;margin:0 auto;padding:40px 20px">
+<h1 style="font-size:28px;margin-bottom:6px">Chính Sách Bảo Mật</h1>
+<p style="color:var(--muted);font-size:13px;margin-bottom:24px">Cập nhật lần cuối: 06/2026</p>
+<div style="color:var(--text);line-height:1.8;font-size:14.5px">
+<h3 style="margin:22px 0 8px">1. Thông tin chúng tôi thu thập</h3>
+<p>Khi bạn đăng nhập bằng Google, chúng tôi nhận tên, email và ảnh đại diện. Chúng tôi cũng lưu lịch sử nạp Coin, lịch sử tạo/tải nội dung và thông tin tài khoản ngân hàng bạn cung cấp cho việc rút tiền tiếp thị.</p>
+<h3 style="margin:22px 0 8px">2. Mục đích sử dụng</h3>
+<p>Thông tin dùng để: vận hành dịch vụ, cộng Coin, xử lý nạp/rút, hỗ trợ khách hàng và phòng chống gian lận.</p>
+<h3 style="margin:22px 0 8px">3. Chia sẻ dữ liệu</h3>
+<p>Chúng tôi <b>không bán</b> dữ liệu của bạn. Một số dữ liệu cần thiết được gửi tới nhà cung cấp AI (để tạo nội dung) và cổng thanh toán (để xác nhận giao dịch).</p>
+<h3 style="margin:22px 0 8px">4. Bảo mật</h3>
+<p>Chúng tôi áp dụng các biện pháp hợp lý để bảo vệ dữ liệu. Tuy nhiên không hệ thống nào an toàn tuyệt đối; bạn có trách nhiệm giữ bí mật tài khoản của mình.</p>
+<h3 style="margin:22px 0 8px">5. Quyền của bạn</h3>
+<p>Bạn có thể yêu cầu xem, sửa hoặc xoá dữ liệu cá nhân bằng cách liên hệ với chúng tôi.</p>
+<h3 style="margin:22px 0 8px">6. Liên hệ</h3>
+<p>Zalo: <a href="https://zalo.me/0816429510" rel="noopener" style="color:var(--violet)" target="_blank">0816429510</a>.</p>
+</div>
+</div>
+</div>
+<footer id="qtb-home-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<a class="logo" href="#" style="text-decoration:none;display:flex;align-items:center;gap:8px;margin-bottom:12px">
+<div class="logo-mark"></div>
+<div class="logo-text">QTB.AI</div>
+</a>
+<p>Nền tảng AI sáng tạo nội dung hàng đầu Việt Nam. Tạo video viral, chỉnh sửa ảnh và âm thanh với công nghệ AI tiên tiến nhất.</p>
+</div>
+<div class="footer-col">
+<h4>Sản Phẩm</h4>
+<ul>
+<li><a href="/video60.html">Creator Studio</a></li>
+<li><a href="/music.html">Audio Studio</a></li>
+<li><a href="/coin-topup.html">Gói &amp; Coin</a></li>
+<li><a data-action="page:referral" href="#">Giới Thiệu Bạn Bè</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Tính Năng</h4>
+<ul>
+<li><a href="/vietsub.html">Vietsub</a></li>
+<li><a href="/tts.html">Giọng đọc AI</a></li>
+<li><a href="/download.html">Tải video</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Công Ty</h4>
+<ul>
+<li><a data-action="page:home" href="#">Về Chúng Tôi</a></li>
+<li><a href="https://zalo.me/0816429510" rel="noopener" target="_blank">Liên hệ / Hỗ trợ (Zalo)</a></li>
+<li><a data-action="page:privacy" href="#">Chính Sách</a></li>
+<li><a data-action="page:terms" href="#">Điều Khoản</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 QTB.AI – Nền Tảng AI Sáng Tạo Nội Dung. Bản quyền thuộc về chúng tôi.</span>
+<span><a data-action="page:home" href="#">Trang Chủ</a> · <a data-action="page:terms" href="#">Điều Khoản</a> · <a href="https://zalo.me/0816429510" rel="noopener" target="_blank">Liên Hệ</a></span>
+</div>
+<div class="pin-footer-wordmark" aria-hidden="true"><img src="/images/qtb-wordmark-selected.png" alt="" width="839" height="175" loading="lazy"/></div>
+</footer>
+<!-- COIN TOPUP MODAL -->
+<div class="modal-overlay" id="coinModal">
+<div class="modal-box">
+<div class="modal-head">
+<div style="display:flex;align-items:center;gap:10px">
+<div class="logo-mark" style="width:30px;height:30px;font-size:14px;border-radius:8px"></div>
+<h2 style="margin:0"><span class="coin-mini">Q</span> Nạp Coin</h2>
+</div>
+<button class="modal-close" id="coinModalClose">✕</button>
+</div>
+<div class="modal-body">
+<!-- User profile section -->
+<div class="user-profile-section" id="userProfilePanel"></div>
+<div class="modal-balance">
+<span>Số dư hiện tại của bạn</span>
+<b><span id="coinBalanceAmount">0</span> Q</b>
+</div>
+<div class="section-title">Chọn gói nạp</div>
+<div class="coin-package-grid" id="coinPackageGrid"></div>
+<div class="coin-topup-form" id="coinTopupForm">
+<div style="text-align:center;margin-bottom:14px">
+<div aria-label="Coin" class="q-coin-big" id="coinBigImage">Q</div>
+<div style="font-size:13px;color:var(--muted);margin-top:6px">Chọn ngân hàng và quét VietQR để nạp Coin</div>
+</div>
+<div class="section-title">Phương thức thanh toán</div>
+<div class="qr-method-grid" id="coinQrMethodGrid"></div>
+<div class="section-title">Thông tin chuyển khoản</div>
+<div class="qr-box">
+<div class="qr-image-wrap">
+<img alt="VietQR Agribank QTB.AI" id="coinQrImage" src="images/qr-agribank.jpg"/>
+<span id="coinQrHint">VietQR · Napas 24/7</span><a id="coinQrLarge" href="images/qr-agribank.jpg" target="_blank" rel="noopener noreferrer">Mở mã QR lớn</a>
+</div>
+<div class="bank-info">
+<p><span>Kênh nhận</span><span class="val" id="coinQrTitle">Agribank · 8888816429510</span></p>
+<p><span>Ngân hàng</span><span class="val" id="coinBankName"></span></p>
+<p><span>Số tài khoản</span><span class="val" id="coinBankAccount"></span></p>
+<p><span>Chủ tài khoản</span><span class="val" id="coinBankOwner"></span></p>
+<p><span>Số tiền</span><span class="val" id="coinTopupAmount"></span></p>
+<p><span>Nội dung CK</span><span class="val note-val" id="coinTransferNote"></span></p>
+</div>
+</div>
+<form id="coinConfirmForm">
+<div class="coin-input-group">
+<label>Mã giao dịch / nội dung chuyển khoản</label>
+<input id="coinTransactionRef" placeholder="Dán đúng nội dung CK, vd: NAPCOIN80" required="" type="text"/>
+</div>
+<div class="coin-input-group">
+<label>Số Q đã chọn</label>
+<input aria-label="Số Credits đã chọn" id="coinSelectedAmount" readonly="" type="text"/>
+</div>
+<button class="btn-primary" style="width:100%" type="submit">Gửi Yêu Cầu Duyệt</button>
+</form>
+<p class="coin-note">Chuyển đúng số tiền và nội dung hiển thị bên trên. Admin sẽ đối chiếu và cộng Coin trong thời gian ngắn.</p>
+</div>
+<div class="section-title" style="margin-top:28px">Lịch sử nạp Coin</div>
+<div class="coin-history">
+<table id="coinHistoryTable">
+<thead>
+<tr><th>Thời gian</th><th>Coin</th><th>Mã GD / QR</th><th>Trạng thái</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+<div class="coin-history-empty hidden" id="coinHistoryEmpty">Chưa có giao dịch nào.</div>
+<div class="coin-history-login-msg hidden" id="coinHistoryLoginMsg">Vui lòng <a href="/auth/google" style="color:var(--violet)">đăng nhập Gmail</a> để xem lịch sử nạp Coin.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-toast" id="coinToast"></div>
+<!-- ════════════ PAGE: REFERRAL (Hệ Thống Affiliate) ════════════ -->
+<div class="hidden" id="page-referral">
+<div class="aff-wrap">
+<div class="aff-hero">
+<h1>🕸️ <span class="grad">Hệ Thống Affiliate</span></h1>
+<p>Giới thiệu bạn bè • Nhận phần thưởng dài lâu • Thăng hạng để nhận nhiều hơn</p>
+</div>
+<!-- Guest -->
+<div class="aff-guest hidden" id="affGuest">
+<p>Đăng nhập để nhận link giới thiệu của riêng bạn và bắt đầu kiếm thưởng.</p>
+<a class="btn-login" href="/auth/google">Đăng Nhập Gmail</a>
+</div>
+<div class="hidden" id="affContent">
+<!-- Stats -->
+<div class="aff-stats">
+<div class="aff-stat">
+<div class="aff-stat-lbl">🏅 Hạng hiện tại</div>
+<div class="aff-stat-num" id="affRank">Bạc</div>
+<div class="aff-stat-sub" id="affRankSub">Phần thưởng: 10%</div>
+</div>
+<div class="aff-stat">
+<div class="aff-stat-lbl">💸 Có thể rút</div>
+<div class="aff-stat-num green" id="affWithdrawable">0.00</div>
+<div class="aff-stat-sub">Coins khả dụng rút</div>
+</div>
+<div class="aff-stat">
+<div class="aff-stat-lbl">🎁 Tổng thưởng</div>
+<div class="aff-stat-num green" id="affTotal">0.00</div>
+<div class="aff-stat-sub">Coins tích lũy</div>
+</div>
+<div class="aff-stat">
+<div class="aff-stat-lbl">👥 Đã giới thiệu</div>
+<div class="aff-stat-num" id="affCount">0</div>
+<div class="aff-stat-sub">Khách hàng</div>
+</div>
+<div class="aff-stat">
+<div class="aff-stat-lbl">📈 Tiến độ thăng hạng</div>
+<div class="aff-stat-next" id="affNext">Tiếp theo: Vàng</div>
+<div class="aff-progress"><div class="aff-progress-bar" id="affProgressBar"></div></div>
+<div class="aff-progress-lbl" id="affProgressLbl">0 / 1,000 Q</div>
+</div>
+</div>
+<div class="aff-cols">
+<!-- LEFT: share -->
+<div class="aff-card">
+<h3 class="aff-card-title">🔗 Chia Sẻ &amp; Nhận Thưởng</h3>
+<div class="aff-field">
+<label>Link giới thiệu của bạn</label>
+<div class="aff-copy-row aff-link-row">
+<span id="affLink">—</span>
+<button class="aff-copy-btn" data-copy="affLink">📋 Copy</button>
+</div>
+</div>
+<div class="aff-field">
+<label>Mã giới thiệu</label>
+<div class="aff-copy-row aff-code-row">
+<span id="affCode">—</span>
+<button class="aff-copy-btn" data-copy="affCode">📋 Copy</button>
+</div>
+</div>
+<div class="aff-info-box">
+<div class="aff-info-title">ℹ️ Cách tính phần thưởng</div>
+<div id="affBonusNote" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:13.5px;color:#6ee7b7;font-weight:600">🎁 Giới thiệu 1 người nạp Coin lần đầu = <b>1.5 xu</b></div>
+<p class="aff-tier"><b>Đối tác Tiêu chuẩn (Bạc):</b></p>
+<ul><li>Nhận <b class="green">10%</b> doanh thu từ mỗi giao dịch mua Credit của khách hàng bạn giới thiệu</li></ul>
+<p class="aff-tier gold"><b>Đối tác Cao cấp (Vàng):</b></p>
+<ul>
+<li>Nhận <b class="gold">15%</b> doanh thu từ mỗi giao dịch mua Credit của khách hàng bạn giới thiệu</li>
+<li>Thưởng quản lý: <b class="green">+50%</b> trên thu nhập affiliate của đối tác do bạn giới thiệu (trích từ quỹ thưởng nền tảng, không ảnh hưởng thu nhập của đối tác)</li>
+</ul>
+</div>
+</div>
+<!-- RIGHT: enter code + table -->
+<div class="aff-card">
+<h3 class="aff-card-title">📝 Nhập Mã Giới Thiệu</h3>
+<p class="aff-muted">Nhập mã của người giới thiệu bạn để nhận thêm <b class="green">+10% Coin</b> mỗi khi thanh toán dịch vụ.</p>
+<div class="aff-linked hidden" id="affLinkedBox">✅ Đã liên kết: <b id="affLinkedCode"></b></div>
+<div id="affEnterBox">
+<div class="aff-enter-row">
+<input autocomplete="off" id="affRefInput" placeholder="Nhập mã giới thiệu..." type="text"/>
+<button class="aff-enter-btn" id="affLinkBtn">Liên kết</button>
+</div>
+<div class="aff-error hidden" id="affLinkError"></div>
+</div>
+<p class="aff-lock">🔒 Mã giới thiệu chỉ nhập được 1 lần, không thể thay đổi.</p>
+<div class="aff-rank-table">
+<div class="aff-rank-title">📊 Bảng phần thưởng Theo Hạng</div>
+<div class="aff-rank-slider">
+<div class="aff-rank-end left"><span class="dot silver"></span><div>Bạc<br/>10%</div></div>
+<div class="aff-rank-track"></div>
+<div class="aff-rank-end right"><span class="dot gold"></span><div>Vàng<br/>15%<br/><small>1,000</small></div></div>
+</div>
+</div>
+<div class="aff-mini-grid">
+<div class="aff-mini"><div class="aff-mini-lbl">Tỷ giá rút</div><div class="aff-mini-val green" id="affRate">10 XU = 25,000 VND</div></div>
+<div class="aff-mini"><div class="aff-mini-lbl">Rút tối thiểu</div><div class="aff-mini-val" id="affMin">80 XU</div></div>
+</div>
+<a class="aff-contact" href="https://zalo.me/0816429510" rel="noopener" target="_blank">
+<span>💬 Liên hệ rút phần thưởng</span>
+<small>Zalo: 0816429510</small>
+</a>
+</div>
+</div>
+<!-- RÚT TIỀN VỀ NGÂN HÀNG -->
+<div class="aff-card" style="margin-bottom:18px">
+<h3 class="aff-card-title">💳 Rút Tiền Về Ngân Hàng</h3>
+<p class="aff-muted" style="margin-bottom:16px">Số dư khả dụng: <b class="green" id="affWdAvail">0</b> XU • Rút tối thiểu <span id="affWdMin">80</span> XU</p>
+<div class="aff-cols" style="margin-bottom:0">
+<!-- Bank accounts -->
+<div>
+<label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:8px">TÀI KHOẢN NGÂN HÀNG (tối đa 3)</label>
+<div id="bankList" style="margin-bottom:12px"></div>
+<div id="bankAddBox">
+<div class="aff-field"><input autocomplete="off" id="bankName" list="vnBanks" placeholder="Chọn / gõ tên ngân hàng..." type="text"/>
+<datalist id="vnBanks">
+<option value="Vietcombank (VCB)"></option>
+<option value="VietinBank (CTG)"></option>
+<option value="BIDV"></option>
+<option value="Agribank"></option>
+<option value="Techcombank (TCB)"></option>
+<option value="MB Bank (MBB)"></option>
+<option value="ACB"></option>
+<option value="VPBank"></option>
+<option value="Sacombank (STB)"></option>
+<option value="TPBank"></option>
+<option value="HDBank"></option>
+<option value="VIB"></option>
+<option value="SHB"></option>
+<option value="MSB (Maritime Bank)"></option>
+<option value="OCB (Phương Đông)"></option>
+<option value="SeABank"></option>
+<option value="Eximbank"></option>
+<option value="LPBank (LienVietPostBank)"></option>
+<option value="SCB (Sài Gòn)"></option>
+<option value="PVcomBank"></option>
+<option value="Bac A Bank (BacABank)"></option>
+<option value="Nam A Bank (NamABank)"></option>
+<option value="ABBANK (An Bình)"></option>
+<option value="Viet A Bank (VietABank)"></option>
+<option value="Saigonbank"></option>
+<option value="Kienlongbank (KLB)"></option>
+<option value="BaoViet Bank"></option>
+<option value="PGBank"></option>
+<option value="NCB (Quốc Dân)"></option>
+<option value="BVBank (Bản Việt)"></option>
+<option value="Oceanbank"></option>
+<option value="GPBank"></option>
+<option value="CBBank"></option>
+<option value="Dong A Bank (DongABank)"></option>
+<option value="VRB (Việt Nga)"></option>
+<option value="CIMB Bank"></option>
+<option value="Shinhan Bank"></option>
+<option value="Woori Bank"></option>
+<option value="UOB Việt Nam"></option>
+<option value="HSBC Việt Nam"></option>
+<option value="Standard Chartered VN"></option>
+<option value="Public Bank Việt Nam"></option>
+<option value="Hong Leong Bank"></option>
+<option value="Indovina Bank (IVB)"></option>
+<option value="Cake by VPBank"></option>
+<option value="Timo"></option>
+<option value="Ubank by VPBank"></option>
+<option value="ViettelMoney"></option>
+</datalist>
+</div>
+<div class="aff-field"><input id="bankNumber" placeholder="Số tài khoản" type="text"/></div>
+<div class="aff-field"><input id="bankHolder" placeholder="Tên chủ tài khoản" type="text"/></div>
+<button class="aff-enter-btn" id="bankAddBtn" style="width:100%">+ Thêm tài khoản</button>
+<div class="aff-error hidden" id="bankError"></div>
+</div>
+</div>
+<!-- Withdraw form -->
+<div>
+<label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:8px">YÊU CẦU RÚT TIỀN</label>
+<div class="aff-field">
+<input id="wdAmount" placeholder="Số XU muốn rút" type="number"/>
+</div>
+<div class="aff-field">
+<select aria-label="Ngân hàng rút tiền" id="wdBank" style="width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:11px 13px;color:var(--text);font-family:var(--font);font-size:14px"></select>
+</div>
+<button class="aff-enter-btn" id="wdSubmitBtn" style="width:100%">Gửi Yêu Cầu Rút</button>
+<div class="aff-error hidden" id="wdError"></div>
+<div style="margin-top:18px">
+<label style="display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:8px">LỊCH SỬ RÚT TIỀN</label>
+<div id="wdHistory"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tabs -->
+<div class="aff-card aff-bottom">
+<div class="aff-tabs">
+<button class="aff-tab active" data-tab="referred">👥 Giới thiệu thành công gần đây</button>
+<button class="aff-tab" data-tab="history">🕑 Lịch Sử phần thưởng gần đây</button>
+</div>
+<div class="aff-tab-panel" id="affPanelReferred">
+<div class="aff-empty" id="affReferredEmpty">
+<div class="aff-empty-ic">👥</div>
+<p>Chưa có khách hàng nào. Hãy chia sẻ mã giới thiệu để bắt đầu!</p>
+</div>
+<div id="affReferredList"></div>
+</div>
+<div class="aff-tab-panel hidden" id="affPanelHistory">
+<div class="aff-empty" id="affHistoryEmpty">
+<div class="aff-empty-ic">🕑</div>
+<p>Chưa có phần thưởng nào.</p>
+</div>
+<div id="affHistoryList"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="js/coin-topup.js?v=1.0.28"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/referral.js"></script>
+<script src="js/ai-generate.js"></script>
+<script>
+// ─── INTRO SPLASH · v10.23 SMOOTH MEDIA CHECKED ───
+(function(){
+  const overlay = document.getElementById('introOverlay');
+  const video = document.getElementById('qtbIntroVideo');
+  const skip = document.getElementById('introSkip');
+  const playButton = document.getElementById('introPlay');
+  if(!overlay || !video) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const skipIntro = params.get('skipIntro') === '1';
+  if(skipIntro){
+    params.delete('skipIntro');
+    const cleanQuery = params.toString();
+    const cleanUrl = window.location.pathname + (cleanQuery ? `?${cleanQuery}` : '') + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+    overlay.remove();
+    return;
+  }
+
+  document.body.style.overflow = 'hidden';
+  let dismissed = false;
+  let started = false;
+  let firstFrameReady = false;
+  let mediaTimeout = null;
+
+  // v10.25: mobile-aware intro. Keep the same intro, but cut expensive blur/compositing
+  // on coarse-pointer, Save-Data, low-memory, or reduced-motion devices.
+  const mobileMedia = window.matchMedia ? window.matchMedia('(max-width: 700px)') : null;
+  const coarsePointer = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+  const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if(reducedMotion?.matches){ document.body.style.overflow = ''; overlay.remove(); return; }
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const isMobileIntro = !!(mobileMedia?.matches || coarsePointer?.matches);
+  const lowMemory = Number(navigator.deviceMemory || 0) > 0 && Number(navigator.deviceMemory) <= 4;
+  const saveData = !!connection?.saveData;
+  const liteIntro = !!(reducedMotion?.matches || lowMemory || saveData);
+  if(isMobileIntro) overlay.classList.add('intro-mobile');
+  if(liteIntro) overlay.classList.add('intro-mobile-lite');
+  try{ video.disablePictureInPicture = true; }catch(_){ }
+  if(saveData) video.preload = 'metadata';
+
+  // Select an authored portrait composition instead of enlarging the landscape clip.
+  const portraitMedia = window.matchMedia('(orientation: portrait)');
+  function selectIntroSource(){
+    if(dismissed) return;
+    const portrait = portraitMedia.matches;
+    const src = portrait ? '/videos/intro/qtb-intro-mobile-v4.mp4?v=1.0.15' : '/videos/intro/qtb-intro-smooth-v3.mp4?v=3.22.1';
+    if(video.getAttribute('src') === src) return;
+    video.pause(); started = false; firstFrameReady = false;
+    overlay.classList.remove('intro-media-ready');
+    video.poster = portrait ? '/images/intro/qtb-intro-mobile-poster.jpg?v=1.0.15' : '/images/intro/qtb-intro-poster.jpg?v=3.22.1';
+    video.src = src; video.load();
+  }
+  function onIntroOrientation(){
+    selectIntroSource();
+    if(dismissed) return;
+    if(saveData || lowMemory) showPlayFallback(); else startPlayback();
+  }
+  selectIntroSource();
+  portraitMedia.addEventListener?.('change', onIntroOrientation);
+
+  function markMediaReady(){
+    if(dismissed || firstFrameReady) return;
+    firstFrameReady = true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>overlay.classList.add('intro-media-ready')));
+  }
+
+  function dismiss(){
+    if(dismissed) return;
+    dismissed = true;
+    portraitMedia.removeEventListener?.('change', onIntroOrientation);
+    try{ video.pause(); }catch(_){ }
+    if(mediaTimeout) clearTimeout(mediaTimeout);
+    document.body.style.overflow = '';
+    overlay.remove();
+  }
+
+  function showPlayFallback(){
+    if(dismissed) return;
+    playButton.hidden = false;
+  }
+
+  async function startPlayback(){
+    if(dismissed) return;
+    try{
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      if(video.readyState >= 1 && !started){
+        try{ video.currentTime = 0; }catch(_){ }
+      }
+      await video.play();
+      started = true;
+      playButton.hidden = true;
+      if(typeof video.requestVideoFrameCallback === 'function') video.requestVideoFrameCallback(()=>markMediaReady());
+      else if(video.readyState >= 3) markMediaReady();
+    }catch(_){
+      showPlayFallback();
+    }
+  }
+
+  overlay.addEventListener('click', event=>{ event.preventDefault(); event.stopPropagation(); dismiss(); }, {capture:true});
+  skip?.addEventListener('click', dismiss);
+  playButton?.addEventListener('click', (event)=>{
+    event.stopPropagation();
+    startPlayback();
+  });
+  document.addEventListener('keydown', (event)=>{
+    if(!document.body.contains(overlay)) return;
+    if(event.key === 'Enter' || event.key === 'Escape'){
+      event.preventDefault();
+      dismiss();
+    }
+  });
+
+  video.addEventListener('loadedmetadata', ()=>{
+    if(!started){ try{ video.currentTime = 0; }catch(_){ } }
+  }, {once:true});
+  video.addEventListener('canplay', ()=>{ if(typeof video.requestVideoFrameCallback !== 'function') markMediaReady(); }, {once:true});
+  video.addEventListener('playing', ()=>{ if(video.readyState >= 2 && typeof video.requestVideoFrameCallback !== 'function') markMediaReady(); }, {once:true});
+  video.addEventListener('ended', dismiss, {once:true});
+  video.addEventListener('error', ()=>{
+    showPlayFallback('Không tải được intro · bấm Bỏ qua để vào QTB.AI');
+  }, {once:true});
+
+  // Pause decoding when the app is backgrounded on mobile; resume only if playback had started.
+  document.addEventListener('visibilitychange', ()=>{
+    if(dismissed) return;
+    if(document.hidden){ try{ video.pause(); }catch(_){ } return; }
+    if(started && !video.ended) startPlayback();
+  });
+  window.addEventListener('pagehide', ()=>{ try{ video.pause(); }catch(_){ } }, {once:true});
+
+  // Run on every fresh Home load/refresh. Poster stays visible until first decoded frame to avoid black flash/jank.
+  const fallbackDelay = isMobileIntro ? 6500 : 4500;
+  mediaTimeout = setTimeout(()=>{ if(!firstFrameReady) showPlayFallback('Intro đang tải · bấm Phát hoặc Bỏ qua'); }, fallbackDelay);
+  if(saveData || lowMemory) showPlayFallback(saveData ? 'Tiết kiệm dữ liệu · bấm Phát intro' : 'Chế độ tiết kiệm tài nguyên · bấm Phát intro');
+  else startPlayback();
+})();
+
+
+// ─── COIN MODAL TRIGGERS ───
+document.querySelectorAll('.open-coin-modal').forEach(el=>{
+  el.addEventListener('click', (e)=>{
+    const href = el.getAttribute('href') || '';
+    if (href && href !== '#') return;
+    e.preventDefault();
+    if (window.openCoinModal) window.openCoinModal();
+  });
+});
+
+// ─── FOOTER & data-action LINKS (điều hướng khi bấm) ───
+document.querySelectorAll('[data-action]').forEach(el=>{
+  el.addEventListener('click',(e)=>{
+    e.preventDefault();
+    const [kind, val] = (el.dataset.action||'').split(':');
+    if (kind === 'page') {
+      if (val === 'home') { if (window.showPage) window.showPage('page-home'); window.scrollTo({top:0,behavior:'smooth'}); }
+      else if (window.showPage) window.showPage('page-'+val);
+    }
+  });
+});
+
+</script>
+<script src="/js/qtb-premium.js?v=2.24.3"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=utility-rail-2"></script>
+<a href="/enterprise.html" style="position:fixed;right:16px;bottom:16px;z-index:20;padding:9px 12px;border:1px solid #333;border-radius:999px;background:#111;color:#fff;text-decoration:none;font:12px system-ui">Enterprise</a>
+<a href="/public-release.html" style="position:fixed;right:16px;bottom:62px;z-index:20;padding:9px 12px;border:1px solid #333;border-radius:999px;background:#111;color:#fff;text-decoration:none;font:12px system-ui">Release Control</a><script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>

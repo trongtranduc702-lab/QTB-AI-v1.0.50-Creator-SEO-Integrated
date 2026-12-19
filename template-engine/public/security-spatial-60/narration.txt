@@ -1,0 +1,17 @@
+Nếu email bị chiếm, kẻ xấu có thể lần theo nhiều dịch vụ khác. Hãy xây bảy lớp bảo vệ trước khi sự cố xảy ra.
+
+Lớp một: dùng mật khẩu dài, ngẫu nhiên và khác nhau. CISA khuyến nghị ít nhất mười sáu ký tự cho mỗi tài khoản.
+
+Lớp hai: dùng trình quản lý mật khẩu để tạo, lưu và tự điền mật khẩu mạnh, thay vì ghi nhớ hàng chục chuỗi phức tạp.
+
+Lớp ba: bật xác minh hai bước. Nếu có thể, hãy ưu tiên passkey, khóa bảo mật hoặc ứng dụng xác thực.
+
+Lớp bốn: cảnh giác với phishing. Đừng bấm liên kết khi tin nhắn quá khẩn cấp, xin thông tin cá nhân hoặc đưa ra ưu đãi khó tin.
+
+Lớp năm: bật cập nhật tự động. Phiên bản mới thường vá những lỗ hổng mà kẻ tấn công tìm cách khai thác.
+
+Lớp sáu: kiểm tra thông tin khôi phục, đăng xuất thiết bị lạ và thu hồi quyền của ứng dụng không còn sử dụng.
+
+Lớp bảy: thực hiện Security Checkup định kỳ. Khi có cảnh báo bất thường, hãy đổi mật khẩu và khóa ngay phiên truy cập đáng ngờ.
+
+Không lớp bảo vệ nào tuyệt đối. Nhưng khi chúng hoạt động cùng nhau, việc chiếm tài khoản sẽ khó hơn nhiều. Hãy bật xác minh hai bước ngay hôm nay.

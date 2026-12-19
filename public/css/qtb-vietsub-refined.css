@@ -1,0 +1,80 @@
+/* Vietsub editing surface: source > frame > subtitles > output. */
+body.qtb-page-vietsub{--qtb-bg:#09080f;--qtb-panel:#100e18;--qtb-line:#2a2536;--qtb-muted:#b2aabd;--qtb-accent:#7950ce}
+.qtb-page-vietsub .vietsub-workspace{display:block!important;max-width:1200px;margin:0 auto}
+.qtb-page-vietsub :is(.vietsub-left,.vietsub-right){position:static!important;display:block!important;width:100%!important;min-width:0}
+.qtb-page-vietsub .vietsub-source-heading{padding:0 0 12px!important;background:none!important;border:0!important}
+.qtb-page-vietsub .vietsub-source-heading span{display:none}
+.qtb-page-vietsub :is(.quick-upload-access,.studio-quick-dock,.feature-strip,.studio-step-ribbon){display:none!important}
+.qtb-page-vietsub .panel.album-lift{padding:16px 0!important;max-width:1200px;margin-inline:auto!important}
+.qtb-page-vietsub #drop{min-height:0!important;padding:16px!important;border:1px dashed var(--ui-line)!important;border-radius:10px!important;background:var(--ui-surface)!important;box-shadow:none!important;display:flex;align-items:center;gap:16px;flex-wrap:wrap;text-align:left}
+.qtb-page-vietsub #drop :is(.ic,.drop-note){display:none!important}
+.qtb-page-vietsub #drop .t{font-size:16px!important;margin:0!important}
+.qtb-page-vietsub #drop .h{font-size:12px!important;color:var(--ui-muted)!important;margin:0!important}
+.qtb-page-vietsub .drop-actions{margin:0 0 0 auto!important;display:flex;flex-wrap:wrap;gap:8px}
+.qtb-page-vietsub .drop-btn{min-height:44px;font-size:14px!important;padding:10px 14px!important}
+.qtb-page-vietsub #integratedBackground{margin-top:24px!important;padding:20px 0!important}
+.qtb-page-vietsub .qtb-bg-pro-grid{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr)!important;gap:28px!important;align-items:start}
+.qtb-page-vietsub :is(.qtb-bg-preview-card,.qtb-bg-settings-panel){min-width:0;padding:0!important;border:0!important;background:transparent!important}
+.qtb-page-vietsub .qtb-bg-settings-panel{border-left:1px solid var(--ui-line)!important;padding-left:24px!important;overflow:visible!important}
+.qtb-page-vietsub .qtb-output-shell{min-height:0!important;padding:16px!important;background:#100e18!important;border-radius:10px!important}
+.qtb-page-vietsub .qtb-output-stage{max-width:100%!important;height:min(60vh,560px)!important}
+.qtb-page-vietsub .qtb-bg-source-card{padding:10px 0!important;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qtb-page-vietsub .qtb-bg-source-copy{min-width:0;flex:1 1 150px;overflow-wrap:anywhere}
+.qtb-page-vietsub .qtb-bg-source-copy :is(b,small){font-size:14px!important}
+.qtb-page-vietsub :is(.qtb-bg-status,.qtb-frame-strip){font-size:12px!important}
+.qtb-page-vietsub .qtb-player-bar{grid-template-columns:44px auto minmax(20px,1fr) auto 44px!important;gap:8px!important}
+.qtb-page-vietsub .qtb-player-bar button{width:44px!important;height:44px!important}
+.qtb-page-vietsub :is(.qtb-primary,.qtb-secondary,.qtb-danger-soft){min-height:44px!important;font-size:14px!important}
+.qtb-page-vietsub .sub-style-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important}
+.qtb-page-vietsub button.sub-style-card{appearance:none;cursor:pointer;padding:16px 8px!important;min-height:82px;color:var(--ui-text);border:1px solid var(--ui-line)!important;border-radius:8px!important;background:transparent!important;display:grid;gap:6px;text-align:center}
+.qtb-page-vietsub button.sub-style-card.active{border-color:#a78bfa!important;background:rgba(130,80,223,.1)!important}
+.qtb-page-vietsub button.sub-style-card span{font-size:14px!important;line-height:1.5}
+.qtb-page-vietsub :is(.opt-head,.option-titlebar h3){font-size:17px!important;line-height:1.5!important}
+.qtb-page-vietsub .opt-head{min-height:44px;gap:10px;flex-wrap:wrap}
+.qtb-page-vietsub .opt-badge{margin-left:auto;font-size:12px!important}
+.qtb-page-vietsub #mainPrevWrap{margin:24px 0!important;padding:20px 0!important;border:0!important;border-top:1px solid var(--ui-line)!important;background:none!important;border-radius:0!important}
+.qtb-page-vietsub .prev-header{flex-wrap:wrap;gap:12px}
+.qtb-page-vietsub .prev-lbl{font-size:16px!important}
+.qtb-page-vietsub #vietsubCostShell{position:static!important;border:0!important;border-top:1px solid var(--ui-line)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:20px 0!important}
+.qtb-page-vietsub .cost-breakdown{display:none!important}
+.qtb-page-vietsub .cost{font-size:16px!important}
+.qtb-page-vietsub #go{min-height:48px!important;background:#7950ce!important;font-size:16px!important;border-radius:8px!important;box-shadow:none!important}
+.qtb-page-vietsub :is(.row2,.split-compact-grid){min-width:0}
+.qtb-page-vietsub .qtb-header{background:var(--ui-bg)!important;border-color:var(--ui-line)!important}
+.qtb-page-vietsub :is(.cpick-btn,.corner){min-height:44px}
+@media(max-width:820px){
+ .qtb-page-vietsub .qtb-dashboard-main{margin-left:0!important;padding:calc(var(--qtb-header) + 18px) 16px calc(24px + env(safe-area-inset-bottom))!important}
+ .qtb-page-vietsub .qtb-header{padding:10px 16px!important;gap:10px}
+ .qtb-page-vietsub .qtb-heading h1{font-size:18px!important;line-height:1.4!important}
+ .qtb-page-vietsub .qtb-heading p{display:none}
+ .qtb-page-vietsub .qtb-menu{min-width:44px;min-height:44px}
+ .qtb-page-vietsub .qtb-bg-pro-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ .qtb-page-vietsub .qtb-bg-settings-panel{border-left:0!important;padding-left:0!important}
+ .qtb-page-vietsub .qtb-output-stage{height:min(48vh,400px)!important}
+ .qtb-page-vietsub .qtb-output-shell{padding:10px!important}
+ .qtb-page-vietsub .sub-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .qtb-page-vietsub :is(.row2,.split-compact-grid){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .qtb-page-vietsub .drop-actions{margin:0!important;width:100%}
+ .qtb-page-vietsub .drop-btn{flex:1 1 130px}
+ .qtb-page-vietsub .qtb-position-values{display:flex;flex-wrap:wrap;gap:8px}
+ .qtb-page-vietsub .qtb-position-values label{flex:1 1 90px;min-width:0}
+ .qtb-page-vietsub .qtb-position-values input{width:100%;min-width:0}
+ .qtb-page-vietsub .prev-load-btn{min-height:44px;font-size:14px}
+ .qtb-page-vietsub .wm-showcase{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+}
+
+.qtb-page-vietsub #preTrimWrap{width:100%;max-width:none;margin:20px 0;padding:20px 0;border:0;border-top:1px solid var(--ui-line);border-radius:0;background:transparent;color:var(--ui-text);box-shadow:none;scroll-margin-top:100px}
+.qtb-page-vietsub #preTrimVid{width:100%;max-height:320px;object-fit:contain;background:#08070c;border-radius:8px;margin:12px 0}
+.qtb-page-vietsub .pretrim-toolbar{flex-wrap:wrap;gap:12px}
+.qtb-page-vietsub .pretrim-title{flex:1;text-align:left;color:var(--ui-text)}
+.qtb-page-vietsub #preTrimConfirmBtn{width:auto;min-height:44px;padding:10px 14px;background:#7950ce;color:#fff;border-radius:8px}
+.qtb-page-vietsub .pretrim-time-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.qtb-page-vietsub .pretrim-time-inputs input{display:block;width:100%;margin-top:6px}
+.qtb-page-vietsub .pretrim-wave{margin:16px 20px;height:90px}
+.qtb-page-vietsub .pretrim-h{width:24px;touch-action:none}
+.qtb-page-vietsub .pretrim-meta{color:var(--ui-text);font-size:14px;flex-wrap:wrap;gap:8px}
+.qtb-page-vietsub #preTrimStatus{color:var(--ui-muted);font-size:14px;margin-top:10px}
+.qtb-page-vietsub #splitCard{margin:16px 0 24px;background:transparent;border:0;border-top:1px solid var(--ui-line);border-radius:0;padding:16px 0}
+.qtb-page-vietsub .split-compact-toggle{min-height:44px}
+.qtb-page-vietsub .split-compact-toggle b{font-size:16px}
+.qtb-page-vietsub .split-compact-toggle small{font-size:12px;color:var(--ui-muted)}

@@ -1,0 +1,176 @@
+/* QTB.AI v2.31 — UI/UX Pro pass
+   Goals: mobile-first, flatter visual hierarchy, brand consistency, clearer focus,
+   larger tap targets, less decorative chrome, and calmer density. */
+:root{
+  --u231-bg:#07080d;
+  --u231-surface:#10131c;
+  --u231-surface-2:#151925;
+  --u231-text:#f7f8fb;
+  --u231-muted:#9ca5b6;
+  --u231-faint:#6f788a;
+  --u231-line:rgba(255,255,255,.075);
+  --u231-line-strong:rgba(255,255,255,.12);
+  --u231-accent:#8b5cf6;
+  --u231-accent-2:#6f7cff;
+  --u231-cyan:#21d8ff;
+  --u231-r:18px;
+  --u231-r-sm:13px;
+  --u231-shadow:0 18px 50px rgba(0,0,0,.18);
+  --u231-gutter:clamp(14px,4vw,22px);
+  --u231-content:1180px;
+}
+html{background:var(--u231-bg);text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+body{color:var(--u231-text);background:radial-gradient(800px 440px at 50% -170px,rgba(111,124,255,.10),transparent 66%),var(--u231-bg)!important}
+body,button,input,select,textarea{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+::selection{background:rgba(139,92,246,.32);color:#fff}
+
+/* Brand: final selected monogram + wordmark only. */
+.logo,.studio-brand,.coin-brand,.hist-brand,.sidebar-brand,.qtb-brand{gap:9px!important}
+.logo-mark,.studio-brand-icon,.qtb-brand-mark,.hist-logo,.sidebar-brand-mark,.navbar .logo-mark{
+  background:transparent url('/images/qtb-monogram-selected.png?v=2.31.0') center/contain no-repeat!important;
+  width:32px!important;height:23px!important;min-width:32px!important;flex:0 0 32px!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;font-size:0!important
+}
+.logo-text,.studio-brand-main,.coin-brand strong,.hist-brand b,.sidebar-brand-title,.qtb-brand span{
+  background:transparent url('/images/qtb-wordmark-selected.png?v=2.31.0') center/contain no-repeat!important;
+  width:108px!important;height:23px!important;min-width:108px!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:0!important;text-shadow:none!important
+}
+
+/* One primary shell per workflow; nested shells become separators. */
+.panel,.qtb-card,.v60-card,.music-card,.music-preview,.qtb-download-workspace,.qtb-download-preview,
+.qtb-settings-shell,.qtb-jobs-shell,.glass-card,.hero-card{
+  border-color:var(--u231-line)!important;
+  box-shadow:var(--u231-shadow)!important;
+}
+.panel .panel,.panel .opt-card,.qtb-card .qtb-card,.v60-card .v60-card,
+.studio-side-card,.audio-preview-card,.voice-history-card,.script-cta-card,.cost-spot-card,
+.qtb-bg-source-card,.qtb-bg-preview-card,.qtb-bg-settings-panel,.qtb-bg-setting-section,
+.download-live-preview,.mini-preview-card,.right-cost-shell,.v60-note,.v60-local-scenes,
+.feature-row,.balance-card{
+  background:transparent!important;box-shadow:none!important;border-left:0!important;border-right:0!important;
+  border-radius:0!important;border-color:var(--u231-line)!important
+}
+.panel .panel+.panel,.panel .opt-card+.opt-card,.qtb-card .qtb-card+.qtb-card,.v60-card .v60-card+.v60-card,
+.feature-row+.feature-row{border-top:1px solid var(--u231-line)!important}
+
+/* Typography hierarchy: fewer loud labels, more readable body copy. */
+h1,h2,h3,.db-title,.section-head h2{letter-spacing:-.035em!important;text-wrap:balance}
+p,.card-desc,.sub,.hero-sub,.studio-hero p,.v60-hero p{color:var(--u231-muted);text-wrap:pretty}
+.eyebrow,.hero-badge,.mini-label,.section-label{letter-spacing:.08em!important}
+
+/* Controls: 44px minimum target, clear focus, less pill abuse. */
+button,.btn,[class*="-btn"],a.nav-link,a.hero-pill-cta{min-height:44px}
+button,.btn,[class*="-btn"],input,select,textarea{border-radius:var(--u231-r-sm)!important}
+input,select,textarea{min-height:46px;background:rgba(7,9,15,.74)!important;border:1px solid var(--u231-line-strong)!important;color:var(--u231-text)!important}
+textarea{min-height:112px}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid rgba(167,139,250,.95)!important;outline-offset:3px!important}
+button:disabled,.btn:disabled,[aria-disabled="true"]{opacity:.48!important;cursor:not-allowed!important;transform:none!important}
+
+/* Navigation: brand first, actions second, quieter chrome. */
+nav,.navbar,.studio-topbar,.hist-topbar{backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%)}
+.nav-link{font-weight:650!important;color:#a6afbf!important}
+.nav-link.active,.nav-link:hover{color:#fff!important}
+.coin-btn,.btn-login,.nav-user-avatar-wrap,.nav-user-balance{box-shadow:none!important}
+
+/* Home: content-first, fewer marketing decorations. */
+body.qtb-page-home .ticker-wrap{opacity:.78}
+body.qtb-page-home .hero{max-width:var(--u231-content);margin-inline:auto!important}
+body.qtb-page-home .hero-slogan-row{gap:8px!important}
+body.qtb-page-home .hero-slogan-row span{background:transparent!important;border:0!important;padding:4px 0!important;color:#a7afbf!important}
+body.qtb-page-home .hero-quote-grid{margin-top:14px!important}
+body.qtb-page-home .hero-quote-card{border:0!important;background:rgba(255,255,255,.035)!important;box-shadow:none!important}
+body.qtb-page-home .filter-section{padding-block:12px!important}
+body.qtb-page-home .model-grid{gap:12px!important}
+body.qtb-page-home .model-card{background:rgba(15,18,27,.58)!important;border:1px solid var(--u231-line)!important;box-shadow:none!important;transition:border-color .18s ease,transform .18s ease!important}
+body.qtb-page-home .model-card:hover{border-color:rgba(139,92,246,.28)!important;transform:translateY(-2px)!important}
+body.qtb-page-home .card-badges-over{gap:5px!important}
+
+/* History/settings/admin: rows over cards when information is repetitive. */
+body.qtb-page-history .qtb-job-item,body.qtb-page-settings .qtb-settings-section,.db-job-card{
+  box-shadow:none!important;border-left:0!important;border-right:0!important;border-radius:0!important;background:transparent!important
+}
+.db-job-list{gap:0!important}.db-job-card+.db-job-card{border-top:0!important}
+.db-stat-pill,.db-filter-tab,.db-count-badge{box-shadow:none!important}
+
+/* Coin page: remove ornamental depth from repeated option cards. */
+body.qtb-page-coin .pkg{box-shadow:none!important;border-radius:18px!important;background:rgba(255,255,255,.045)!important}
+body.qtb-page-coin .pkg:hover{transform:translateY(-2px)!important}
+body.qtb-page-coin .hero-card,body.qtb-page-coin .glass-card{border-radius:22px!important}
+
+/* Intro: exact selected QTB mark/wordmark, calmer and consistent with app. */
+.intro-topline-brand{gap:9px!important}
+.intro-topline-brand .intro-top-monogram{width:29px!important;height:21px!important;object-fit:contain!important}
+.intro-topline-brand .intro-top-wordmark{width:98px!important;height:21px!important;object-fit:contain!important}
+.intro-current-logo{width:104px!important;height:auto!important;filter:drop-shadow(0 18px 36px rgba(111,124,255,.18))!important}
+.intro-brand-stage::after{border-right-color:rgba(33,216,255,.16)!important}
+#introTitle .accent{background:linear-gradient(95deg,#f7f8fb 8%,#cfd8ff 48%,#818cff 76%,#65e5ff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.intro-enter{background:linear-gradient(135deg,#6558e8,#7774ff 58%,#28c7f2)!important;box-shadow:0 16px 46px rgba(93,83,232,.22)!important}
+
+/* Mobile-first pass. */
+@media(max-width:768px){
+  :root{--u231-r:16px;--u231-r-sm:12px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  main,.wrap,.container,.page-shell,.db-wrap,.music-shell,.qtb-jobs-shell,.qtb-settings-shell{padding-left:var(--u231-gutter)!important;padding-right:var(--u231-gutter)!important}
+
+  /* Keep headers compact and content visible above the fold. */
+  .studio-hero,body.qtb-page-home .hero,.v60-hero{padding-top:20px!important;padding-bottom:16px!important}
+  body.qtb-page-home .hero h1,.studio-hero h1,.v60-hero h1{font-size:clamp(30px,9vw,42px)!important;line-height:1.02!important}
+  body.qtb-page-home .hero-sub,.studio-hero p,.v60-hero p{font-size:13px!important;line-height:1.55!important}
+  body.qtb-page-home .hero-slogan-row{display:none!important}
+  body.qtb-page-home .ticker-wrap{display:none!important}
+
+  /* Main actions span naturally; secondary actions remain compact. */
+  .hero-cta-row,.v60-subactions,.qtb-output-actions{display:grid!important;grid-template-columns:1fr!important}
+  .hero-cta-row>* ,.v60-subactions>* ,.qtb-output-actions>*{width:100%!important;justify-content:center!important}
+
+  /* Home model rows: image, copy, one primary action. */
+  body.qtb-page-home .model-grid{grid-template-columns:1fr!important;gap:8px!important}
+  body.qtb-page-home .model-card{grid-template-columns:96px minmax(0,1fr)!important;column-gap:11px!important;padding:10px!important;min-height:108px!important;border-radius:14px!important}
+  body.qtb-page-home .model-card .card-media{width:96px!important;height:88px!important;min-height:88px!important;border-radius:11px!important}
+  body.qtb-page-home .model-card .card-title{font-size:14.5px!important}
+  body.qtb-page-home .model-card .card-desc{font-size:11.5px!important;line-height:1.42!important;-webkit-line-clamp:2!important}
+  body.qtb-page-home .model-card .card-cta{min-height:40px!important}
+  body.qtb-page-home .card-badges-over{display:none!important}
+
+  /* Forms: no nested desktop columns. */
+  .panel,.qtb-card,.v60-card,.music-card,.music-preview,.qtb-download-workspace,.qtb-download-preview{padding:14px!important;border-radius:var(--u231-r)!important}
+  .panel .panel,.panel .opt-card,.qtb-card .qtb-card,.v60-card .v60-card,.qtb-bg-setting-section,.v60-note,.v60-local-scenes{padding:13px 0!important}
+
+  /* Repeated data turns into scan-friendly rows. */
+  body.qtb-page-history .qtb-job-item,body.qtb-page-settings .qtb-settings-section,.db-job-card{padding:14px 0!important;margin:0!important}
+  .db-job-header{gap:10px!important}.db-job-type-icon{width:38px!important;height:38px!important}
+
+  /* Coin page: one-column choice list, no giant decorative orb. */
+  body.qtb-page-coin .coin-hero{grid-template-columns:1fr!important;gap:12px!important;margin-top:16px!important}
+  body.qtb-page-coin .hero-card{min-height:0!important;padding:24px 18px!important}
+  body.qtb-page-coin .hero-card h1{font-size:clamp(38px,12vw,56px)!important}
+  body.qtb-page-coin .hero-orb{display:none!important}
+  body.qtb-page-coin .packages{grid-template-columns:1fr!important;gap:8px!important}
+  body.qtb-page-coin .pkg{min-height:0!important;padding:15px!important}
+
+  /* One-hand dock and safe areas. */
+  .qtb-mobile-dock{left:max(10px,env(safe-area-inset-left))!important;right:max(10px,env(safe-area-inset-right))!important;bottom:max(8px,env(safe-area-inset-bottom))!important;height:60px!important;border-radius:18px!important;background:rgba(9,11,17,.92)!important;border:1px solid var(--u231-line)!important;box-shadow:0 14px 38px rgba(0,0,0,.28)!important}
+  .qtb-mobile-dock a{min-height:48px!important}
+
+  /* Intro fits small screens without looking like a desktop modal. */
+  .intro-topline-brand .intro-top-monogram{width:26px!important;height:19px!important}
+  .intro-topline-brand .intro-top-wordmark{width:90px!important;height:19px!important}
+  .intro-brand-stage{width:132px!important;height:132px!important;margin-bottom:22px!important}
+  .intro-current-logo{width:76px!important}
+  #introTitle{font-size:clamp(38px,12vw,54px)!important}
+  .intro-copy{font-size:13px!important;margin-top:14px!important}
+  .intro-wordflow{margin-top:16px!important;gap:13px!important;font-size:9.5px!important}
+  .intro-enter{margin-top:19px!important;width:min(100%,320px)!important}
+}
+
+@media(max-width:390px){
+  body.qtb-page-home .model-card{grid-template-columns:84px minmax(0,1fr)!important}
+  body.qtb-page-home .model-card .card-media{width:84px!important;height:80px!important;min-height:80px!important}
+  .intro-wordflow{gap:10px!important;letter-spacing:.08em!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  body.qtb-page-home .model-card:hover,body.qtb-page-coin .pkg:hover{transform:none!important}
+}

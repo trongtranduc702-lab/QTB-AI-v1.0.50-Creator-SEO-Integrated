@@ -1,0 +1,4 @@
+Wattter_openSkills by WaterDJiang
+Source: https://github.com/WaterDJiang/Wattter_openSkills
+Upstream notice: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (except where otherwise noted).
+License: https://creativecommons.org/licenses/by-nc-sa/4.0/

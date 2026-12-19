@@ -1,0 +1,10 @@
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.QTBSubtitleCues=factory()})(typeof window==='undefined'?globalThis:window,()=>{
+ 'use strict';
+ function normalize(rows,duration=1800,{clip=false}={}){if(!Array.isArray(rows)||rows.length>200)throw Error('Tối đa 200 dòng phụ đề.');let last=0;return rows.flatMap((r,i)=>{const start=Number(r.start),end=Number(r.end),text=String(r.text||'').replace(/\r/g,'').trim();if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end-start<.05||start<last-.001||text.length>500||!text)throw Error(`Phụ đề ${i+1}: kiểm tra chữ, thời gian và các dòng chồng nhau.`);last=end;if(!clip&&end>duration+.05)throw Error(`Phụ đề ${i+1} vượt thời lượng video.`);if(clip&&start>=duration)return [];return [{start,end:Math.min(end,duration),text}]})}
+ function time(n){let ms=Math.round(Math.max(0,n)*1000);const h=Math.floor(ms/3600000);ms%=3600000;const m=Math.floor(ms/60000);ms%=60000;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(Math.floor(ms/1000)).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`}
+ function srt(rows,duration){return normalize(rows,duration).map((r,i)=>`${i+1}\n${time(r.start)} --> ${time(r.end)}\n${r.text}`).join('\n\n')+'\n'}
+ function parse(text,duration=1800){if(String(text).length>200000)throw Error('SRT tối đa 200 KB.');function seconds(t){const m=/^(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})$/.exec(t);if(!m||Number(m[2])>59||Number(m[3])>59)throw Error('Mốc thời gian SRT không hợp lệ.');return Number(m[1])*3600+Number(m[2])*60+Number(m[3])+Number(m[4])/1000}
+  return normalize(String(text).replace(/^\uFEFF/,'').replace(/\r/g,'').trim().split(/\n\s*\n/).filter(Boolean).map(block=>{const lines=block.split('\n');if(/^\d+$/.test(lines[0].trim()))lines.shift();const match=/^(\S+)\s+-->\s+(\S+)\s*$/.exec(lines.shift()||'');if(!match)throw Error('Thiếu dòng thời gian SRT.');return {start:seconds(match[1]),end:seconds(match[2]),text:lines.join('\n')}}),duration)
+ }
+ return {normalize,time,srt,parse};
+});

@@ -1,0 +1,166 @@
+/* QTB.AI v1.0.4 — UI Declutter / Less Cards
+   Visual-only layer: flatten nested surfaces, preserve interaction/DOM contracts. */
+:root{
+  --qtb-flat-line:rgba(148,163,184,.16);
+  --qtb-flat-line-soft:rgba(148,163,184,.10);
+  --qtb-flat-surface:rgba(15,23,42,.38);
+  --qtb-flat-surface-2:rgba(15,23,42,.22);
+}
+
+/* Global: top-level surfaces stay readable, nested surfaces stop looking like cards inside cards. */
+body :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile){
+  box-shadow:none !important;
+}
+body :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile)
+     :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile){
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+body :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile)
+     > :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile) +
+       :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile){
+  border-top:1px solid var(--qtb-flat-line-soft) !important;
+  padding-top:16px !important;
+  margin-top:16px !important;
+}
+
+/* Calm down decorative chrome across the app. */
+body :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile,.modal,.sheet,.drawer){
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+body :is(.panel,.card,.qtb-card,.opt-card,.surface,.box,.widget,.tile):not(:hover){
+  filter:none !important;
+}
+body :is(.section-title,.section-head,h2,h3) + :is(.panel,.card,.opt-card){
+  margin-top:8px !important;
+}
+
+/* Buttons/options: compact segmented controls instead of mini-cards. */
+body :is(.segmented,.segment-group,.option-group,[role="radiogroup"],[role="group"]) > button,
+body button[class*="choice"],
+body button[class*="preset"]{
+  box-shadow:none !important;
+}
+
+/* Vietsub: flatten the dense editor shown in the user's screenshot. */
+body[data-qtb-page="vietsub"] .integrated-bg-card{
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  overflow:visible !important;
+  margin-top:10px !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot{
+  padding:0 !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-bg-settings-panel{
+  display:block !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-bg-setting-section{
+  border:0 !important;
+  border-bottom:1px solid var(--qtb-flat-line) !important;
+  padding:16px 0 !important;
+  background:transparent !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-bg-setting-section:last-of-type{
+  border-bottom:0 !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-bg-setting-title{
+  margin:0 0 10px !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-bg-mode-list,
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-aspect-list,
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-layout-list,
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-blur-presets{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  gap:7px !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot :is(.qtb-bg-mode-list,.qtb-aspect-list,.qtb-layout-list,.qtb-blur-presets) > button{
+  min-height:38px !important;
+  width:auto !important;
+  flex:0 0 auto !important;
+  padding:8px 11px !important;
+  border-radius:10px !important;
+  background:rgba(255,255,255,.035) !important;
+  border:1px solid var(--qtb-flat-line) !important;
+  box-shadow:none !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot :is(.qtb-bg-mode-list,.qtb-aspect-list,.qtb-layout-list,.qtb-blur-presets) > button:hover{
+  background:rgba(255,255,255,.065) !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot :is(.qtb-bg-mode-list,.qtb-aspect-list,.qtb-layout-list,.qtb-blur-presets) > button.active,
+body[data-qtb-page="vietsub"] #backgroundEditorRoot :is(.qtb-bg-mode-list,.qtb-aspect-list,.qtb-layout-list,.qtb-blur-presets) > button[aria-pressed="true"]{
+  background:rgba(124,58,237,.14) !important;
+  border-color:rgba(167,139,250,.46) !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-position-control{
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  padding:0 !important;
+}
+body[data-qtb-page="vietsub"] #backgroundEditorRoot .qtb-position-values{
+  gap:8px !important;
+}
+body[data-qtb-page="vietsub"] .opt-card{
+  background:transparent !important;
+  border:0 !important;
+  border-top:1px solid var(--qtb-flat-line) !important;
+  border-radius:0 !important;
+  padding:18px 0 !important;
+  margin:0 !important;
+  box-shadow:none !important;
+}
+body[data-qtb-page="vietsub"] .sub-style-card,
+body[data-qtb-page="vietsub"] .wm-showcard{
+  box-shadow:none !important;
+  background:rgba(255,255,255,.025) !important;
+  border-color:var(--qtb-flat-line) !important;
+}
+body[data-qtb-page="vietsub"] .sub-style-card.active,
+body[data-qtb-page="vietsub"] .wm-showcard.active{
+  background:rgba(124,58,237,.12) !important;
+  border-color:rgba(167,139,250,.42) !important;
+}
+
+/* Creator Easy Edit: keep the 3-zone editor, flatten controls inside the inspector. */
+body[data-qtb-page="video60"] :is(.easy-edit-inspector,.creator-inspector,.qtb-easy-inspector)
+  :is(.card,.panel,.opt-card,.section,.group){
+  background:transparent !important;
+  box-shadow:none !important;
+  border-left:0 !important;
+  border-right:0 !important;
+  border-radius:0 !important;
+}
+body[data-qtb-page="video60"] :is(.easy-edit-inspector,.creator-inspector,.qtb-easy-inspector)
+  :is(.card,.panel,.opt-card,.section,.group) + :is(.card,.panel,.opt-card,.section,.group){
+  border-top:1px solid var(--qtb-flat-line-soft) !important;
+}
+
+/* Forms read as sections, not cards. */
+body :is(.settings-grid,.form-grid,.controls-grid) > :is(.card,.panel,.opt-card){
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+@media (max-width:760px){
+  body :is(.panel,.card,.qtb-card,.opt-card){
+    border-radius:14px !important;
+  }
+  body :is(.panel,.card,.qtb-card,.opt-card)
+       :is(.panel,.card,.qtb-card,.opt-card){
+    border-radius:0 !important;
+  }
+  body[data-qtb-page="vietsub"] #backgroundEditorRoot :is(.qtb-bg-mode-list,.qtb-aspect-list,.qtb-layout-list,.qtb-blur-presets){
+    gap:6px !important;
+  }
+}

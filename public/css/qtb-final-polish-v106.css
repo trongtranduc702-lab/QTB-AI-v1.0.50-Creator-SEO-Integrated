@@ -1,0 +1,213 @@
+/* QTB.AI v1.0.6 — Final Product Polish
+   Product-wide visual consistency layer. Keeps existing DOM/API contracts intact. */
+:root{
+  --qtb-final-line:rgba(148,163,184,.16);
+  --qtb-final-line-strong:rgba(148,163,184,.26);
+  --qtb-final-surface:rgba(15,23,42,.34);
+  --qtb-final-muted:#94a3b8;
+  --qtb-final-text:#e5edf8;
+  --qtb-final-focus:rgba(167,139,250,.88);
+  --qtb-final-danger:#fca5a5;
+  --qtb-final-success:#86efac;
+}
+
+body.qtb-final-polish{
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+body.qtb-final-polish :is(button,input,select,textarea,a){
+  -webkit-tap-highlight-color:transparent;
+}
+body.qtb-final-polish :is(button,input,select,textarea):not([type="checkbox"]):not([type="radio"]){
+  min-height:40px;
+}
+body.qtb-final-polish :is(input,select,textarea){
+  max-width:100%;
+}
+body.qtb-final-polish textarea{resize:vertical}
+body.qtb-final-polish button{cursor:pointer}
+body.qtb-final-polish button:disabled,
+body.qtb-final-polish [aria-disabled="true"]{
+  cursor:not-allowed!important;
+  opacity:.55!important;
+  filter:none!important;
+}
+
+/* One predictable keyboard focus treatment across old and new pages. */
+body.qtb-final-polish :is(a,button,input,select,textarea,[tabindex]):focus{outline:none}
+body.qtb-final-polish :is(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--qtb-final-focus)!important;
+  outline-offset:2px!important;
+}
+
+/* Calm product chrome: sections remain clear without every element becoming a card. */
+body.qtb-final-polish :is(.card,.panel,.qtb-card,.opt-card,.a-panel,.box,.surface){
+  box-shadow:none!important;
+}
+body.qtb-final-polish :is(.card,.panel,.qtb-card,.opt-card,.a-panel,.box,.surface)
+  :is(.card,.panel,.qtb-card,.opt-card,.a-panel,.box,.surface){
+  border-left-color:transparent!important;
+  border-right-color:transparent!important;
+}
+body.qtb-final-polish :is(.stack,.list,.settings-grid,.form-grid,.controls-grid) > * + *{
+  scroll-margin-top:80px;
+}
+
+/* Common status/readout surfaces. */
+body.qtb-final-polish :is(.status,.toast,.a-toast,[id*="Status"],[id*="status"],[data-status]){
+  overflow-wrap:anywhere;
+}
+body.qtb-final-polish [aria-busy="true"]{
+  cursor:progress;
+}
+body.qtb-final-polish .qtb-state-loading{
+  color:var(--qtb-final-muted)!important;
+}
+body.qtb-final-polish .qtb-state-error{
+  color:var(--qtb-final-danger)!important;
+}
+body.qtb-final-polish .qtb-state-success{
+  color:var(--qtb-final-success)!important;
+}
+
+/* Tables should never destroy mobile layout. */
+body.qtb-final-polish :is(.table-wrap,.table-scroll){overflow:auto;max-width:100%}
+body.qtb-final-polish table{max-width:100%}
+
+/* Current navigation is visually understandable without another badge/card. */
+body.qtb-final-polish nav a[aria-current="page"],
+body.qtb-final-polish .nav a[aria-current="page"]{
+  color:#fff!important;
+  text-decoration:none;
+  border-bottom-color:rgba(167,139,250,.65)!important;
+}
+
+/* Long machine IDs, URLs and error messages must wrap instead of widening a page. */
+body.qtb-final-polish :is(pre,code,.mono,[class*="id"],[class*="error"]){
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+body.qtb-final-polish pre{max-width:100%;overflow:auto}
+
+/* Small screens: prioritize editing/content over decorative chrome. */
+@media(max-width:760px){
+  body.qtb-final-polish :is(button,input,select,textarea):not([type="checkbox"]):not([type="radio"]){min-height:44px}
+  body.qtb-final-polish :is(.row,.actions,.toolbar,.controls){row-gap:8px}
+  body.qtb-final-polish table{font-size:max(12px,.82em)}
+  body.qtb-final-polish pre{font-size:max(11px,.78em)}
+}
+
+/* Shared motion rules: short, composited transitions and a calm route change. */
+:root{
+  --qtb-motion-fast:140ms;
+  --qtb-motion-control:180ms;
+  --qtb-motion-ease:cubic-bezier(.2,.72,.24,1);
+}
+body.qtb-final-polish :is(button,[role="button"],a[class*="btn"],a[class*="button"]){
+  transition-property:color,background-color,border-color,opacity,transform,box-shadow!important;
+  transition-duration:var(--qtb-motion-control)!important;
+  transition-timing-function:var(--qtb-motion-ease)!important;
+}
+body.qtb-final-polish :is([role="dialog"],dialog,.modal,.qtb-onboard,.album-sheet,.qtb-hub-sheet){
+  animation-duration:220ms!important;
+  animation-timing-function:var(--qtb-motion-ease)!important;
+}
+body.qtb-final-polish :is(.toast,.a-toast,.qtb-v236-toast){
+  transition-duration:var(--qtb-motion-fast)!important;
+  transition-timing-function:var(--qtb-motion-ease)!important;
+}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:qtb-route-out 140ms ease-in both}
+::view-transition-new(root){animation:qtb-route-in 220ms cubic-bezier(.2,.72,.24,1) both}
+@keyframes qtb-route-out{to{opacity:0}}
+@keyframes qtb-route-in{from{opacity:0}to{opacity:1}}
+@keyframes qtb-page-intro{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+body[data-qtb-page="threads"] .article-hero,
+body[data-qtb-page="video60"] .v60-hero{animation:qtb-page-intro 440ms var(--qtb-motion-ease) both}
+body[data-qtb-page="threads"] .qtb-sidebar .qtb-brand,
+body[data-qtb-page="threads"] .qtb-sidebar .qtb-sidebar-bottom small{display:none!important}
+
+@media(max-width:760px){
+  body[data-qtb-page="threads"] .article-hero,
+  body[data-qtb-page="video60"] .v60-hero{animation-duration:360ms;animation-timing-function:cubic-bezier(.18,.68,.28,1)}
+}
+@media(prefers-reduced-motion:reduce){
+  html,body,*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+/* v1.0.10 consistency: final visual authority after legacy page themes.
+   Explicit chrome selectors only; preview canvases, artwork and state colors
+   are not theme surfaces. No visibility, editor sizing or API changes. */
+body.qtb-consistent[data-qtb-page]{
+ --ui-bg:#09080f;--ui-surface:#100e18;--ui-line:#2a2536;
+ --ui-text:#f6f3ff;--ui-muted:#b2aabd;--ui-accent:#8250df;
+ --bg:var(--ui-bg);--bg2:var(--ui-surface);--panel:var(--ui-surface);
+ --panel2:var(--ui-surface);--card:var(--ui-surface);--text:var(--ui-text);
+ --muted:var(--ui-muted);--border:var(--ui-line);--border2:var(--ui-line);
+ --line:var(--ui-line);--accent:var(--ui-accent);--violet:var(--ui-accent);
+ --v60-panel:var(--ui-surface);--v60-panel2:var(--ui-surface);
+ --v60-line:var(--ui-line);--v60-muted:var(--ui-muted);
+ --qtb-final-line:var(--ui-line);--qtb-final-muted:var(--ui-muted);
+ background:var(--ui-bg)!important;color:var(--ui-text)!important;
+ color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body.qtb-consistent::before,body.qtb-consistent::after{display:none!important}
+body.qtb-consistent[data-qtb-page] :is(.hero,.v60-hero,.a-hero,.studio-hero,.coin-hero,.oh-hero,.aff-hero){
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;min-height:0!important;padding:20px 0!important;
+}
+body.qtb-consistent[data-qtb-page] .hero.hero-purple-home{padding:32px 16px 24px!important}
+body.qtb-consistent[data-qtb-page] :is(.hero,.v60-hero,.a-hero,.studio-hero,.coin-hero,.oh-hero) h1{
+ font-size:clamp(26px,3.3vw,40px)!important;line-height:1.3!important;margin-block:8px 12px!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.card,.qtb-card,.panel,.a-panel,.v60-card,.v1000-panel,.v10-ai-pane,.studio-side-card,.voice-history-card,.script-cta-card,.cost-spot-card,.qtb-bg-settings-panel,.qtb-bg-source-card,.overview-card,.chart-card,.recent-card,.content-card,.finish-card,.aff-card,.qtb-settings-section,.ops-panel,.pay-card,.proof-submit-card){
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-top:1px solid var(--ui-line)!important;
+ border-radius:0!important;box-shadow:none!important;
+ padding:14px 0!important;min-width:0;min-height:0!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.metric,.a-kpi,.credits-stat,.qtb-stat,.aff-stat,.v60-metric){
+ background:transparent!important;border-color:var(--ui-line)!important;
+ border-radius:0!important;box-shadow:none!important;padding:12px!important;min-height:0!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.model-card,.music-card,.voice-card){
+ background:var(--ui-surface)!important;border:1px solid var(--ui-line)!important;
+ border-radius:10px!important;box-shadow:none!important;padding:12px!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.qtb-topbar,.qtb-sidebar,.studio-topbar,.studio-nav,.qtb-creator-pro-head,.qtb-creator-tabs,.filter-section){
+ background:var(--ui-bg)!important;border-color:var(--ui-line)!important;box-shadow:none!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.btn-primary,.qtb-primary,button.primary,.v60-btn.primary,.hero-pill-cta.primary,.gen-btn,.submit-proof-btn,.pay-now){
+ background:var(--ui-accent)!important;color:#fff!important;border-color:var(--ui-accent)!important;box-shadow:none!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.btn-secondary,.qtb-secondary,button.secondary,.v60-btn:not(.primary):not(.danger),.card-cta){
+ background:var(--ui-surface)!important;color:var(--ui-text)!important;border-color:var(--ui-line)!important;box-shadow:none!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.voice-card.selected,.qtb-creator-tab.active,.filter-pill.active,.tab.active,.lang-tab.active){
+ background:#241934!important;color:var(--ui-text)!important;border-color:var(--ui-accent)!important;box-shadow:none!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.muted,.hint,.sub,.hero-sub,.a-muted,.qtb-clean-sub){color:var(--ui-muted)!important}
+body.qtb-consistent[data-qtb-page] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]),select,textarea){
+ box-sizing:border-box;max-width:100%;background:var(--ui-surface)!important;
+ color:var(--ui-text)!important;border-color:var(--ui-line)!important;border-radius:8px!important;font-size:16px!important;
+}
+body.qtb-consistent[data-qtb-page] :is(button,.btn,.qtb-primary,.qtb-secondary){box-sizing:border-box;border-radius:8px;line-height:1.4}
+body.qtb-consistent[data-qtb-page] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px!important}
+body.qtb-consistent[data-qtb-page] :is(.actions,.toolbar,.hero-cta-row){gap:8px!important;flex-wrap:wrap}
+body.qtb-consistent[data-qtb-page] :is(.acct>section,.acct>header){background:transparent!important;border-color:var(--ui-line)!important;box-shadow:none!important;padding:16px 0!important}
+body.qtb-consistent[data-qtb-page="admin-login"] .box{box-sizing:border-box;padding:20px!important;border-radius:12px!important;background:var(--ui-surface)!important;border-color:var(--ui-line)!important}
+body.qtb-consistent[data-qtb-page="maintenance"] .mark{width:48px;height:48px;border-radius:12px;background:var(--ui-accent)!important;box-shadow:none!important;margin-bottom:16px}
+@media(max-width:760px){
+ body.qtb-consistent[data-qtb-page] :is(.hero,.v60-hero,.a-hero,.studio-hero,.oh-hero){padding:16px 0!important}
+ body.qtb-consistent[data-qtb-page] .hero.hero-purple-home{padding:24px 12px 20px!important}
+ body.qtb-consistent[data-qtb-page] :is(.grid2,.a-grid,.credits-columns){gap:16px!important}
+ body.qtb-consistent[data-qtb-page] :is(button,.btn,.qtb-primary,.qtb-secondary,input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),select){min-height:44px!important}
+ body.qtb-consistent[data-qtb-page] :is(.card,.panel,.v60-card,.a-panel,.qtb-settings-section){padding-block:12px!important}
+}
+body.qtb-consistent[data-qtb-page] :is(.top,.topbar,.site-header,.unified-topbar,.coin-topbar){background:var(--ui-bg)!important;border-color:var(--ui-line)!important;box-shadow:none!important}
+body.qtb-consistent[data-qtb-page] :is(.hero-card,.summary-card,.balance-card,.glass-card){background:transparent!important;border-color:var(--ui-line)!important;border-radius:10px!important;box-shadow:none!important;padding:16px!important;min-height:0!important}
+body.qtb-consistent[data-qtb-page] .pkg{background:var(--ui-surface)!important;border-color:var(--ui-line)!important;box-shadow:none!important}
+body.qtb-consistent[data-qtb-page] .pkg.selected{background:#241934!important;border-color:var(--ui-accent)!important}
+body.qtb-consistent[data-qtb-page] :is(.studio-hero,.coin-hero)::before,
+body.qtb-consistent[data-qtb-page] :is(.studio-hero,.coin-hero)::after{display:none!important}

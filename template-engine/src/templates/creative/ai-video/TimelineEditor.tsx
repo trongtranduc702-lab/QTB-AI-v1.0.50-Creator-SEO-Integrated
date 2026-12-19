@@ -1,0 +1,13 @@
+import React from 'react';
+import {effectiveClipFrames, timelineDurationFrames, type TimelineState, type TimelineTransition} from './timeline-editor';
+
+export interface TimelineEditorProps { state: TimelineState; selectedId?: string; onSelect?: (id:string)=>void; onReorder?: (from:number,to:number)=>void; onTrim?: (id:string,start:number,end:number)=>void; onTransition?: (id:string,transition:TimelineTransition)=>void; onMute?: (id:string,muted:boolean)=>void; onSolo?: (id:string,solo:boolean)=>void; }
+export const TimelineEditor: React.FC<TimelineEditorProps>=({state,selectedId,onSelect,onReorder,onTrim,onTransition,onMute,onSolo})=> <section aria-label="AI video timeline editor" style={{display:'grid',gap:10,color:'#f6f7fb',fontFamily:'Inter,system-ui,sans-serif'}}>
+  <header style={{display:'flex',justifyContent:'space-between'}}><strong>Timeline</strong><span style={{fontSize:12,opacity:.65}}>{(timelineDurationFrames(state)/state.fps).toFixed(1)}s</span></header>
+  <div style={{display:'flex',gap:8,overflowX:'auto',paddingBottom:4}}>{state.clips.map((clip,index)=><article key={clip.id} onClick={()=>onSelect?.(clip.id)} style={{minWidth:190,padding:10,borderRadius:14,border:`1px solid ${selectedId===clip.id?'rgba(255,255,255,.28)':'rgba(255,255,255,.1)'}`,background:'rgba(255,255,255,.04)'}}>
+    <div style={{display:'flex',justifyContent:'space-between'}}><strong>Scene {clip.sceneIndex+1}</strong><small>{effectiveClipFrames(clip)}f</small></div>
+    <div style={{display:'flex',gap:5,marginTop:8}}><button type="button" disabled={index===0} onClick={(e)=>{e.stopPropagation();onReorder?.(index,index-1)}}>←</button><button type="button" disabled={index===state.clips.length-1} onClick={(e)=>{e.stopPropagation();onReorder?.(index,index+1)}}>→</button><button type="button" onClick={(e)=>{e.stopPropagation();onMute?.(clip.id,!clip.muted)}}>{clip.muted?'Unmute':'Mute'}</button><button type="button" onClick={(e)=>{e.stopPropagation();onSolo?.(clip.id,!clip.solo)}}>{clip.solo?'Unsolo':'Solo'}</button></div>
+    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:6,marginTop:8}}><input aria-label="Trim start" type="number" min={0} value={clip.trimStartFrames} onChange={(e)=>onTrim?.(clip.id,Number(e.target.value),clip.trimEndFrames)}/><input aria-label="Trim end" type="number" min={0} value={clip.trimEndFrames} onChange={(e)=>onTrim?.(clip.id,clip.trimStartFrames,Number(e.target.value))}/></div>
+    <select aria-label="Transition" value={clip.transitionOut} onChange={(e)=>onTransition?.(clip.id,e.target.value as TimelineTransition)} style={{width:'100%',marginTop:8}}>{['cut','fade','slide','wipe','zoom','blur'].map((x)=><option key={x} value={x}>{x}</option>)}</select>
+  </article>)}</div>
+</section>;

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.tmp/
+tmp/
+server/data/*.bak
+server/data/backups/
+server/data/sessions.json
+public/downloads/
+public/previews/
+public/outputs/

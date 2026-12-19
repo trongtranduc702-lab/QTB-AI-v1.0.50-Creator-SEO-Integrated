@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>QTB.AI Workspace Workflow</title>
+<link href="/css/qtb-workspace.css?v=10.00.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<script defer="" src="/js/qtb-workspace.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-telemetry-v8.js"></script>
+<link href="/css/qtb-flat-unified-v863.css?v=10.00.0" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-tools-unified-v103.css?v=10.3.0" rel="stylesheet"/>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=1.0.13-touch1"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-flat-suite qtb-workspace-v870 qtb-workspace-v880 qtb-workspace-v890 qtb-workspace-v1000 qtb-unified" data-qtb-page="workspace">
+<header class="top">
+<a class="brand" href="/">QTB.AI</a>
+<div><strong>Workspace</strong><span>Projects · Team · Templates · Integrations</span></div>
+<a class="ghost" href="/content-automation.html">Campaigns</a>
+<a class="ghost" href="/publish.html">Publish</a>
+<a class="ghost" href="/video60.html">Creator Studio</a>
+<a class="ghost" href="/analytics.html">Analytics</a>
+<a class="ghost" href="/collaboration.html">Team</a>
+<a class="ghost" href="/coin-topup.html">Credits</a>
+</header>
+<main class="shell">
+<section class="hero">
+<div>
+<p class="eyebrow">Creator → Workspace → Campaign → Publish → Analytics</p>
+<h1>Workspace Project Center</h1>
+<p>Project từ Creator Studio được autosave vào đây. Chọn nhiều project để gom vào Campaign rồi chuyển final render sang Publish.</p>
+</div>
+<button class="primary" id="newCreatorProject">+ Tạo project</button>
+</section>
+<div class="workspace-picker">
+<label>Workspace<select id="workspaceSelect"></select></label>
+<div class="meta" id="workspaceMeta"></div>
+<button id="renameWorkspace">Đổi tên</button>
+<button id="deleteWorkspace">Xóa</button>
+<button id="newWorkspace">+ Workspace</button>
+</div>
+<nav class="tabs">
+<button class="active" data-tab="projects">Projects</button>
+<button data-tab="team">Team</button>
+<button data-tab="templates">Templates</button>
+<button data-tab="api">API Keys</button>
+<button data-tab="webhooks">Webhooks</button>
+<button data-tab="activity">Activity</button>
+<a href="/content-automation.html">Campaigns</a>
+</nav>
+<section class="panel active" id="tab-projects">
+<div class="project-metrics" id="projectMetrics"></div>
+<div class="project-toolbar">
+<div class="project-search-wrap"><input id="projectSearch" placeholder="Tìm tên, nội dung, template…"/></div>
+<select aria-label="Lọc trạng thái" id="projectStatusFilter">
+<option value="all">Tất cả trạng thái</option>
+<option value="draft">Draft</option>
+<option value="queued">Đang chờ</option>
+<option value="running">Đang render</option>
+<option value="ready">Ready</option>
+<option value="failed">Lỗi</option>
+</select>
+<select aria-label="Sắp xếp" id="projectSort">
+<option value="updated">Mới cập nhật</option>
+<option value="name">Tên A → Z</option>
+<option value="status">Theo trạng thái</option>
+</select>
+<button id="refreshProjects">↻ Làm mới</button>
+</div>
+<div class="project-bulk hidden" id="projectBulkBar">
+<div><strong id="selectedProjectCount">0 project đã chọn</strong><small>Gom project cùng mục tiêu vào một campaign.</small></div>
+<div class="project-bulk-actions"><button id="selectVisibleProjects">Chọn tất cả đang hiển thị</button><button id="clearProjectSelection">Bỏ chọn</button><button class="primary" id="addProjectsToCampaign">+ Thêm vào Campaign</button></div>
+</div>
+<div class="project-list" id="projectList"><div class="project-empty">Đang tải project…</div></div>
+</section>
+<section class="panel" id="tab-team">
+<div class="grid2">
+<article class="card"><h2>Thành viên</h2><div id="members"></div></article>
+<article class="card"><h2>Mời thành viên</h2><label>Email<input id="inviteEmail" placeholder="name@example.com" type="email"/></label><label>Vai trò<select id="inviteRole"><option value="viewer">Viewer</option><option value="editor">Editor</option><option value="admin">Admin</option></select></label><button class="primary" id="inviteBtn">Gửi lời mời</button><p class="hint">Owner/Admin có thể mời và đổi vai trò. Lời mời hết hạn sau 7 ngày.</p><div id="invites"></div></article>
+</div>
+<article class="card"><h2>Project collaboration</h2><p class="hint">Chia sẻ project vào workspace, lock scene/project và bình luận theo scene.</p><div class="row"><input id="shareProjectId" placeholder="Project ID"/><select aria-label="Quyền chia sẻ" id="sharePermission"><option value="editor">Editor</option><option value="viewer">Viewer</option></select><button id="shareProjectBtn">Chia sẻ</button></div><div class="row"><input id="collabProjectId" placeholder="Project ID"/><input id="collabSceneId" placeholder="Scene ID (tùy chọn)"/><button id="lockBtn">Lock</button><button id="unlockBtn">Unlock</button></div><label>Bình luận<textarea id="commentText" placeholder="Góp ý cho project/scene..."></textarea></label><button id="commentBtn">Gửi bình luận</button><div id="commentList"></div></article>
+</section>
+<section class="panel" id="tab-templates">
+<div class="toolbar"><button class="primary" id="newTemplate">+ Template workspace</button><label class="file">Import .json<input accept="application/json,.json" id="importTemplate" type="file"/></label></div>
+<div class="cards" id="templateList"></div>
+<dialog id="templateDialog"><form id="templateForm" method="dialog"><h2>Template workspace</h2><label>Tên<input id="tplName" required=""/></label><label>Base template<select id="tplBase"></select></label><label>Version<input id="tplVersion" value="1.0.0"/></label><label>Mô tả<textarea id="tplDescription"></textarea></label><label>Preview URL<input id="tplPreview" placeholder="/videos/...mp4"/></label><label class="check"><input checked="" id="tplEnabled" type="checkbox"/> Enabled</label><menu><button value="cancel">Hủy</button><button class="primary" id="saveTemplate" value="default">Lưu</button></menu></form></dialog>
+</section>
+<section class="panel" id="tab-api">
+<div class="grid2"><article class="card"><h2>Tạo API key</h2><label>Tên<input id="apiKeyName" placeholder="Production integration"/></label><div class="scopes" id="scopeList"></div><button class="primary" id="createApiKey">Tạo key</button><div class="secret hidden" id="newToken"></div></article><article class="card"><h2>API keys</h2><div id="apiKeys"></div></article></div>
+<article class="card"><h2>API usage</h2><div id="apiUsage"></div></article>
+<article class="card"><h2>Public API</h2><pre>Authorization: Bearer qtb_xxxx.secret
+GET  /api/v1/me
+GET  /api/v1/projects
+POST /api/v1/projects
+POST /api/v1/sources
+POST /api/v1/assets
+POST /api/v1/renders
+GET  /api/v1/renders/:jobId
+GET  /api/v1/templates
+POST /api/v1/templates</pre><p class="hint">API key có scope riêng, quota tháng và có thể thu hồi bất kỳ lúc nào.</p></article>
+</section>
+<section class="panel" id="tab-webhooks">
+<div class="grid2"><article class="card"><h2>Thêm webhook</h2><label>HTTPS URL<input id="webhookUrl" placeholder="https://example.com/webhooks/qtb"/></label><label>Events<input id="webhookEvents" value="render.completed,render.failed,render.queued,project.created,project.updated"/></label><button class="primary" id="createWebhook">Tạo webhook</button><div class="secret hidden" id="newWebhookSecret"></div></article><article class="card"><h2>Webhooks</h2><div id="webhookList"></div></article></div><article class="card"><h2>Delivery log</h2><div id="deliveryList"></div></article>
+</section>
+<section class="panel" id="tab-activity"><article class="card"><h2>Activity log</h2><div id="activityList"></div></article></section>
+<dialog class="project-cost-dialog" id="projectCostDialog">
+<div class="project-cost-head"><div><p class="eyebrow">QTB Credits · chi phí thật từ ledger</p><h2 id="projectCostTitle">Chi phí project</h2></div><button aria-label="Đóng" id="closeProjectCost" type="button">×</button></div>
+<div class="project-cost-summary" id="projectCostSummary"></div>
+<div class="project-cost-grid">
+<section><div class="project-cost-section-head"><b>Tác vụ phát sinh Credits</b><span>AI / B-roll</span></div><div class="project-cost-list" id="projectCostEvents"></div></section>
+<section><div class="project-cost-section-head"><b>Final render</b><span>Local render = 0 nếu không có ledger charge</span></div><div class="project-cost-list" id="projectRenderCosts"></div></section>
+</div>
+</dialog>
+<dialog class="campaign-dialog" id="campaignDialog">
+<form id="campaignForm" method="dialog">
+<div class="campaign-dialog-head"><div><p class="eyebrow">Workspace → Campaign</p><h2>Thêm project vào Campaign</h2></div><button aria-label="Đóng" value="cancel">×</button></div>
+<p class="hint" id="campaignSelectionSummary"></p>
+<label>Campaign hiện có<select id="campaignSelect"><option value="">Đang tải…</option></select></label>
+<div class="campaign-or"><span>hoặc tạo mới</span></div>
+<label>Tên campaign mới<input id="newCampaignTitle" placeholder="Ví dụ: Ra mắt QTB.AI tháng 9"/></label>
+<p class="hint">Nếu nhập tên mới, QTB.AI sẽ tạo campaign từ nội dung các project đã chọn. Project gốc vẫn nằm trong Workspace.</p>
+<menu><button value="cancel">Hủy</button><button class="primary" id="confirmCampaignAttach" value="default">Thêm project</button></menu>
+</form>
+</dialog>
+<div class="toast" id="toast"></div>
+</main>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>

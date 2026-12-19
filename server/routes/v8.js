@@ -1,0 +1,36 @@
+'use strict';
+const express=require('express');
+const workspace=require('../services/workspace-platform');
+const telemetry=require('../services/telemetry-v8');
+const collab=require('../services/collaboration-v8');
+const market=require('../services/marketplace-v8');
+const release=require('../services/public-release-v8');
+const router=express.Router();
+function uid(req,res){const u=workspace.currentUserId(req);if(!u){res.status(401).json({success:false,error:'Bạn cần đăng nhập.'});return null;}return u;}
+function wrap(fn){return async(req,res)=>{try{return await fn(req,res);}catch(e){return res.status(Number(e.status)||500).json({success:false,error:e.message||'Có lỗi xảy ra.',conflict:e.conflict||undefined,lock:e.lock||undefined,compatibility:e.compatibility||undefined});}};}
+router.get('/privacy',(req,res)=>res.json({success:true,...telemetry.privacySpec()}));
+router.get('/telemetry/preferences',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,prefs:telemetry.prefs(u)});}));
+router.patch('/telemetry/preferences',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,prefs:telemetry.updatePrefs(u,req.body||{})});}));
+router.post('/telemetry/event',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.status(202).json({success:true,...telemetry.record(u,req.body?.category,req.body?.name,req.body?.meta||{})});}));
+router.post('/telemetry/crash',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.status(202).json({success:true,...telemetry.captureClientCrash(u,req.body||{})});}));
+router.get('/telemetry/me',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,...telemetry.mine(u,req.query.limit)});}));
+router.get('/workspaces/:workspaceId/telemetry',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,...telemetry.workspaceSummary(u,req.params.workspaceId,req.query.days)});}));
+router.post('/workspaces/:workspaceId/presence',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,presence:collab.heartbeat(u,req.params.workspaceId,req.body||{})});}));
+router.get('/workspaces/:workspaceId/presence',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,presence:collab.presence(u,req.params.workspaceId,req.query.projectId)});}));
+router.get('/workspaces/:workspaceId/collaboration/feed',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,events:collab.feed(u,req.params.workspaceId,req.query)});}));
+router.get('/workspaces/:workspaceId/projects/:projectId/status',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,...collab.status(u,req.params.workspaceId,req.params.projectId)});}));
+router.post('/workspaces/:workspaceId/projects/:projectId/autosave',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.status(201).json({success:true,revision:collab.autosave(u,req.params.workspaceId,req.params.projectId,req.body||{})});}));
+router.get('/workspaces/:workspaceId/projects/:projectId/revisions',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,revisions:collab.revisions(u,req.params.workspaceId,req.params.projectId,req.query.limit)});}));
+router.get('/workspaces/:workspaceId/projects/:projectId/revisions/:revisionId',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,revision:collab.revision(u,req.params.workspaceId,req.params.projectId,req.params.revisionId)});}));
+router.post('/workspaces/:workspaceId/projects/:projectId/revisions/:revisionId/restore',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.status(201).json({success:true,revision:collab.restore(u,req.params.workspaceId,req.params.projectId,req.params.revisionId)});}));
+router.patch('/workspaces/:workspaceId/marketplace/publisher',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,publisher:market.setPublisher(u,req.params.workspaceId,req.body||{})});}));
+router.get('/marketplace/publishers/:workspaceId',wrap((req,res)=>res.json({success:true,publisher:market.publisher(req.params.workspaceId)})));
+router.get('/marketplace/:listingId',wrap((req,res)=>res.json({success:true,listing:market.detail(req.params.listingId)})));
+router.post('/workspaces/:workspaceId/marketplace/:listingId/install',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.status(201).json({success:true,...market.install(u,req.params.workspaceId,req.params.listingId)});}));
+router.get('/workspaces/:workspaceId/marketplace/updates',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,installations:market.updates(u,req.params.workspaceId)});}));
+router.post('/workspaces/:workspaceId/marketplace/installations/:installationId/update',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,...market.updateInstallation(u,req.params.workspaceId,req.params.installationId)});}));
+router.get('/release/gate',(req,res)=>res.json({success:true,...release.gate()}));
+router.post('/release/gate/audit',wrap((req,res)=>{const u=uid(req,res);if(!u)return;res.json({success:true,...release.audit(u)});}));
+router.get('/release/benchmark',(req,res)=>res.json({success:true,...release.benchmark()}));
+router.get('/release/support',(req,res)=>res.json({success:true,...release.supportMatrix()}));
+module.exports=router;

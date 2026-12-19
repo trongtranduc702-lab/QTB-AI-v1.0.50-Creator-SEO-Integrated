@@ -1,0 +1,3 @@
+const assert=require('assert');
+process.env.CACHE_BACKEND='memory';
+(async()=>{const c=require('../server/services/cache');await c.set('v245','{"ok":1}',2);assert.strictEqual(await c.get('v245'),'{"ok":1}');const x=await c.withCache('calc',2,async()=>({a:1}));assert.deepStrictEqual(x.value,{a:1});const h=await c.health();assert(h.ok&&h.backend==='memory'); const pg=require('../server/services/postgres-store');assert.strictEqual(typeof pg.loadSnapshot,'function');assert.strictEqual(typeof pg.flushMirror,'function');console.log('v2.45 scale readiness: OK');})().catch(e=>{console.error(e);process.exit(1)});

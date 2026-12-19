@@ -1,0 +1,15 @@
+const assert=require('assert');
+const policy=require('../server/services/plan-policy');
+const sub=require('../server/services/subscription');
+const {getPackage}=require('../server/services/topup-packages');
+const user={balance:0,subscription:{planId:'creator',planName:'Creator',status:'active',startsAt:new Date().toISOString(),endsAt:new Date(Date.now()+86400000).toISOString()}};
+assert.equal(policy.currentPlan(user).id,'creator');
+assert(policy.currentPlan(user).features.includes('premium_models'));
+const db={jobs:[{userId:'u1',modelType:'video',engine:'real',status:'done',createdAt:new Date().toISOString()}],usage:[{userId:'u1',type:'tts',chars:1000,createdAt:new Date().toISOString()}]};
+const q=policy.quotaSnapshot(db,'u1',user);
+assert.equal(q.usage.aiVideoMonth,1); assert.equal(q.usage.ttsCharsMonth,1000);
+assert(getPackage('m_pro').planId==='pro');
+const u2={subscription:{planId:'basic',planName:'Cơ bản',endsAt:new Date(Date.now()+1000).toISOString()}};
+sub.activateSubscription(u2,getPackage('m_basic'),'req_test');
+assert(new Date(u2.subscription.endsAt).getTime()>Date.now());
+console.log('v2.40 billing/plan tests: OK');

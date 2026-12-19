@@ -1,0 +1,18 @@
+/* QTB.AI v10.3 — shared tools surface: flatter hierarchy, consistent purple-black UI. */
+body.qtb-unified{background:#09080f!important;color:#f5f3ff!important}
+body.qtb-unified :is(.qtb-card,.card,.panel,.music-card,.music-preview,.studio-side-card,.voice-history-card,.script-cta-card,.cost-spot-card,.qtb-bg-source-card,.qtb-bg-preview-card,.qtb-bg-settings-card,.qtb-bg-settings-panel){background:rgba(18,16,28,.88)!important;border:1px solid rgba(196,181,253,.16)!important;border-radius:16px!important;box-shadow:0 16px 45px rgba(0,0,0,.16)!important}
+body.qtb-unified :is(.qtb-card,.card,.panel,.music-card,.music-preview,.studio-side-card){padding:20px}
+body.qtb-unified :is(h1,h2,h3){letter-spacing:-.035em}
+body.qtb-unified :is(input,select,textarea){background:#0e0c17!important;border-color:rgba(196,181,253,.2)!important;color:#f8f7ff!important;border-radius:10px!important}
+body.qtb-unified :is(button,.btn,.primary){border-radius:10px!important}
+body.qtb-unified :is(button.primary,.primary,.btn-primary){background:linear-gradient(135deg,#7c5ce8,#9b7cff)!important;border-color:#9b7cff!important;color:#fff!important}
+body.qtb-unified :is(button,a):focus-visible{outline:2px solid #c4b5fd!important;outline-offset:3px}
+body.qtb-page-download .wrap{max-width:1240px!important}
+body.qtb-page-download .qtb-download-workspace,body.qtb-page-download .qtb-download-preview{border-radius:16px!important}
+body.qtb-page-music .music-shell{max-width:1240px!important;gap:28px!important}
+body.qtb-page-music .music-card,body.qtb-page-music .music-preview{padding:24px!important}
+body.qtb-page-background .qtb-bg-pro{max-width:1240px!important}
+body.qtb-page-tts .wrap{max-width:1120px!important}
+body.qtb-page-tts .studio-hero{border-bottom:1px solid rgba(196,181,253,.16)!important;padding-bottom:24px!important}
+body.qtb-page-tts .voice-card{border-radius:12px!important;border-color:rgba(196,181,253,.16)!important;background:rgba(18,16,28,.7)!important}
+@media(max-width:760px){body.qtb-unified :is(.qtb-card,.card,.panel,.music-card,.music-preview,.studio-side-card){padding:16px}body.qtb-page-music .music-shell{gap:14px!important}}

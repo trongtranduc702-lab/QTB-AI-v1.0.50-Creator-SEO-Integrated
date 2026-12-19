@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Tải video — QTB.AI</title>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml"/>
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="/css/qtb-dashboard.css" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<script src="/js/qtb-ui.js"></script>
+<style>
+.hidden{display:none!important}.field{margin-bottom:15px}.dl-trim{margin:4px 0 16px;padding:13px 14px;border:1px solid #2d3440;border-radius:12px;background:rgba(12,15,22,.72)}.dl-trim-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.dl-trim-head b{font-size:12px}.dl-trim-head span{font-size:10px;color:var(--qtb-muted)}.dl-trim-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dl-trim-grid label{font-size:10px;color:#aeb5c2}.dl-trim-grid input{width:100%;margin-top:6px;padding:9px 10px}.dl-trim-reset{margin-top:9px;padding:0;border:0;background:none;color:#bdb3ff;font-size:10px;cursor:pointer}.dl-trim-hint{display:block;margin-top:8px;color:#7e8796;font-size:10px;line-height:1.4}.field label{display:block;margin-bottom:7px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cost{display:flex;justify-content:space-between;align-items:center;margin:14px 0;padding:11px 0;border-top:1px solid var(--qtb-line);color:var(--qtb-muted)}.cost b{color:#fff}.go{width:100%;padding:12px}.file-btn{display:inline-flex;padding:9px 11px;border:1px solid #303541;border-radius:9px;cursor:pointer;color:#d9dde5}.status{display:none;align-items:center;gap:8px;margin-top:14px;font-size:12px}.dot{width:8px;height:8px;border-radius:50%}.spin{width:13px;height:13px;border:2px solid #4b5160;border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.term{display:none;margin-top:12px;max-height:170px;overflow:auto;background:#080a0e;border:1px solid var(--qtb-line);border-radius:9px;padding:12px;color:#94e6bc;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}.files{display:none;margin-top:14px}.file{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:8px}.file .nm{flex:1;min-width:0;word-break:break-word}.file a,.file button{border:0;border-radius:8px;padding:8px 11px;background:#252a35;color:#fff;text-decoration:none;font-weight:700;cursor:pointer}.file video,video{width:100%;border-radius:10px}.qlist{display:grid;gap:8px}.qitem{display:flex;align-items:center;gap:12px;padding:11px}.qi{flex:1;min-width:0}.qn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:650}.qm{font-size:11px;color:var(--qtb-muted);margin-top:3px}.badge{padding:4px 8px;font-size:10px}.badge.running{color:#f7d783;background:rgba(243,189,79,.1)}.badge.waiting{color:#aeb5c2;background:#1b2029}.empty{padding:16px;text-align:center;color:var(--qtb-muted);font-size:12px}.download-play{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#222735;color:#fff;font-size:24px}.download-frame-label{position:absolute;bottom:12px;left:12px;padding:6px 8px;border-radius:7px;background:rgba(0,0,0,.65);font-size:11px}.download-video-frame{position:relative}.mini-preview-badge{display:inline-flex;margin-bottom:10px;padding:5px 8px;border-radius:999px;background:var(--qtb-accent-soft);color:#d9d3ff;font-size:10px;font-weight:750}.app-toast{position:fixed;right:18px;bottom:18px;width:min(400px,calc(100vw - 30px));z-index:9999;padding:15px;border-radius:12px;background:#151922;border:1px solid #3a414e;color:#fff;box-shadow:0 18px 50px rgba(0,0,0,.38);opacity:0;transform:translateY(10px);transition:.18s}.app-toast.show{opacity:1;transform:none}.app-toast-title{font-weight:800;margin-bottom:4px}.app-toast-msg{color:#b7bdc8;font-size:12px}.app-toast-close{position:absolute;right:10px;top:8px;background:none;border:0;color:#aaa}.app-toast-actions{display:flex;gap:8px;margin-top:10px}.app-toast-actions a,.app-toast-actions button{padding:7px 10px;border:0;border-radius:8px;background:var(--qtb-accent);color:#fff;text-decoration:none}.restore-toast{position:fixed;right:18px;bottom:18px;z-index:9999;background:#151922;border:1px solid #343a46;border-radius:10px;padding:12px 14px;color:#fff}.dl-diag{margin:0 0 16px;padding:11px 12px;font-size:12px}.dl-diag.err{border-color:rgba(255,107,121,.35)!important}.dl-diag.warn{border-color:rgba(243,189,79,.35)!important}
+@media(max-width:650px){.row2{grid-template-columns:1fr}}
+</style>
+<link href="/css/qtb-premium-v2243.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-tools-unified-v103.css?v=10.3.0" rel="stylesheet"/>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=utility-rail-2"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=utility-rail-2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-page-download qtb-unified" data-qtb-page="download">
+<main class="wrap">
+<div class="qtb-download-layout">
+<section class="qtb-card qtb-download-workspace">
+<h2 class="qtb-clean-title">Nhập nguồn video</h2>
+<p class="qtb-clean-sub">Dán link công khai, chọn chất lượng và tỉ lệ khung hình đầu ra.</p>
+<div class="dl-diag" id="dlDiagBox">Đang kiểm tra công cụ tải video…</div>
+<div class="field">
+<label for="url">Link video</label>
+<input id="url" placeholder="https://youtube.com/… hoặc link TikTok, Instagram…" type="url"/>
+</div>
+<div aria-label="Nền tảng hỗ trợ" class="qtb-platforms">
+<div class="platform-choice"><img alt="TikTok" class="platform-logo" src="/images/platforms/tiktok.svg"/>TikTok</div>
+<div class="platform-choice"><img alt="YouTube" class="platform-logo" src="/images/platforms/youtube.svg"/>YouTube</div>
+<div class="platform-choice"><img alt="Instagram" class="platform-logo" src="/images/platforms/instagram.svg"/>Instagram</div>
+<div class="platform-choice"><img alt="Facebook" class="platform-logo" src="/images/platforms/facebook.svg"/>Facebook</div>
+<div class="platform-choice"><img alt="Douyin" class="platform-logo" src="/images/platforms/douyin.svg"/>Douyin</div>
+</div>
+<div class="row2">
+<div class="field">
+<label for="quality">Chất lượng</label>
+<select id="quality">
+<option value="480">480p — 1 Coin</option>
+<option value="720">720p — 2 Coin</option>
+<option selected="" value="1080">1080p — 4 Coin</option>
+<option value="2160">4K — 8 Coin</option>
+<option value="best">Tốt nhất — 4 Coin</option>
+</select>
+</div>
+<div class="field">
+<label for="aspect">Tỉ lệ khung hình</label>
+<select id="aspect">
+<option selected="" value="original">Giữ nguyên video</option>
+<option value="9:16">9:16 — TikTok / Shorts</option>
+<option value="1:1">1:1 — Bài đăng vuông</option>
+<option value="4:5">4:5 — Instagram / Facebook</option>
+<option value="16:9">16:9 — Video ngang</option>
+</select>
+</div>
+</div>
+<div aria-label="Cắt nhanh video" class="dl-trim">
+<div class="dl-trim-head"><b>Cắt nhanh trước khi tải</b><span>Tuỳ chọn</span></div>
+<div class="dl-trim-grid">
+<label for="trimStart">Bắt đầu (giây)<input id="trimStart" inputmode="decimal" min="0" step="0.1" type="number" value="0"/></label>
+<label for="trimEnd">Kết thúc (giây)<input id="trimEnd" inputmode="decimal" min="0" placeholder="Đến cuối" step="0.1" type="number"/></label>
+</div>
+<button class="dl-trim-reset" id="trimReset" type="button">Đặt lại đoạn cắt</button>
+<small class="dl-trim-hint">Video sẽ được cắt sau khi tải xong, giữ nguyên âm thanh và tỉ lệ đã chọn.</small>
+</div>
+<input id="max" type="hidden" value="1"/>
+<input id="aspectBg" type="hidden" value="black"/>
+<input id="bgBlurStrengthDl" type="hidden" value="medium"/>
+<input checked="" hidden="" id="bgBlurZoomDl" type="checkbox"/>
+<span hidden="" id="bal"></span>
+<span hidden="" id="dlSummaryQuality"></span><span hidden="" id="dlSummaryCost"></span><span hidden="" id="dlMirrorUrl"></span>
+<div class="cost"><span>Chi phí dự kiến</span><b><span id="cost">4</span> Coin</b></div>
+<button class="go" id="go">Tải video</button>
+<div class="status" id="status"><span class="dot" id="dot"></span><span id="statusText"></span></div>
+<div class="term" id="term"></div>
+<div class="files" id="files"></div>
+</section>
+<aside class="qtb-card qtb-download-preview" id="downloadPreview">
+<span class="mini-preview-badge" id="downloadPreviewBadge">Chưa có nguồn</span>
+<h2 class="qtb-clean-title" id="downloadPreviewTitle">Xem trước video</h2>
+<p class="qtb-clean-sub">Thông tin sẽ hiện sau khi dán link hoặc tải xong.</p>
+<div class="download-video-frame" id="downloadVideoFrame">
+<div class="download-play">▶</div>
+<div class="download-frame-label" id="downloadFrameLabel">Đang chờ link</div>
+</div>
+<div class="qtb-preview-lines">
+<div><span>Nguồn</span><strong id="downloadPreviewSource">—</strong></div>
+<div><span>Thời lượng</span><strong id="downloadPreviewDuration">—</strong></div>
+<div><span>Chất lượng</span><strong id="downloadPreviewQuality">—</strong></div>
+<div><span>Tỉ lệ</span><strong id="downloadPreviewAspect">Giữ nguyên</strong></div>
+<div><span>Kích thước</span><strong id="downloadPreviewSize">—</strong></div>
+<div><span>Trạng thái</span><strong id="downloadPreviewStatus">Chưa tải</strong></div>
+</div>
+</aside>
+</div>
+<div hidden="" id="qlist"></div>
+</main>
+<script>
+const $=(id)=>document.getElementById(id);
+let user=null, userBalance=0, pollTimer=null, pollErrorCount=0;
+const DL_DRAFT_KEY="qtb_download_draft_v45";
+const CURRENT_VIDEO_KEY="qtb_current_video_v1";
+const ACTIVE_DOWNLOAD_KEY="qtb_active_download_job_v1";
+function appNotify(type,title,msg,actions=[]){
+  const old=document.querySelector('.app-toast'); if(old) old.remove();
+  const el=document.createElement('div'); el.className='app-toast '+(type||'warn');
+  const acts=(actions||[]).map(a=>a.href?`<a href="${a.href}">${a.label}</a>`:`<button type="button" data-act="${a.action||'close'}">${a.label}</button>`).join('');
+  el.innerHTML=`<button class="app-toast-close" type="button">×</button><div class="app-toast-title">${title||'Thông báo'}</div><div class="app-toast-msg">${msg||''}</div>${acts?`<div class="app-toast-actions">${acts}</div>`:''}`;
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  el.querySelector('.app-toast-close').onclick=()=>el.remove();
+  el.querySelectorAll('[data-act="close"]').forEach(b=>b.onclick=()=>el.remove());
+  setTimeout(()=>{try{el.remove()}catch(e){}},6500);
+}
+function niceError(title,msg,actions){appNotify('warn',title,msg,actions)}
+
+function renderDownloaderDiag(data){
+  const box=$("dlDiagBox"); if(!box) return;
+  if(!data){box.className="dl-diag warn";box.innerHTML="⚠️ Không kiểm tra được downloader. Nếu tải Douyin/Bilibili lỗi, hãy kiểm tra server.";return;}
+  const fb=data.fallback||{};
+  if(data.ready){
+    box.className="dl-diag";
+    box.innerHTML="<b>Trình tải đã sẵn sàng.</b> yt-dlp và ffmpeg đã sẵn sàng."+(fb.configured?"<br><b>Fallback API:</b> đã cấu hình, sẽ tự dùng khi yt-dlp fail.":"<br><small>Hãy dùng link công khai. Link cần đăng nhập có thể không tải được.</small>");
+  }else if(fb.configured){
+    box.className="dl-diag warn";
+    box.innerHTML="<b>yt-dlp/ffmpeg chưa sẵn sàng</b> nhưng <b>Fallback API</b> đã cấu hình. Web sẽ thử tải bằng fallback trước.<br><small>Vẫn nên cài yt-dlp + ffmpeg để tỉ lệ thành công cao hơn.</small>";
+  }else{
+    box.className="dl-diag err";
+    box.innerHTML="<b>Máy/server thiếu công cụ tải:</b> "+(data.message||"Thiếu yt-dlp/ffmpeg")+"<br><small>Windows: <code>winget install yt-dlp.yt-dlp</code> và <code>winget install Gyan.FFmpeg</code>, rồi tắt/mở lại VS Code hoặc restart server. Muốn dễ hơn có thể cấu hình <code>FALLBACK_DOWNLOADER_API_URL</code>.</small>";
+  }
+}
+async function checkDownloader(){
+  try{const r=await fetch('/api/download/diagnostics'); const d=await r.json(); renderDownloaderDiag(d);}catch(e){renderDownloaderDiag(null);}
+}
+function showPlatformCookieTip(){
+  const u=($('url')?.value||'').toLowerCase(); const box=$("dlDiagBox"); if(!box) return;
+  if(u.includes('douyin')){box.className='dl-diag warn'; box.innerHTML='<b>Douyin:</b> Hãy dùng link công khai. Nếu link yêu cầu đăng nhập/captcha, web sẽ thử fallback API khi admin đã cấu hình.';}
+  else if(u.includes('bilibili')||u.includes('b23.tv')){box.className='dl-diag warn'; box.innerHTML='<b>Bilibili:</b> Hãy dùng link công khai. Video VIP hoặc giới hạn khu vực có thể không tải được; fallback API sẽ tự chạy nếu đã cấu hình.';}
+}
+function showRestoreToast(msg){
+  const old=document.querySelector(".restore-toast"); if(old) old.remove();
+  const el=document.createElement("div"); el.className="restore-toast"; el.innerHTML=msg; document.body.appendChild(el);
+  setTimeout(()=>el.remove(),4200);
+}
+function saveDownloadDraft(){
+  try{localStorage.setItem(DL_DRAFT_KEY, JSON.stringify({url:$('url').value,quality:$('quality').value,aspect:$('aspect').value,trimStart:$('trimStart')?.value||'0',trimEnd:$('trimEnd')?.value||'',ts:Date.now()}));}catch(e){}
+}
+function restoreDownloadDraft(){
+  try{const d=JSON.parse(localStorage.getItem(DL_DRAFT_KEY)||"null"); if(!d) return;
+    if($('url')) $('url').value=d.url||""; if($('quality')) $('quality').value=d.quality||"1080"; if($('aspect')) $('aspect').value=d.aspect||"original"; if($('trimStart')) $('trimStart').value=d.trimStart||"0"; if($('trimEnd')) $('trimEnd').value=d.trimEnd||"";
+    calcCost(); updateStudioSummary(calcCost());
+    if(d.url && /^https?:\/\//i.test(d.url)){showDownloadPreview("ready"); showRestoreToast("<b>Đã khôi phục link đang làm dở.</b><br>Bạn có thể bấm tải tiếp.");}
+  }catch(e){}
+}
+function saveCurrentVideo(videoFile, extra={}){
+  if(!videoFile || !videoFile.url) return;
+  const payload={url:videoFile.url,name:videoFile.name||'video.mp4',source:inferPlatform($('url')?.value||''),originalUrl:$('url')?.value||'',quality:$('quality')?.value||'1080',savedAt:Date.now(),...extra};
+  try{localStorage.setItem(CURRENT_VIDEO_KEY,JSON.stringify(payload));sessionStorage.setItem('qtb_tool_video_url',videoFile.url);}catch(e){}
+}
+function getCurrentVideo(){try{return JSON.parse(localStorage.getItem(CURRENT_VIDEO_KEY)||'null')}catch(e){return null}}
+function goVietsubWithCurrent(){
+  const current=getCurrentVideo();
+  if(!current?.url){niceError('Chưa có video','Hãy tải video xong rồi bấm qua Vietsub.',[{label:'Đóng'}]);return;}
+  try{sessionStorage.setItem('qtb_tool_video_url',current.url);}catch(e){}
+  location.href='/vietsub.html?fromdownload=1';
+}
+
+
+const Q={"480":1,"720":2,"1080":4,"2160":8,"best":4};
+function calcCost(){
+  const c=(Q[$('quality').value]||4)+($('aspect').value==='original'?0:2);
+  $('cost').textContent=c; updateStudioSummary(c); syncDownloadAffordance(c); return c;
+}
+function syncDownloadAffordance(cost){
+  const btn=$('go'); if(!btn) return;
+  if(user && Number(userBalance) < Number(cost||0)){
+    btn.classList.add('need-coin');
+    btn.title='Không đủ Coin, hãy nạp thêm trước khi tải.';
+  } else {
+    btn.classList.remove('need-coin');
+    btn.title='';
+  }
+}
+function updateStudioSummary(cost){
+  const qLabel = $('quality').selectedOptions[0]?.textContent?.split('—')[0]?.trim() || $('quality').value;
+  if($('dlSummaryQuality')) $('dlSummaryQuality').textContent = qLabel;
+  if($('dlSummaryCost')) $('dlSummaryCost').textContent = cost;
+  const u = $('url').value.trim();
+  if($('downloadPreviewAspect')) $('downloadPreviewAspect').textContent = $('aspect').selectedOptions[0]?.textContent || 'Giữ nguyên';
+  if($('dlMirrorUrl')) $('dlMirrorUrl').textContent = u ? ('🔗 ' + u) : 'Chưa có link nào được nhập.';
+}
+function syncAspectBgUI(){} function syncAspectBlurStrengthUI(){} function syncAspectBgExtrasVisibility(){} function syncAspectBgVisibility(){}
+function updateAspectMiniPreview(){}
+
+function inferPlatform(u){
+  const s=(u||'').toLowerCase();
+  if(s.includes('tiktok')) return 'TikTok';
+  if(s.includes('youtube') || s.includes('youtu.be')) return 'YouTube';
+  if(s.includes('facebook') || s.includes('fb.watch')) return 'Facebook';
+  if(s.includes('instagram')) return 'Instagram';
+  if(s.includes('capcut')) return 'CapCut';
+  if(s.includes('douyin')) return 'Douyin';
+  if(s.includes('bilibili') || s.includes('b23.tv')) return 'Bilibili';
+  return 'Video';
+}
+function showDownloadPreview(mode, files){
+  const card = $("downloadPreview");
+  if(!card) return;
+  const url = $("url").value.trim();
+  const frame = $("downloadVideoFrame");
+  if(frame && frame.classList.contains('has-video') && mode !== 'done'){
+    frame.classList.remove('has-video');
+    frame.innerHTML = '<div class="download-frame-glow"></div><div class="download-play">▶</div><div class="download-frame-label" id="downloadFrameLabel">Đang chờ link</div>';
+  }
+  if(!url && mode!=='done') { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  const source = inferPlatform(url);
+  const qLabel = $("quality").selectedOptions[0]?.textContent?.split('—')[0]?.trim() || $("quality").value;
+  $("downloadPreviewSource").textContent = source;
+  $("downloadPreviewQuality").textContent = qLabel;
+  $("downloadPreviewTitle").textContent = url ? `Video từ ${source}` : 'Video đã tải xong';
+  if($("downloadFrameLabel")) $("downloadFrameLabel").textContent = source;
+  if(mode === 'ready'){
+    $("downloadPreviewBadge").textContent = '🔗 Đã nhận link';
+    $("downloadPreviewDuration").textContent = 'Bấm Tải để phân tích';
+    $("downloadPreviewSize").textContent = '—';
+    $("downloadPreviewStatus").textContent = 'Sẵn sàng tải';
+  } else if(mode === 'running'){
+    $("downloadPreviewBadge").textContent = 'Đang xử lý';
+    $("downloadPreviewDuration").textContent = 'Đang phân tích';
+    $("downloadPreviewSize").textContent = 'Đang tính';
+    $("downloadPreviewStatus").textContent = 'Đang tải video';
+  } else if(mode === 'failed'){
+    $("downloadPreviewBadge").textContent = 'Lỗi tải';
+    $("downloadPreviewDuration").textContent = 'Không xác định';
+    $("downloadPreviewSize").textContent = '—';
+    $("downloadPreviewStatus").textContent = 'Thử link công khai khác hoặc bật fallback API';
+    if($("downloadFrameLabel")) $("downloadFrameLabel").textContent = 'Tải thất bại';
+  } else if(mode === 'done'){
+    $("downloadPreviewBadge").textContent = 'Hoàn tất';
+    $("downloadPreviewDuration").textContent = 'Đã xử lý';
+    $("downloadPreviewSize").textContent = (files && files[0] && files[0].size) ? files[0].size : 'Sẵn sàng tải';
+    $("downloadPreviewStatus").textContent = 'Có thể tải về / gửi qua Vietsub';
+    const videoFile = (files||[]).find(f=>/\.(mp4|webm|mov|mkv)$/i.test(f.name||''));
+    if(videoFile) saveCurrentVideo(videoFile,{jobType:'download'});
+    if(videoFile && frame){
+      frame.innerHTML = `<video src="${videoFile.url}" controls playsinline preload="metadata"></video>`;
+      frame.classList.add('has-video');
+    }
+  }
+}
+
+["quality","aspect","trimStart","trimEnd"].forEach(id=>$(id)&&$(id).addEventListener("change",()=>{calcCost();saveDownloadDraft();showDownloadPreview("ready");}));
+$("trimReset")?.addEventListener("click",()=>{if($("trimStart"))$("trimStart").value="0";if($("trimEnd"))$("trimEnd").value="";saveDownloadDraft();});
+$("url").addEventListener("input",()=>{updateStudioSummary(calcCost()); saveDownloadDraft(); const u=$("url").value.trim(); if(/^https?:\/\//i.test(u)){ showDownloadPreview("ready"); showPlatformCookieTip(); } else if($("downloadPreview")) $("downloadPreview").classList.add("hidden");});
+
+async function loadUser(){
+  try{ const r=await fetch("/auth/me"); const d=await r.json();
+    if(d.loggedIn){ user=d.user;
+      const b=await fetch("/api/users/"+user.userId+"/balance").then(r=>r.json()).catch(()=>({balance:0}));
+      userBalance=Number(b.balance||0);
+      $("bal").innerHTML='<span class="coin-mini">Q</span> '+userBalance+' xu'; syncDownloadAffordance(calcCost()); loadQueue();
+    } else { $("bal").innerHTML='<a href="/auth/google" style="color:var(--yellow);text-decoration:none">Đăng nhập</a>'; }
+  }catch(e){}
+}
+
+function setStatus(s,t){const m={running:"#f59e0b",done:"#10b981",failed:"#ef4444"};
+  $("status").style.display="inline-flex";$("dot").style.background=m[s]||"#94a3b8";
+  $("statusText").innerHTML=s==="running"?'<span class="spin"></span> '+t:t;
+  if(window.QTBV81Progress){if(s==="running")QTBV81Progress.update(undefined,t);else if(s==="done")QTBV81Progress.finish(t);else if(s==="failed")QTBV81Progress.fail(t);}}
+function stop(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+function enable(){$("go").disabled=false;$("go").textContent="Tải video";}
+
+$("go").addEventListener("click",async()=>{
+  if(!user){niceError('Cần đăng nhập','Đăng nhập Google để dùng Coin và lưu lịch sử.',[{label:'Đăng nhập',href:'/auth/google'}]);return;}
+  const url=$("url").value.trim();
+  if(!/^https?:\/\//i.test(url)){niceError('Link chưa hợp lệ','Dán link bắt đầu bằng http:// hoặc https:// nha men.');return;}
+  const need=calcCost();
+  const trimStart=Math.max(0,Number($("trimStart")?.value||0));
+  const trimEndRaw=String($("trimEnd")?.value||"").trim();
+  const trimEnd=trimEndRaw===""?null:Number(trimEndRaw);
+  if(!Number.isFinite(trimStart)||(trimEnd!==null&&(!Number.isFinite(trimEnd)||trimEnd<=trimStart))){niceError("Khoảng cắt chưa hợp lệ","Thời điểm kết thúc phải lớn hơn thời điểm bắt đầu.");return;}
+  if(Number(userBalance) < need){
+    niceError('Không đủ Coin',`Cần ${need} xu, bạn đang có ${userBalance} xu.`,[{label:'Nạp coin',href:'/coin-topup.html'}]);
+    return;
+  }
+  saveDownloadDraft();
+  pollErrorCount=0; if(window.QTBV81Progress)QTBV81Progress.reset();
+  $("go").disabled=true;$("go").textContent="Đang gửi…";
+  $("term").style.display="none";$("term").textContent="";$("files").style.display="none";
+  setStatus("running","Đang gửi yêu cầu...");
+  showDownloadPreview("running");
+  try{
+    const r=await fetch("/api/download",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({userId:user.userId,url,max:1,
+        quality:$("quality").value,aspect:$("aspect").value,aspectBg:"black",bgBlurStrength:"medium",bgBlurZoom:"1",trimStart,trimEnd:trimEnd===null?"":trimEnd})});
+    const d=await r.json();
+    if(!d.success){setStatus("failed","Lỗi: "+(d.error||"")); showDownloadPreview("failed"); if(d.diagnostic) renderDownloaderDiag(d.diagnostic); niceError(r.status===402?'Không đủ Coin':(r.status===429?'Đã chạm giới hạn':'Không tải được'), d.error||'Bạn thử link công khai khác hoặc kiểm tra fallback API.', r.status===402?[{label:'Nạp coin',href:'/coin-topup.html'}]:[{label:'Đóng'}]); enable(); return;}
+    loadUser(); setStatus("running",(d.fallback?"Đang tải bằng fallback...":"Đang tải...")+" ("+d.coinCost+" xu)");
+    loadQueue();
+    try{localStorage.setItem(ACTIVE_DOWNLOAD_KEY,JSON.stringify({jobId:d.jobId,ts:Date.now()}));}catch(e){}
+    stop(); pollTimer=setInterval(()=>poll(d.jobId),1500); poll(d.jobId);
+  }catch(e){setStatus("failed","Lỗi kết nối.");niceError('Lỗi kết nối','Server chưa phản hồi. Kiểm tra npm start hoặc thử lại.');enable();}
+});
+
+async function poll(id){
+  try{const d=await(await fetch("/api/download/"+id)).json(); pollErrorCount=0;
+    if(!d.success){setStatus("failed","Lỗi");stop();enable();return;}
+    if(d.log){$("term").style.display="block";$("term").textContent=d.log;$("term").scrollTop=$("term").scrollHeight;}
+    if(d.status==="running")setStatus("running","Đang tải...");
+    else if(d.status==="done"){setStatus("done","Hoàn tất! Video đã sẵn sàng qua Vietsub.");renderFiles(d.files);showDownloadPreview("done", d.files);localStorage.removeItem(ACTIVE_DOWNLOAD_KEY);stop();enable();loadUser();loadQueue();}
+    else{setStatus("failed",d.error||"Thất bại");niceError('Tải thất bại',d.error||'Video này chưa tải được. Hãy thử link công khai khác hoặc fallback API.');showDownloadPreview("failed", d.files);renderFiles(d.files);localStorage.removeItem(ACTIVE_DOWNLOAD_KEY);stop();enable();loadUser();loadQueue();}
+  }catch(e){
+    pollErrorCount++;
+    if(pollErrorCount>=4){
+      setStatus("failed","Mất kết nối tạm thời — job vẫn được giữ để khôi phục.");
+      niceError("Mất kết nối","Hệ thống chưa đọc được trạng thái job. Khi có mạng, tải lại trang để web tự khôi phục công việc đang chạy.");
+      stop();enable();
+    }
+  }
+}
+
+function escAttr(v){return String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderFiles(files){
+  if(!files||!files.length)return;
+  const firstVid=(files||[]).find(f=>/\.(mp4|webm|mov|mkv)$/i.test(f.name||''));
+  if(firstVid) saveCurrentVideo(firstVid,{jobType:'download'});
+  $("files").style.display="block";
+  $("files").innerHTML=files.map(f=>{
+    const isVid=/\.(mp4|webm|mov|mkv)$/i.test(f.name||'');
+    const safeUrl=escAttr(f.url), safeName=escAttr(f.name||'video.mp4'), encodedUrl=encodeURIComponent(f.url||'');
+    const toolBtn=isVid
+      ? '<button onclick="openInTool(decodeURIComponent(\''+encodedUrl+'\'))" style="padding:8px 14px;border:none;border-radius:9px;background:linear-gradient(90deg,#7c3aed,#06b6d4);color:#fff;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">Qua Vietsub</button>'
+      : '';
+    return '<div class="file"><span class="nm">'+(isVid?"Video":"Tệp")+' '+safeName+'</span>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      +'<a href="'+safeUrl+'" download>Tải về</a>'+toolBtn+'</div></div>'
+      +(isVid?'<video src="'+safeUrl+'" controls playsinline></video>':'');
+  }).join("");
+}
+
+function openInTool(videoUrl){
+  saveCurrentVideo({url:videoUrl,name:(videoUrl||'video.mp4').split('/').pop()||'video.mp4'},{jobType:'download'});
+  goVietsubWithCurrent();
+}
+
+async function loadQueue(){
+  if(!user)return;
+  try{
+    const db=await(await fetch("/api/download/user/"+user.userId)).json();
+    const jobs=(db.downloads||[]).filter(j=>j.status==="running"||j.status==="pending");
+    if(!jobs.length){$("qlist").innerHTML='<div class="empty">Không có job nào đang chạy.</div>';return;}
+    $("qlist").innerHTML=jobs.map(j=>{
+      const badge=j.status==="running"?'<span class="badge running">Đang xử lý</span>':'<span class="badge waiting">Đang chờ</span>';
+      return '<div class="qitem"><div class="qi"><div class="qn">'+j.url+'</div>'
+        +'<div class="qm">'+j.quality+'p · '+j.coinCost+' xu · '+(new Date(j.createdAt).toLocaleTimeString("vi"))+'</div></div>'+badge+'</div>';
+    }).join("");
+  }catch(e){}
+}
+
+function resumeActiveDownload(){try{const a=JSON.parse(localStorage.getItem(ACTIVE_DOWNLOAD_KEY)||"null");if(!a?.jobId)return;showRestoreToast("<b>Đã khôi phục job tải đang chạy.</b><br>Đang kiểm tra trạng thái...");stop();pollTimer=setInterval(()=>poll(a.jobId),1500);poll(a.jobId);}catch(e){}}
+window.addEventListener("pagehide",saveDownloadDraft);
+window.addEventListener("beforeunload",saveDownloadDraft);
+loadUser(); calcCost(); updateStudioSummary(calcCost()); checkDownloader(); restoreDownloadDraft(); resumeActiveDownload();
+setInterval(()=>{if(user)loadQueue();},5000);
+</script>
+<script src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<script src="/js/qtb-premium.js?v=2.24.3"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body></html>

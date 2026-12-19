@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="application-name" content="QTB.AI">
+  <title>AI Motion Graphics — QTB.AI</title>
+  <link rel="stylesheet" href="/css/qtb-dashboard.css?v=2.36.1">
+  <link rel="stylesheet" href="/css/qtb-brand.css?v=2.24.3">
+  <link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1">
+  <link rel="stylesheet" href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1">
+  <link rel="stylesheet" href="/css/qtb-prompt-motion.css?v=motion-3d-1">
+  <script defer src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script>
+  <script defer src="/js/qtb-dashboard.js?v=1.0.21"></script>
+  <script defer src="/js/qtb-prompt-motion.js?v=1.0.11"></script>
+  <script type="module" src="/js/qtb-motion-3d.mjs?v=1"></script>
+<link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-unified" data-qtb-page="motion-graphics">
+  <main class="qtb-page-content pm-page">
+    <header class="pm-hero">
+      <div>
+        <span class="pm-eyebrow">PROMPT → MOTION GRAPHICS</span>
+        <h1>AI Motion Graphics</h1>
+      </div>
+      <div class="pm-hero-links"><a href="/video60.html">Creator Studio ↗</a><a href="/html-video.html">HTML → MP4 ↗</a></div>
+    </header>
+
+    <div class="pm-modes" role="group" aria-label="Chế độ dựng">
+      <button id="pm2Mode" class="pm-button" type="button" aria-pressed="true" aria-controls="pm2Workspace">Đồ họa 2D</button>
+      <button id="pm3Mode" class="pm-button" type="button" aria-pressed="false" aria-controls="pm3Workspace">Dựng 3D</button>
+    </div>
+
+    <div class="pm-layout" id="pm3Workspace" hidden>
+      <section class="pm-card pm-form" aria-labelledby="pm3Heading">
+        <div class="pm-section-head">
+          <div><h2 id="pm3Heading">Mô hình 3D</h2><p>Xoay một vòng 360° và xuất MP4 30 FPS ngay trong trình duyệt.</p></div>
+        </div>
+        <label class="pm-label" for="pm3File">Mô hình .glb</label>
+        <input id="pm3File" type="file" accept=".glb,model/gltf-binary" aria-describedby="pm3FileHint">
+        <p id="pm3FileHint" class="pm-note">Tối đa 25 MB, texture nhúng trong tệp. Mô hình được xử lý trên thiết bị của bạn.</p>
+        <button id="pm3Sample" class="pm-button" type="button">Dùng mô hình mẫu</button>
+        <div class="pm-controls">
+          <label>Khung hình
+            <select id="pm3Ratio"><option value="9:16">9:16 · Dọc</option><option value="16:9">16:9 · Ngang</option></select>
+          </label>
+          <label>Thời lượng
+            <select id="pm3Duration"><option value="5">5 giây</option><option value="8" selected>8 giây</option><option value="12">12 giây</option></select>
+          </label>
+          <label>Nền
+            <select id="pm3Theme"><option value="night">Tối</option><option value="studio">Studio sáng</option><option value="warm">Nâu ấm</option></select>
+          </label>
+        </div>
+        <button id="pm3Export" class="pm-button pm-primary" type="button" disabled>Xuất MP4 3D</button>
+        <progress id="pm3Progress" max="100" value="0" aria-label="Tiến độ dựng 3D" hidden></progress>
+        <p class="pm-status" id="pm3Status" role="status" aria-live="polite"></p>
+      </section>
+      <section class="pm-card pm-storyboard" aria-labelledby="pm3PreviewHeading">
+        <div class="pm-section-head"><div><h2 id="pm3PreviewHeading">Xem trước 3D</h2></div></div>
+        <div id="pm3Preview" class="pm3-preview">
+          <div id="pm3Empty" class="pm-empty">Chọn mô hình .glb hoặc dùng mô hình mẫu.</div>
+          <canvas id="pm3Canvas" width="720" height="1280" aria-label="Mô hình 3D đã dựng" hidden></canvas>
+        </div>
+        <label class="pm-label" for="pm3Angle">Góc xoay</label>
+        <input id="pm3Angle" type="range" min="0" max="360" value="0" disabled>
+        <button id="pm3Play" class="pm-button" type="button" disabled>Chạy thử</button>
+      </section>
+      <section class="pm-card pm-output" id="pm3Result" aria-labelledby="pm3ResultHeading" hidden>
+        <div class="pm-section-head"><div><h2 id="pm3ResultHeading">Video 3D</h2></div></div>
+        <video id="pm3Video" controls playsinline preload="metadata" aria-label="Video 3D đã xuất"></video>
+        <a id="pm3Download" class="pm-button pm-primary pm-download" download="qtb-motion-3d.mp4">Tải MP4 3D</a>
+      </section>
+    </div>
+
+    <div class="pm-layout" id="pm2Workspace">
+      <section class="pm-card pm-form" aria-labelledby="pmPromptHeading">
+        <div class="pm-section-head"><span>01</span><div><h2 id="pmPromptHeading">Mô tả animation</h2><p>Ý tưởng rõ giúp cảnh và nhịp chuyển động tốt hơn.</p></div></div>
+        <label class="pm-label" for="pmPrompt">Ý tưởng của bạn</label>
+        <textarea id="pmPrompt" maxlength="2000" rows="6" placeholder="Ví dụ: Giải thích cách một hạt giống phát triển thành cây, qua 4 bước, màu xanh và chuyển động nhẹ."></textarea>
+        <div class="pm-examples" aria-label="Ý tưởng gợi ý">
+          <button type="button" data-example="Giải thích cách một hạt giống phát triển thành cây qua 4 bước, phong cách xanh tối giản, chuyển động nhẹ.">🌱 Câu chuyện 4 bước</button>
+          <button type="button" data-example="Tạo infographic về 3 cách tiết kiệm thời gian mỗi ngày, chữ lớn, nhịp nhanh, khung dọc.">⚡ Infographic</button>
+          <button type="button" data-example="Tạo biểu đồ tăng trưởng từ 12, 28, 46, 72 lên 95; màu cam ấm, có tiêu đề và lời kết.">📊 Biểu đồ</button>
+        </div>
+        <div class="pm-controls">
+          <label>Khung hình
+            <select id="pmRatio"><option value="9:16" selected>9:16 · Dọc</option><option value="16:9">16:9 · Ngang</option></select>
+          </label>
+          <label>Thời lượng
+            <select id="pmDuration"><option value="8">8 giây</option><option value="12" selected>12 giây</option><option value="20">20 giây</option></select>
+          </label>
+          <label>Phong cách
+            <select id="pmTheme"><option value="neon">Tối hiện đại</option><option value="editorial">Tạp chí sáng</option><option value="warm">Cam ấm</option></select>
+          </label>
+        </div>
+        <button id="pmGenerate" class="pm-button pm-primary" type="button">Tạo storyboard</button>
+        <p class="pm-status" id="pmStatus" role="status" aria-live="polite">Đang kiểm tra OpenAI và Remotion…</p>
+        <p class="pm-note">OpenAI chỉ tạo nội dung có cấu trúc. Remotion render bằng các thành phần chuyển động an toàn của QTB.</p>
+      </section>
+
+      <section class="pm-card pm-storyboard" aria-labelledby="pmStoryboardHeading">
+        <div class="pm-section-head"><span>02</span><div><h2 id="pmStoryboardHeading">Storyboard</h2><p>Chỉnh tiêu đề và nội dung trước khi render.</p></div></div>
+        <div id="pmPlanEmpty" class="pm-empty">Các cảnh sẽ xuất hiện ở đây sau khi bạn tạo storyboard.</div>
+        <div id="pmPlan" class="pm-plan" hidden></div>
+        <button id="pmRender" class="pm-button pm-primary" type="button" disabled>Render video MP4</button>
+      </section>
+
+      <section class="pm-card pm-output" id="pmOutput" aria-labelledby="pmOutputHeading" hidden>
+        <div class="pm-section-head"><span>03</span><div><h2 id="pmOutputHeading">Video hoàn tất</h2><p id="pmOutputMeta">MP4 được render bằng Remotion.</p></div></div>
+        <video id="pmVideo" controls playsinline preload="metadata"></video>
+        <a id="pmDownload" class="pm-button pm-primary pm-download" href="#" download>Tải video MP4</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

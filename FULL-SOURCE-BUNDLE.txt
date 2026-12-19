@@ -1,0 +1,1 @@
+Full website source bundle. Runtime dependencies (node_modules), real .env files, user database/session data, generated downloads/previews/outputs, and temporary caches are excluded. Keep your own server data safely before replacing a deployment. Install dependencies from the included package-lock.json files.

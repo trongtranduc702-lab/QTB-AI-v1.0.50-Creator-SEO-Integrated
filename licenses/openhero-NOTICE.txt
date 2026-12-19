@@ -1,0 +1,11 @@
+OpenHero adaptations for QTB.AI
+Source: https://github.com/CristianOlivera1/openhero
+Copyright (c) 2026 Cristian Olivera Chávez
+License: MIT; full text in openhero-LICENSE.txt
+
+Adapted components/sections/Hero.tsx centered heading, copy and paired CTA structure into public/index.html and public/css/qtb-openhero-adapted.css. Referenced components/layout/header.tsx neutral translucent header treatment. React/Tailwind styles translated to scoped CSS. QTB content and handlers preserved. MetallicPaint, video backgrounds, logos, assets and external dependencies are not included.
+
+Upstream source SHA256 (retrieved 2026-09-10):
+Hero.tsx: 00a28adbade7b233bbb92a20e442028e5c39e21e60cb6957d42b748d9115071f
+header.tsx: 7d77c033809979dd1ae0212843449d951a42d7f7ea11e761312ed968654414f7
+LICENSE: 416879b926d7380a73e3c973ac1d71aeafa7be15e0c20a319cfe6a28b1ea2999

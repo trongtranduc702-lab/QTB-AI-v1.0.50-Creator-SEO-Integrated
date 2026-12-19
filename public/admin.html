@@ -1,0 +1,366 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Quản trị · QTB.AI</title><meta name="theme-color" content="#151923"><link rel="icon" href="/images/qtb-logo.svg"><link rel="stylesheet" href="/css/qtb-support.css?v=1.0.4-support1"><link rel="stylesheet" href="/css/qtb-admin-v118.css?v=1.0.50-provider-links"><script src="/js/qtb-security-client.js?v=1.0.19-security1"></script><link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head><body class="qtb-page-admin" data-qtb-page="admin">
+<!-- LOGIN VIEW -->
+<div class="login-wrap" id="loginView">
+<div class="login-box">
+<div aria-label="QTB.AI Admin" class="qtb-admin-login-brand">
+<span aria-hidden="true" class="sidebar-brand-mark"></span>
+<span class="sidebar-brand-title">QTB.AI</span>
+<span class="qtb-admin-login-label">Admin</span>
+</div>
+<p>Đăng nhập bằng tài khoản Google đã được cấp quyền quản trị.</p><a class="btn btn-primary google-admin-login" href="/auth/google">Đăng nhập Google</a>
+<div class="login-error" id="loginError"></div>
+<form id="loginForm">
+<div class="field">
+<label>Tài khoản</label>
+<input aria-label="Tên đăng nhập quản trị" autocomplete="username" id="loginUsername" required="" type="text"/>
+</div>
+<div class="field">
+<label>Mật khẩu</label>
+<input aria-label="Mật khẩu quản trị" autocomplete="current-password" id="loginPassword" required="" type="password"/>
+</div>
+<button class="btn btn-primary" style="width:100%" type="submit">Đăng Nhập</button>
+</form>
+<p class="login-help">Đăng nhập bằng mật khẩu chỉ dùng khi chủ hệ thống đã bật phương thức này.</p>
+</div>
+</div>
+<!-- DASHBOARD VIEW -->
+<div class="hidden" id="dashboardView">
+<div class="admin-shell">
+<aside class="admin-sidebar" id="adminSidebar" aria-label="Điều hướng quản trị"><a class="sidebar-brand" href="/" aria-label="Về trang chủ QTB.AI"><img src="/images/qtb-logo.svg" alt=""><div><strong>QTB.AI</strong><span>Không gian quản trị</span></div></a><label class="nav-search-label" for="adminNavSearch">Tìm chức năng</label><input id="adminNavSearch" class="nav-search" type="search" placeholder="Tên mục quản trị…"><nav aria-label="Các mục quản trị"><section class="admin-nav-group" data-admin-group="overview"><h2>ĐIỀU HÀNH</h2><button class="main-tab active" data-view="overview" type="button">Tổng quan</button><button class="main-tab" data-view="requests" type="button">Yêu cầu nạp Coin<span class="nav-count" id="adminPendingBadge" hidden></span></button><button class="main-tab" data-view="users" type="button">Người dùng</button></section><section class="admin-nav-group" data-admin-group="finance"><h2>TÀI CHÍNH</h2><button class="main-tab" data-view="withdrawals" type="button">Yêu cầu rút tiền</button><button class="main-tab" data-view="affiliate" type="button">Cộng tác viên</button><button class="main-tab" data-view="growth" type="button">Mã ưu đãi</button></section><section class="admin-nav-group" data-admin-group="work"><h2>CÔNG VIỆC</h2><button class="main-tab" data-view="jobs" type="button">Tác vụ video</button><button class="main-tab" data-view="downloads" type="button">Lịch sử tải</button></section><section class="admin-nav-group" data-admin-group="system"><h2>HỆ THỐNG</h2><button class="main-tab" data-view="api" type="button">API & cấu hình</button><button class="main-tab" data-view="ops" type="button">Giám sát & sao lưu</button><button class="main-tab" data-view="coinAudit" type="button">Đối soát Coin</button></section></nav><p class="nav-no-results" id="adminNavEmpty" hidden>Không tìm thấy mục phù hợp.</p><div class="sidebar-footer"><a href="/">Mở website</a><span>Quản trị theo quyền tài khoản</span></div></aside><button type="button" class="admin-menu-scrim" id="adminMenuScrim" aria-label="Đóng menu" hidden></button><div class="admin-main">
+<header class="admin-topbar"><div class="admin-breadcrumb"><button class="btn mobile-menu-btn" id="adminMenuBtn" type="button" aria-controls="adminSidebar" aria-expanded="false">Menu</button><span>Không gian quản trị</span><span class="breadcrumb-divider">/</span><strong id="adminBreadcrumb">Tổng quan</strong></div><div class="admin-topbar-right"><div class="admin-profile-chip"><div class="admin-profile-avatar" id="adminProfileAvatar">A</div><div class="admin-profile-meta"><strong id="adminProfileName">Quản trị viên</strong><span id="adminProfileSub">Đang xác thực</span></div></div><button class="btn" id="openSettingsBtn">Đổi mật khẩu</button><button class="btn logout-btn" id="logoutBtn">Đăng xuất</button></div></header>
+<main class="container admin-main-container" id="adminMain" tabindex="-1"><div class="page-head"><div><p class="page-kicker" id="adminPageKicker">TRUNG TÂM ĐIỀU HÀNH</p><h1 id="adminPageTitle" tabindex="-1">Tổng quan điều hành</h1><p id="adminPageDescription">Nắm tình hình và xử lý những việc cần chú ý.</p></div><div class="page-head-actions"><span id="adminSyncState" role="status">Đang tải dữ liệu…</span><button class="btn" id="adminRefreshBtn" type="button">Làm mới dữ liệu</button></div></div>
+<div class="content-card" id="viewOverview"><div class="stats-grid" id="statsGrid" aria-label="Số liệu tổng quan"><div class="empty-msg">Đang tải số liệu…</div></div>
+<div class="overview-grid"><section class="overview-card attention-card"><div class="overview-head"><div><p class="section-kicker">ƯU TIÊN HÔM NAY</p><h2>Việc cần xử lý</h2></div><span class="text-tag">Dữ liệu hiện tại</span></div><div id="adminAttentionList" class="attention-list"><p class="empty-msg">Đang kiểm tra…</p></div></section><section class="overview-card pulse-card"><div class="overview-head"><div><p class="section-kicker">VẬN HÀNH</p><h2>Tác vụ & chi phí</h2></div></div><div id="adminOperationsSummary" class="operations-summary"><p class="empty-msg">Đang tải…</p></div><p class="chart-note" id="adminQueueSummary">Đang kiểm tra hàng đợi…</p><button class="text-button" data-admin-open="ops">Mở giám sát hệ thống</button></section></div>
+<div class="overview-grid overview-bottom"><section class="overview-card"><div class="overview-head"><div><p class="section-kicker">7 NGÀY GẦN NHẤT</p><h2>Yêu cầu thanh toán</h2><p>Số yêu cầu tạo mới theo ngày · giờ Việt Nam</p></div><strong id="adminChartTotal">—</strong></div><div id="adminDailyChart" class="daily-chart" role="img" aria-label="Đang tải biểu đồ số yêu cầu mỗi ngày"></div><p class="chart-note">Số yêu cầu tạo mới, gồm mọi trạng thái.</p></section><section class="overview-card"><div class="overview-head"><div><p class="section-kicker">GIAO DỊCH</p><h2>Yêu cầu mới nhất</h2></div><button class="text-button" data-admin-open="requests">Xem tất cả</button></div><div class="recent-list" id="recentActivityList"><p class="empty-msg">Đang tải giao dịch…</p></div></section></div></div>
+<!-- ── REQUESTS TAB ── -->
+<div class="hidden content-card" id="viewRequests"><div class="user-search-bar"><input id="requestSearchInput" type="search" aria-label="Tìm yêu cầu nạp Coin" placeholder="Tìm tên, email, mã giao dịch…"></div><p class="empty-msg" id="requestSearchEmpty" hidden>Không có yêu cầu phù hợp với từ khóa.</p>
+<div class="tab-bar">
+<button class="tab active" data-status="pending">Đang chờ</button>
+<button class="tab" data-status="approved"> Đã duyệt</button>
+<button class="tab" data-status="rejected"> Từ chối</button>
+<button class="tab" data-status=""> Tất cả</button>
+</div>
+<div id="requestList"></div>
+</div>
+<!-- ── USERS TAB ── -->
+<div class="hidden content-card" id="viewUsers">
+<div class="user-search-bar">
+<input id="userSearchInput" placeholder=" Tìm theo tên, email, ID..." type="text"/>
+<button class="btn" id="refreshUsersBtn">Làm mới</button>
+</div>
+<div class="user-detail-panel" id="userDetailPanel">
+<div class="user-detail-header">
+<div id="userDetailAvatar"></div>
+<div class="user-detail-info">
+<h3 id="userDetailName"></h3>
+<p id="userDetailEmail"></p>
+<p id="userDetailId" style="font-size:11px;color:var(--dim);margin-top:2px"></p>
+</div>
+<button class="user-detail-close" id="userDetailClose"></button>
+</div>
+<div class="user-detail-stats" id="userDetailStats"></div>
+<div class="section-title" style="margin-top:0">Điều Chỉnh Coin</div>
+<div class="adjust-coins-row">
+<span style="font-size:13px;color:var(--muted);white-space:nowrap">Số coin (+ / -):</span>
+<input id="adjustAmount" placeholder="VD: 100 hoặc -50" type="number"/>
+<input id="adjustReason" placeholder="Lý do (vd: Hoàn tiền, Khuyến mãi...)" type="text"/>
+<button class="btn btn-primary btn-sm" id="adjustSubmitBtn">Áp dụng</button>
+</div>
+<div class="section-title" style="margin-top:14px">Điều Chỉnh Số Dư Khả Dụng (để rút)</div>
+<div class="adjust-coins-row">
+<span style="font-size:13px;color:var(--muted);white-space:nowrap">Số xu khả dụng (+ / -):</span>
+<input id="adjustWdAmount" placeholder="VD: 100 (để test rút)" step="0.5" type="number"/>
+<button class="btn btn-primary btn-sm" id="adjustWdSubmitBtn">Cộng/Trừ</button>
+</div>
+<div class="section-title" style="margin-top:0">Lịch Sử Giao Dịch</div>
+<div style="overflow-x:auto">
+<table class="user-requests-table">
+<thead>
+<tr>
+<th>Thời gian</th><th>Coin</th><th>Số tiền</th><th>Mã GD / QR</th><th>Trạng thái</th>
+</tr>
+</thead>
+<tbody id="userDetailRequests"></tbody>
+</table>
+<div class="empty-msg hidden" id="userDetailRequestsEmpty">Không có giao dịch nào.</div>
+</div>
+</div>
+<div class="user-table-wrap">
+<table class="user-table">
+<thead>
+<tr>
+<th>Người dùng</th>
+<th>Loại</th>
+<th>Số dư</th>
+<th>Yêu cầu</th>
+<th>Đăng nhập gần nhất</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+<tbody id="userTableBody"></tbody>
+</table>
+<div class="empty-msg hidden" id="userTableEmpty">Chưa có người dùng nào.</div>
+</div>
+</div>
+<!-- ── JOBS TAB ── -->
+<div class="hidden content-card" id="viewJobs">
+<div class="jobs-stats-row" id="jobsStatsRow"></div>
+<div class="tab-bar" style="margin-bottom:16px">
+<button class="job-tab tab active" data-status=""> Tất cả</button>
+<button class="job-tab tab" data-status="queued">Hàng đợi</button>
+<button class="job-tab tab" data-status="processing"> Đang xử lý</button>
+<button class="job-tab tab" data-status="done"> Hoàn thành</button>
+<button class="job-tab tab" data-status="failed"> Thất bại</button>
+<button class="btn btn-sm" id="refreshJobsBtn" style="margin-left:auto">Làm mới</button>
+</div>
+<div style="margin-bottom:16px">
+<input id="jobSearchInput" placeholder=" Tìm theo tên user, email, model..." style="width:100%;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--white);font-family:var(--font);font-size:13px" type="text"/>
+</div>
+<div id="adminJobList"></div>
+</div>
+<!-- ── AFFILIATE TAB ── -->
+<div class="hidden content-card" id="viewAffiliate">
+<div class="aff-admin-stats" id="affAdminStats"></div>
+<div class="user-search-bar">
+<input id="affSearchInput" placeholder=" Tìm affiliate theo tên, email, mã giới thiệu..." type="text"/>
+<button class="btn" id="refreshAffBtn">Làm mới</button>
+</div>
+<div class="user-table-wrap">
+<table class="user-table aff-table">
+<thead>
+<tr>
+<th>Affiliate</th>
+<th>Mã giới thiệu</th>
+<th>Đã giới thiệu</th>
+<th>Tổng hoa hồng</th>
+<th>Khả dụng rút</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+<tbody id="affTableBody"></tbody>
+</table>
+<div class="empty-msg hidden" id="affTableEmpty">Chưa có affiliate nào giới thiệu khách. Khi có người dùng mã giới thiệu và nạp coin, họ sẽ xuất hiện ở đây.</div>
+</div>
+</div>
+<!-- ── DOWNLOADS TAB (lịch sử tải video) ── -->
+<div class="hidden content-card" id="viewDownloads">
+<div class="jobs-stats-row" id="dlStatsRow"></div>
+<div class="tab-bar" style="margin-bottom:16px">
+<span style="font-size:13px;color:var(--muted);align-self:center">Lịch sử tải video của người dùng</span>
+<button class="btn btn-sm" id="refreshDlBtn" style="margin-left:auto">Làm mới</button>
+</div>
+<div style="margin-bottom:16px">
+<input id="dlSearchInput" placeholder=" Tìm theo tên user, email, link..." style="width:100%;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;color:var(--white);font-family:var(--font);font-size:13px" type="text"/>
+</div>
+<div class="user-table-wrap">
+<table class="user-table">
+<thead>
+<tr>
+<th>Người dùng</th><th>Link</th><th>Chất lượng</th><th>Tỉ lệ</th>
+<th>Vietsub</th><th>Xu</th><th>Trạng thái</th><th>Thời gian</th>
+</tr>
+</thead>
+<tbody id="dlTableBody"></tbody>
+</table>
+<div class="empty-msg hidden" id="dlTableEmpty">Chưa có lượt tải nào.</div>
+</div>
+</div>
+<!-- ── API STATUS TAB ── -->
+<div class="hidden content-card" id="viewApi">
+<div class="section-title" style="margin-top:0"> Trạng thái API &amp; Demo Mode</div>
+<section class="admin-provider-links" aria-labelledby="adminProviderHeading">
+  <h2 id="adminProviderHeading">Quản lý nhà cung cấp API</h2>
+  <p>Các liên kết mở trong tab mới để xem mức sử dụng, thanh toán và quản lý khóa API.</p>
+  <div class="admin-provider-grid">
+    <article class="admin-provider-card">
+      <h3>OpenAI</h3>
+      <ul>
+        <li><a href="https://platform.openai.com/usage" target="_blank" rel="noopener noreferrer">Token và chi phí</a></li>
+        <li><a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener noreferrer">Số dư và thanh toán</a></li>
+        <li><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Khóa API OpenAI</a></li>
+      </ul>
+    </article>
+    <article class="admin-provider-card">
+      <h3>Claude</h3>
+      <ul>
+        <li><a href="https://platform.claude.com/usage" target="_blank" rel="noopener noreferrer">Token đã dùng</a></li>
+        <li><a href="https://platform.claude.com/settings/billing" target="_blank" rel="noopener noreferrer">Số dư và thanh toán</a></li>
+        <li><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Khóa API Claude</a></li>
+      </ul>
+    </article>
+    <article class="admin-provider-card">
+      <h3>ElevenLabs</h3>
+      <ul>
+        <li><a href="https://elevenlabs.io/app/developers" target="_blank" rel="noopener noreferrer">Mức sử dụng và khóa API</a></li>
+        <li><a href="https://elevenlabs.io/app/subscription" target="_blank" rel="noopener noreferrer">Gói và credit còn lại</a></li>
+      </ul>
+    </article>
+  </div>
+</section>
+<div class="empty-msg" id="deployStatusBanner" style="text-align:left;margin-bottom:16px">Đang kiểm tra deploy/database...</div>
+<div class="empty-msg" id="apiStatusBanner" style="text-align:left;margin-bottom:16px">Đang kiểm tra API key...</div>
+<div class="empty-msg" id="downloaderStatusBanner" style="text-align:left;margin-bottom:16px">Đang kiểm tra yt-dlp / ffmpeg...</div>
+<div class="empty-msg" id="usageLimitsBanner" style="text-align:left;margin-bottom:16px">Đang kiểm tra giới hạn chi phí/lượt...</div>
+<div class="jobs-stats-row" id="apiStatsRow"></div>
+<div class="user-table-wrap" style="margin-bottom:18px">
+<table class="user-table">
+<thead>
+<tr><th>Deploy check</th><th>Trạng thái</th><th>Gợi ý</th></tr>
+</thead>
+<tbody id="deployStatusBody"></tbody>
+</table>
+</div>
+<div class="user-table-wrap" style="margin-bottom:18px">
+<table class="user-table">
+<thead>
+<tr><th>Giới hạn</th><th>Hôm nay</th><th>Tháng này</th><th>Biến .env</th><th>Ghi chú</th></tr>
+</thead>
+<tbody id="usageLimitsBody"></tbody>
+</table>
+</div>
+<div class="user-table-wrap" style="margin-bottom:18px">
+<table class="user-table">
+<thead>
+<tr><th>Công cụ tải video</th><th>Đường dẫn</th><th>Phiên bản</th><th>Trạng thái</th><th>Gợi ý</th></tr>
+</thead>
+<tbody id="downloaderStatusBody"></tbody>
+</table>
+</div>
+<div class="user-table-wrap">
+<table class="user-table">
+<thead>
+<tr><th>Provider</th><th>Biến .env cần có</th><th>Loại nội dung</th><th>Model</th><th>Trạng thái</th><th>Link</th></tr>
+</thead>
+<tbody id="apiStatusBody"></tbody>
+</table>
+<div class="empty-msg hidden" id="apiStatusEmpty">Không đọc được danh sách provider.</div>
+</div>
+<div class="empty-msg" style="text-align:left;margin-top:16px">
+<b>Ghi chú:</b> Khi provider chưa có API key, tính năng tương ứng sẽ hiện thông báo <b>đang sửa chữa và nâng cấp</b> và <b>không trừ Coin</b>. Khi thêm key vào <code>.env</code> hoặc Environment Variables rồi restart server, tính năng sẽ tự mở lại.
+          </div>
+</div>
+<!-- ── v2.37 OPERATIONS / ANALYTICS ── -->
+<div class="hidden content-card qtb-ops-view" id="viewOps">
+<div class="ops-heading">
+<div><div class="section-title" style="margin-top:0"> Giám sát hệ thống</div><p>Health, analytics, lỗi server và hoạt động admin trong một màn hình.</p></div>
+<button class="btn btn-sm" id="refreshOpsBtn">Làm mới</button>
+</div>
+<details class="admin-danger-zone"><summary>Thao tác lưu trữ thống kê</summary><p>Chuyển các yêu cầu đã xử lý vào kho lưu trữ. Số dư Coin của người dùng được giữ nguyên. Thao tác này làm thay đổi số liệu tổng quan.</p><button class="btn btn-danger" id="resetStatsBtn" type="button">Lưu trữ và đặt lại thống kê</button></details><div class="ops-health-strip" id="opsHealthStrip">Đang kiểm tra hệ thống...</div>
+<div class="ops-metric-grid" id="opsMetricGrid"></div>
+<section class="ops-panel">
+<div class="ops-panel-head"><div class="ops-panel-title">Production Core / Worker</div><span class="ops-badge" id="prodStatusBadge">Đang kiểm tra</span></div>
+<div class="ops-metric-grid" id="prodMetricGrid"></div>
+<div class="ops-list" id="prodAlertList" style="margin-top:12px"></div>
+</section>
+<div class="ops-split">
+<section class="ops-panel"><div class="ops-panel-title">Hiệu năng 5 phút gần nhất</div><div id="opsPerf"></div></section>
+<section class="ops-panel"><div class="ops-panel-title">Top công cụ 7 ngày</div><div id="opsTools"></div></section>
+</div>
+<section class="ops-panel">
+<div class="ops-panel-head"><div class="ops-panel-title">Lỗi server gần đây</div><span class="ops-badge" id="opsErrorCount">0 lỗi mở</span></div>
+<div class="ops-list" id="opsErrorList"></div>
+</section>
+<section class="ops-panel">
+<div class="ops-panel-title">Admin audit gần đây</div>
+<div class="ops-list" id="opsAdminAudit"></div>
+</section>
+<section class="ops-panel">
+<div class="ops-panel-head"><div class="ops-panel-title">Backup &amp; Recovery</div><span class="ops-badge" id="opsIntegrityBadge">Đang kiểm tra</span></div>
+<div class="ops-list" id="opsRecoverySummary"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button class="btn btn-sm" id="createBackupBtn"> Backup ngay</button>
+<button class="btn btn-sm" id="toggleMaintenanceBtn"> Bật bảo trì</button>
+</div>
+<div class="ops-list" id="opsBackupList" style="margin-top:12px"></div>
+</section>
+</div>
+<div class="hidden content-card qtb-ops-view" id="viewCoinAudit">
+<div class="ops-heading">
+<div><div class="section-title" style="margin-top:0"> Coin Audit</div><p>Kiểm tra số dư âm, ledger lỗi, source trùng và giao dịch mồ côi.</p></div>
+<button class="btn btn-sm" id="refreshCoinAuditBtn">Quét lại</button>
+</div>
+<div class="ops-metric-grid" id="coinAuditMetrics"></div>
+<section class="ops-panel">
+<div class="ops-panel-head"><div class="ops-panel-title">Vấn đề phát hiện</div><span class="ops-badge" id="coinIssueCount">0</span></div>
+<div class="ops-list" id="coinIssueList"></div>
+</section>
+<section class="ops-panel">
+<div class="ops-panel-title">Ledger gần đây</div>
+<div class="user-table-wrap"><table class="user-table"><thead><tr><th>Thời gian</th><th>User</th><th>Loại</th><th>Feature</th><th>Delta</th><th>Nguồn</th></tr></thead><tbody id="coinLedgerBody"></tbody></table></div>
+</section>
+</div>
+<div class="hidden content-card qtb-ops-view" id="viewGrowth">
+<div class="ops-heading"><div><div class="section-title" style="margin-top:0"> Growth Campaign</div><p>Coupon, lượt sử dụng, doanh thu liên quan và nhắc hạn gói.</p></div><button class="btn btn-sm" id="refreshGrowthBtn">Làm mới</button></div>
+<section class="ops-panel">
+<div class="ops-panel-title">Tạo coupon</div>
+<div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:10px;align-items:end">
+<div><label>Mã</label><input id="growthCode" maxlength="32" placeholder="CREATOR10"/></div>
+<div><label>Loại</label><select aria-label="Loại tăng trưởng" class="range-select" id="growthKind"><option value="percent">Giảm %</option><option value="fixed">Giảm tiền</option><option value="bonus_coin">Tặng Coin</option><option value="bonus_days">Tặng ngày</option></select></div>
+<div><label>Giá trị</label><input aria-label="Giá trị tăng trưởng" id="growthValue" min="0" type="number" value="10"/></div>
+<div><label>Giới hạn</label><input id="growthMaxUses" min="0" placeholder="Không giới hạn" type="number"/></div>
+<button class="btn" id="createGrowthCouponBtn">Tạo mã</button>
+</div>
+</section>
+<section class="ops-panel"><div class="ops-panel-head"><div class="ops-panel-title">Campaign đang có</div><button class="btn btn-sm" id="scanExpiryBtn"> Quét nhắc hạn</button></div><div class="ops-list" id="growthCampaignList"></div></section>
+</div>
+<!-- ── WITHDRAWALS TAB (duyệt rút tiền + cấu hình thưởng) ── -->
+<div class="hidden content-card" id="viewWithdrawals">
+<div style="background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:18px;margin-bottom:20px">
+<div class="section-title" style="margin-top:0"> Cấu Hình Thưởng &amp; Rút Tiền</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end">
+<div>
+<label style="display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700">THƯỞNG XU / 1 NGƯỜI GIỚI THIỆU NẠP LẦN ĐẦU</label>
+<input id="setBonus" min="0" placeholder="VD: 1.5" step="0.5" style="width:200px;padding:10px 13px;background:var(--bg2);border:1px solid var(--border2);border-radius:9px;color:var(--white);font-family:var(--font)" type="number"/>
+<div style="font-size:11px;color:var(--dim);margin-top:4px">Cộng vào "số dư khả dụng" của người giới thiệu khi người được giới thiệu nạp coin lần đầu. Có thể nhập số lẻ (vd 1.5).</div>
+</div>
+<div>
+<label style="display:block;font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:700">RÚT TỐI THIỂU (XU)</label>
+<input id="setMinWd" placeholder="VD: 80" style="width:160px;padding:10px 13px;background:var(--bg2);border:1px solid var(--border2);border-radius:9px;color:var(--white);font-family:var(--font)" type="number"/>
+</div>
+<button class="btn btn-primary" id="saveWithdrawalSettingsBtn"> Lưu cấu hình</button>
+</div>
+</div>
+<div class="jobs-stats-row" id="wdStatsRow"></div>
+<div class="tab-bar" style="margin-bottom:16px">
+<button class="wd-tab tab active" data-status="pending">Chờ duyệt</button>
+<button class="wd-tab tab" data-status="approved"> Đã chi</button>
+<button class="wd-tab tab" data-status="rejected"> Từ chối</button>
+<button class="wd-tab tab" data-status=""> Tất cả</button>
+<button class="btn btn-sm" id="refreshWdBtn" style="margin-left:auto">Làm mới</button>
+</div>
+<div class="user-table-wrap">
+<table class="user-table">
+<thead>
+<tr><th>Người dùng</th><th>Ngân hàng</th><th>Số TK</th><th>Chủ TK</th><th>Số XU</th><th>Trạng thái</th><th>Thời gian</th><th>Thao tác</th></tr>
+</thead>
+<tbody id="wdTableBody"></tbody>
+</table>
+<div class="empty-msg hidden" id="wdTableEmpty">Không có yêu cầu rút nào.</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-label="Đổi mật khẩu quản trị">
+<div class="modal-box">
+<h3>Đổi mật khẩu Admin</h3>
+<div class="field">
+<label>Mật khẩu hiện tại</label>
+<input aria-label="Mật khẩu hiện tại" id="currentPassword" type="password"/>
+</div>
+<div class="field">
+<label>Mật khẩu mới</label>
+<input aria-label="Mật khẩu mới" id="newPassword" type="password"/>
+</div>
+<div style="display:flex;gap:10px;margin-top:8px">
+<button class="btn" id="cancelSettingsBtn" style="flex:1">Hủy</button>
+<button class="btn btn-primary" id="saveAdminPasswordBtn" style="flex:1">Lưu</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/js/admin.js?v=1.0.18"></script><script src="/js/qtb-v237-ops.js?v=1.0.18"></script><script src="/js/qtb-v238-recovery.js?v=1.0.18"></script><script src="/js/admin-growth.js?v=1.0.18"></script><script src="/js/qtb-support.js?v=1.0.4-support1"></script></body></html>

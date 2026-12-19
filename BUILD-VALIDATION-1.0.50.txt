@@ -1,0 +1,7 @@
+QTB.AI 1.0.50 — Creator 2.5D Kim và chế độ xem thử
+
+- Creator: Chromium kiểm tra bản xem thử trên màn hình 390 px, chỉnh kịch bản, đăng nhập giả lập, lưu và mở lại storyboard, đổi màu áo, chọn PNG riêng và tải MP4. Video mẫu Kim được xuất đủ 20 giây, 600 khung hình, 540 × 960, H.264 30 FPS. Bộ kiểm tra khung hình không phát hiện chớp sáng hoặc bước nhảy chuyển động bất thường.
+- Nhà cung cấp: kiểm tra định tuyến bằng phản hồi mô phỏng cho 40 mẫu TraMai, 67 mẫu thuộc 8 bộ skill Claude và mẫu 2.5D. Luồng thời gian thoại ElevenLabs mô phỏng đã xuất và ghép H.264/AAC bằng FFmpeg. Worker Claude đã qua kiểm tra HTTP với bộ điều khiển giả lập và thư viện skill trên máy kiểm thử.
+- Chế độ production cục bộ: trang mẫu mở cho khách. Tác vụ dùng API hoặc máy chủ yêu cầu xác thực. Đã kiểm tra trạng thái OAuth khi chuyển hướng sang Google, phân quyền quản trị, giới hạn theo tài khoản và quyền file cơ sở dữ liệu.
+- Kiểm tra npm audit cho web, renderer và Claude worker sau khi cập nhật Zod không báo cảnh báo trong các thư viện runtime tại thời điểm kiểm tra.
+- Trên VPS cần xác nhận OAuth với tài khoản thật, HTTPS, cấu hình worker và chạy thử với các API OpenAI, Claude, ElevenLabs đã cấp quyền. Kiểm thử cục bộ sử dụng phản hồi mô phỏng cho các nhà cung cấp.

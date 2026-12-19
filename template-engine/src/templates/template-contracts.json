@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "templates": {
+    "news/media-showcase": {
+      "id": "news/media-showcase",
+      "version": 2,
+      "name": "News Media Showcase",
+      "description": "Khung bản tin đỏ-trắng cố định; người dùng chỉ thay tiêu đề, ngày đăng, nguồn và media.",
+      "previewFile": "/videos/tramai-templates/news-media-showcase.mp4?v=real-scenes-4",
+      "aspectRatio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "layoutMode": "persistent",
+      "globalFields": [
+        {
+          "key": "headline",
+          "label": "Tiêu đề cố định",
+          "type": "text",
+          "maxLength": 90,
+          "defaultValue": "NHỊP SỐNG MỚI QUA NHỮNG KHUNG HÌNH NỔI BẬT"
+        },
+        {
+          "key": "publicationDate",
+          "label": "Ngày đăng",
+          "type": "text",
+          "maxLength": 24,
+          "defaultValue": "30.08.2026"
+        },
+        {
+          "key": "publisher",
+          "label": "Tên nguồn",
+          "type": "text",
+          "maxLength": 40,
+          "defaultValue": "QTB.AI NEWS"
+        }
+      ],
+      "editableSceneFields": ["media"],
+      "lockedFeatures": [
+        "Khung đỏ-trắng và vị trí các lớp",
+        "Kiểu chữ, màu sắc và vùng an toàn",
+        "Chuyển cảnh nhẹ và chuyển động media",
+        "Khung hình dọc 1080 × 1920"
+      ]
+    }
+  }
+}

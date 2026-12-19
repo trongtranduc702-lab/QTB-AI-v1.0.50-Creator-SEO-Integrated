@@ -1,0 +1,7 @@
+import React from 'react';
+import {currentVersion, listVersionHistory, type VersionHistoryState} from './version-history';
+export interface VersionHistoryPanelProps<T> { state:VersionHistoryState<T>; onUndo?:()=>void; onRedo?:()=>void; onRestore?:(id:string)=>void; }
+export function VersionHistoryPanel<T>({state,onUndo,onRedo,onRestore}:VersionHistoryPanelProps<T>){const current=currentVersion(state);const history=listVersionHistory(state);return <section aria-label="Creator version history" style={{display:'grid',gap:10,color:'#f6f7fb',fontFamily:'Inter,system-ui,sans-serif'}}>
+  <header style={{display:'flex',justifyContent:'space-between',gap:8}}><div><strong>Version history</strong><div style={{fontSize:11,opacity:.6}}>Hiện tại: {current?.label}</div></div><div style={{display:'flex',gap:6}}><button type="button" onClick={onUndo}>Undo</button><button type="button" onClick={onRedo} disabled={!state.redoStack.length}>Redo</button></div></header>
+  <div style={{display:'grid',gap:7,maxHeight:360,overflow:'auto'}}>{history.map((item)=><article key={item.id} style={{padding:10,borderRadius:12,border:`1px solid ${item.id===state.currentId?'rgba(255,255,255,.28)':'rgba(255,255,255,.09)'}`,background:'rgba(255,255,255,.035)',display:'grid',gridTemplateColumns:'1fr auto',gap:8}}><div><div>{item.label}</div><small style={{opacity:.55}}>{item.reason} · {new Date(item.createdAt).toLocaleString()}</small></div><button type="button" disabled={item.id===state.currentId} onClick={()=>onRestore?.(item.id)}>Restore</button></article>)}</div>
+</section>}

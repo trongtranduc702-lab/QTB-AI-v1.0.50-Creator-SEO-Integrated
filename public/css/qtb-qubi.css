@@ -1,0 +1,49 @@
+/* Qubi v10.40 — free-roaming assistant; hidden state becomes the QTB.AI brand mark. */
+[data-qubi]{
+  --qubi-size:104px;
+  position:fixed;left:90vw;top:66vh;right:auto;bottom:auto;z-index:2147483000;
+  display:flex;flex-direction:column;align-items:center;width:var(--qubi-size);margin:0!important;
+  color:#c4b5fd;font:600 11px/1.35 system-ui,sans-serif;isolation:isolate;
+  transform:translate(-50%,-50%);transition:left .52s cubic-bezier(.22,.8,.22,1),top .52s cubic-bezier(.22,.8,.22,1),opacity .18s ease,transform .18s ease;
+  pointer-events:none;will-change:left,top;
+}
+[data-qubi] .qubi-body{pointer-events:auto;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 12px 24px rgba(0,0,0,.38))}
+[data-qubi] .qubi-body[hidden]{display:none!important}
+[data-qubi] .qubi-brand-fallback{display:none;appearance:none;border:0;background:transparent;padding:0;margin:0;pointer-events:none}
+[data-qubi] .qubi-character{display:block;position:relative;width:var(--qubi-size);height:var(--qubi-size);flex:none;appearance:none;border:0;border-radius:24px;padding:0;background:transparent;cursor:grab;touch-action:none;transform-origin:50% 80%;user-select:none;-webkit-user-select:none}
+[data-qubi] .qubi-character:active,[data-qubi].is-dragging .qubi-character{cursor:grabbing}
+[data-qubi] .qubi-layer{position:absolute;inset:0;z-index:1;background-size:300% 300%;background-repeat:no-repeat;pointer-events:none}
+/* v10.39 clean UI: no persistent labels or controls around Qubi. */
+[data-qubi] .qubi-caption,[data-qubi] .qubi-drag-handle,[data-qubi] .qubi-guide-launch,[data-qubi] .qubi-toggle{display:none!important}
+[data-qubi] button:focus-visible{outline:2px solid #c4b5fd;outline-offset:3px}
+[data-qubi].is-input-active{opacity:0!important;pointer-events:none!important}
+[data-qubi].is-dragging{transition:none!important;opacity:.97;z-index:10025}
+[data-qubi].is-dragging .qubi-character{transform:scale(.98)}
+[data-qubi].is-travelling .qubi-body{animation:qubi-travel-bob .44s ease-in-out infinite alternate}
+[data-qubi].is-guiding .qubi-character{filter:drop-shadow(0 0 10px rgba(168,85,247,.34))}
+/* When Qubi is hidden, keep QTB.AI visible instead of a cryptic edge chip. */
+[data-qubi].is-hidden{--qubi-size:72px;width:var(--qubi-size);height:var(--qubi-size);pointer-events:auto;opacity:.96}
+[data-qubi].is-hidden .qubi-toggle{display:none!important}
+[data-qubi].is-hidden .qubi-brand-fallback{display:grid!important;place-items:center;pointer-events:auto;width:var(--qubi-size);height:var(--qubi-size);padding:8px;border-radius:22px;border:1px solid rgba(199,184,255,.22);background:linear-gradient(145deg,rgba(13,13,24,.80),rgba(22,18,34,.68));box-shadow:0 12px 34px rgba(0,0,0,.34),0 0 26px rgba(124,58,237,.12);backdrop-filter:blur(12px);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+[data-qubi].is-hidden .qubi-brand-fallback:hover{transform:scale(1.04);border-color:rgba(199,184,255,.40);background:linear-gradient(145deg,rgba(18,18,31,.90),rgba(29,22,44,.80))}
+[data-qubi].is-hidden .qubi-brand-fallback img{pointer-events:none}
+[data-qubi].is-hidden.is-dragging .qubi-brand-fallback{cursor:grabbing;transform:scale(.96);transition:none}
+[data-qubi].is-hidden .qubi-brand-fallback:focus-visible{outline:2px solid #c4b5fd;outline-offset:4px}
+[data-qubi].is-hidden .qubi-brand-fallback img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+@keyframes qubi-travel-bob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-5px) rotate(1deg)}}
+body.qtb-qubi-global .restore-toast{right:auto!important;left:18px!important}
+@media(max-width:700px),(pointer:coarse){
+ [data-qubi]{--qubi-size:84px}
+ [data-qubi].is-hidden{--qubi-size:62px}
+ [data-qubi].is-hidden .qubi-brand-fallback{padding:7px;border-radius:19px}
+ body.qtb-qubi-global .restore-toast{left:12px!important;right:12px!important}
+}
+@media(max-height:560px){[data-qubi]{--qubi-size:72px}}
+@media(prefers-reduced-motion:reduce){[data-qubi],[data-qubi] .qubi-character,[data-qubi] .qubi-body{animation:none!important;transition:none!important}}
+
+/* When no free spot exists, collapse to the existing recovery chip. */
+[data-qubi].is-obstructed:not(.is-guiding) .qubi-body{visibility:visible;pointer-events:auto}
+[data-qubi].is-obstructed:not(.is-guiding) .qubi-toggle{display:none!important}
+[data-qubi].is-shelved:not(.is-guiding){--qubi-size:68px;opacity:.84}
+[data-qubi].is-shelved:not(.is-guiding) .qubi-body{filter:drop-shadow(0 8px 16px rgba(0,0,0,.3))}
+@media(max-width:700px){[data-qubi].is-shelved:not(.is-guiding){--qubi-size:58px;opacity:.78}}

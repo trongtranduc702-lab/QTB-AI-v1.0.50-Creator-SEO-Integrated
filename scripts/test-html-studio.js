@@ -1,0 +1,9 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
+const core=require('../public/js/qtb-html-studio-core');
+const scene={title:'Cảnh 1',copy:'Nội dung',duration:3};
+test('time budget is enforced on fractional scene lengths',()=>{assert.equal(core.validate({scenes:[{...scene,duration:2.5},{...scene,duration:3.5}]}).duration,6);assert.throws(()=>core.validate({scenes:Array.from({length:10},()=>({...scene,duration:18.1}))}),/3 phút/);assert.throws(()=>core.validate({scenes:[{...scene,duration:NaN}]}),/giây/)});
+test('structured projects reject external and executable image URLs',()=>{for(const image of ['https://localhost/private','javascript:alert(1)','data:image/svg+xml;base64,PHN2Zz4='])assert.throws(()=>core.validate({scenes:[{...scene,image}]}),/Ảnh/)});
+test('user text cannot escape generated HTML or run script',()=>{const html=core.html({scenes:[{...scene,title:'</script><script>alert(1)</script>',copy:'<img src=x onerror=alert(1)>'}]});assert.ok(html.includes('&lt;script&gt;'));assert.equal((html.match(/<script>/g)||[]).length,1);const script=html.match(/<script>([\s\S]*)<\/script>/)[1];assert.doesNotThrow(()=>new vm.Script(script))});
+test('frame dimensions are even and chosen independently from user dimensions',()=>{for(const ratio of ['9:16','16:9','1:1'])assert.ok(core.dimensions(ratio).every(n=>n%2===0));assert.equal(core.validate({ratio:'10000:1',scenes:[scene]}).ratio,'9:16')});
+test('2 and 3 minute presets retime all scenes to an exact total',()=>{const project={scenes:[scene,{...scene,duration:7.8},{...scene,duration:2.4}]};for(const length of [120,180]){const output=core.retime(project,length);assert.equal(output.duration,length);assert.equal(output.scenes.length,3);assert.ok(output.scenes[1].duration>output.scenes[0].duration);}assert.equal(core.retime({scenes:[scene]},180).scenes[0].duration,180);});

@@ -1,0 +1,76 @@
+name: qtb-ai
+services:
+  web:
+    build: .
+    image: qtb-ai:1.0.50
+    restart: unless-stopped
+    env_file: [.env]
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      QTB_NODE_ROLE: all
+      DATA_DIR: /app/data
+      DATA_BACKEND: ${DATA_BACKEND:-json}
+      CACHE_BACKEND: ${CACHE_BACKEND:-memory}
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      FFPROBE_PATH: /usr/bin/ffprobe
+      YTDLP_PATH: /usr/local/bin/yt-dlp
+    ports:
+      - "127.0.0.1:${QTB_HTTP_PORT:-3000}:3000"
+    volumes:
+      - qtb-data:/app/data
+      - qtb-outputs:/app/outputs
+      - qtb-creator-media:/app/template-engine/media
+      - qtb-creator-videos:/app/template-engine/videos
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 60s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  creator-worker:
+    image: qtb-ai:1.0.50
+    build: .
+    restart: unless-stopped
+    env_file: [.env]
+    working_dir: /app/template-engine
+    command: ["node","scripts/render-worker.mjs"]
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /app/data
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      FFPROBE_PATH: /usr/bin/ffprobe
+      REMOTION_BROWSER_EXECUTABLE: /usr/bin/chromium
+      QTB_WORKER_ID: docker-creator-worker
+      QTB_RENDER_DB_FILE: /app/template-engine/videos/.qtb-render.db
+      QTB_RENDER_OUTPUT_DIR: /app/template-engine/videos/render/output
+    volumes:
+      - qtb-data:/app/data
+      - qtb-creator-media:/app/template-engine/media
+      - qtb-creator-videos:/app/template-engine/videos
+      - qtb-outputs:/app/outputs
+    stop_grace_period: 120s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    shm_size: "1gb"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+volumes:
+  qtb-data:
+  qtb-outputs:
+  qtb-creator-media:
+  qtb-creator-videos:

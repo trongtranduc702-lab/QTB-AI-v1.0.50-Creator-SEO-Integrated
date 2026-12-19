@@ -1,0 +1,1070 @@
+{
+  "sources": {
+    "xilo": {
+      "name": "Xilo Opus Video",
+      "url": "https://github.com/Kianzzz/xilo-opus-video",
+      "commit": "f2cd828e2692e7186186408ee01a936707c2c38d",
+      "license": "MIT"
+    },
+    "lemo": {
+      "name": "Lemo Opuscar",
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+      "license": "MIT code / licensed style material"
+    },
+    "mg": {
+      "name": "MG Styles 15",
+      "url": "https://github.com/Vincentwei1021/mg-styles-15",
+      "commit": "46fd009ff0988be7ab1d9a64dfe14e501c6c2521",
+      "license": "MIT"
+    },
+    "dashi": {
+      "name": "Dashi AnimationStyle",
+      "url": "https://github.com/chuspeeism/dashi-animationstyle",
+      "commit": "aa620f3b859aa5d191b783b2eb0fb59263731c76",
+      "license": "MIT"
+    },
+    "huashu": {
+      "name": "Huashu Art Motion",
+      "url": "https://github.com/alchaincyf/huashu-art-motion",
+      "commit": "a97c45018d46e950d56d61981138e08f4e092909",
+      "license": "MIT"
+    },
+    "wtt": {
+      "name": "WTT Code Video Studio",
+      "url": "https://github.com/WaterDJiang/Wattter_openSkills",
+      "commit": "35e56e4210c6cfb2262ce3bfa75983985ced6ca1",
+      "license": "CC BY-NC-SA 4.0 upstream / authorized by project owner"
+    },
+    "shotcraft": {
+      "name": "Video Shotcraft",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft",
+      "commit": "59f3e9b9e936ff2bce0e18446226d770a3f2f61f",
+      "license": "Apache-2.0"
+    },
+    "anything": {
+      "name": "Anything2Video",
+      "url": "https://github.com/solplum/anything2video",
+      "commit": "d5905f12bc5bbee60b919ebe3b0f6a46c980c3bd",
+      "license": "MIT"
+    },
+    "visual-arts": {
+      "name": "Nghệ thuật thị giác QTB",
+      "referenceUrl": "https://tramai.net/templates/nghe-thuat-thi-giac",
+      "license": "QTB.AI original implementation"
+    }
+  },
+  "templates": [
+    {
+      "id": "skill/xilo-pixel-cassette",
+      "source": "xilo",
+      "reference": "README: plan-b-pixel-crt",
+      "name": "Băng game CRT",
+      "effect": "pixel",
+      "layout": "split",
+      "colors": [
+        "#051c26",
+        "#9ef87a",
+        "#46dce2"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/xilo-ink-title",
+      "source": "xilo",
+      "reference": "skills: drawing and motion",
+      "name": "Tiêu đề loang mực",
+      "effect": "ink",
+      "layout": "center",
+      "colors": [
+        "#efe8d6",
+        "#182435",
+        "#df6e49"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/xilo-glass-interface",
+      "source": "xilo",
+      "reference": "README: plan-a-ui",
+      "name": "Giao diện kính nhiều lớp",
+      "effect": "glass",
+      "layout": "split",
+      "colors": [
+        "#141735",
+        "#97e7ff",
+        "#a37aff"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/xilo-type-timeline",
+      "source": "xilo",
+      "reference": "skills: storyboard and typography",
+      "name": "Dòng thời gian chữ động",
+      "effect": "type",
+      "layout": "journal",
+      "colors": [
+        "#171628",
+        "#f4ab66",
+        "#8ce2c3"
+      ],
+      "images": "none"
+    },
+    {
+      "id": "skill/lemo-newsreel",
+      "source": "lemo",
+      "reference": "newsreel",
+      "name": "Phim thời sự cổ điển",
+      "effect": "film",
+      "layout": "journal",
+      "colors": [
+        "#211d1a",
+        "#edc386",
+        "#e17c4c"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-watercolor",
+      "source": "lemo",
+      "reference": "watercolor",
+      "name": "Tranh màu nước",
+      "effect": "ink",
+      "layout": "center",
+      "colors": [
+        "#f7eddd",
+        "#466f68",
+        "#c66868"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-chalkboard",
+      "source": "lemo",
+      "reference": "chalkboard",
+      "name": "Bảng phấn minh họa",
+      "effect": "trace",
+      "layout": "split",
+      "colors": [
+        "#142b27",
+        "#cfe7ba",
+        "#f3ce79"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-paper-lantern",
+      "source": "lemo",
+      "reference": "paper-lantern",
+      "name": "Hộp đèn cắt giấy",
+      "effect": "paper",
+      "layout": "center",
+      "colors": [
+        "#321b36",
+        "#ffbc6d",
+        "#cf5074"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-risograph",
+      "source": "lemo",
+      "reference": "risograph",
+      "name": "In lưới Risograph",
+      "effect": "print",
+      "layout": "journal",
+      "colors": [
+        "#fff0d7",
+        "#344282",
+        "#ef6448"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-blueprint",
+      "source": "lemo",
+      "reference": "blueprint",
+      "name": "Bản vẽ kỹ thuật",
+      "effect": "trace",
+      "layout": "split",
+      "colors": [
+        "#123f70",
+        "#9fe6f9",
+        "#f8d081"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-glass-product",
+      "source": "lemo",
+      "reference": "glass-product",
+      "name": "Sản phẩm trong khung kính",
+      "effect": "glass",
+      "layout": "product",
+      "colors": [
+        "#0f1424",
+        "#9cd7ff",
+        "#ffc281"
+      ],
+      "images": "required",
+      "scene3d": "glass-product"
+    },
+    {
+      "id": "skill/lemo-archive-lighttable",
+      "source": "lemo",
+      "reference": "archive-lighttable",
+      "name": "Bàn soi tư liệu",
+      "effect": "film",
+      "layout": "journal",
+      "colors": [
+        "#1d2520",
+        "#d5d4a1",
+        "#ec9f65"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-paper-pop-up",
+      "source": "lemo",
+      "reference": "paper-popup",
+      "name": "Sách giấy bật mở",
+      "effect": "paper",
+      "layout": "split",
+      "colors": [
+        "#573850",
+        "#fdda9c",
+        "#ff8697"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-neon-tubes",
+      "source": "lemo",
+      "reference": "neon-tubes",
+      "name": "Ống đèn neon",
+      "effect": "neon",
+      "layout": "center",
+      "colors": [
+        "#161028",
+        "#ff58b9",
+        "#74ecff"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/lemo-dataviz",
+      "source": "lemo",
+      "reference": "dataviz",
+      "name": "Đồ họa kể chuyện dữ liệu",
+      "effect": "diagram",
+      "layout": "journal",
+      "colors": [
+        "#182c32",
+        "#ccedaa",
+        "#f4a464"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-01-flat-vector",
+      "source": "mg",
+      "reference": "01-flat-vector",
+      "name": "Đồ họa vector phẳng",
+      "effect": "shape",
+      "layout": "split",
+      "colors": [
+        "#f8efdb",
+        "#d54739",
+        "#217d79"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-02-line-art",
+      "source": "mg",
+      "reference": "02-line-art",
+      "name": "Minh họa nét liền",
+      "effect": "trace",
+      "layout": "center",
+      "colors": [
+        "#f3e5d0",
+        "#272d33",
+        "#b83d51"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-03-isometric",
+      "source": "mg",
+      "reference": "03-isometric",
+      "name": "Khối đẳng phối",
+      "effect": "iso",
+      "layout": "split",
+      "colors": [
+        "#243348",
+        "#9ad1fc",
+        "#ffc994"
+      ],
+      "images": "optional",
+      "scene3d": "blocks"
+    },
+    {
+      "id": "skill/mg-04-3d-render",
+      "source": "mg",
+      "reference": "04-3d-render",
+      "name": "Poster 3D ánh kim",
+      "effect": "glass",
+      "layout": "center",
+      "colors": [
+        "#171523",
+        "#c0adfc",
+        "#f39989"
+      ],
+      "images": "optional",
+      "scene3d": "sculpture"
+    },
+    {
+      "id": "skill/mg-05-cel-boil",
+      "source": "mg",
+      "reference": "05-cel-boil",
+      "name": "Hoạt họa nét rung",
+      "effect": "ink",
+      "layout": "split",
+      "colors": [
+        "#f4e7d3",
+        "#4a4371",
+        "#ce6556"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-06-collage",
+      "source": "mg",
+      "reference": "06-collage",
+      "name": "Collage nhiều lớp",
+      "effect": "paper",
+      "layout": "journal",
+      "colors": [
+        "#f4dbc1",
+        "#263b45",
+        "#d54f60"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-07-liquid",
+      "source": "mg",
+      "reference": "07-liquid",
+      "name": "Màu chảy",
+      "effect": "liquid",
+      "layout": "center",
+      "colors": [
+        "#152736",
+        "#42dcc2",
+        "#fa8793"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-08-morph",
+      "source": "mg",
+      "reference": "08-morph",
+      "name": "Biến hình hình học",
+      "effect": "shape",
+      "layout": "center",
+      "colors": [
+        "#301a40",
+        "#e9a8fc",
+        "#ffce86"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-09-bauhaus",
+      "source": "mg",
+      "reference": "09-bauhaus",
+      "name": "Hình khối Bauhaus",
+      "effect": "shape",
+      "layout": "split",
+      "colors": [
+        "#f4e8cf",
+        "#c63b32",
+        "#174d88"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-10-synthwave",
+      "source": "mg",
+      "reference": "10-synthwave",
+      "name": "Chân trời Synthwave",
+      "effect": "neon",
+      "layout": "center",
+      "colors": [
+        "#190a35",
+        "#ff7ac4",
+        "#75e7fa"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-12-aurora-glass",
+      "source": "mg",
+      "reference": "12-aurora-glass",
+      "name": "Kính cực quang",
+      "effect": "glass",
+      "layout": "split",
+      "colors": [
+        "#182142",
+        "#86ebc4",
+        "#ad88fc"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-18-hanazi",
+      "source": "mg",
+      "reference": "18-hanazi",
+      "name": "Nét mực Đông Á",
+      "effect": "ink",
+      "layout": "journal",
+      "colors": [
+        "#f5e6c9",
+        "#292c22",
+        "#b55238"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-19-paperclip",
+      "source": "mg",
+      "reference": "19-paperclip",
+      "name": "Giấy thủ công chuyển động",
+      "effect": "paper",
+      "layout": "split",
+      "colors": [
+        "#ebd6a8",
+        "#6c583f",
+        "#b54839"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-20-pixel",
+      "source": "mg",
+      "reference": "20-pixel",
+      "name": "Pixel 16-bit",
+      "effect": "pixel",
+      "layout": "split",
+      "colors": [
+        "#251e48",
+        "#f3d782",
+        "#a6edbc"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/mg-22-hud",
+      "source": "mg",
+      "reference": "22-hud",
+      "name": "Bảng điều khiển HUD",
+      "effect": "neon",
+      "layout": "journal",
+      "colors": [
+        "#0e2027",
+        "#6ce5e4",
+        "#eaba6d"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-cartoon-3d",
+      "source": "dashi",
+      "reference": "styles/立体卡通",
+      "name": "Hoạt hình nổi",
+      "effect": "iso",
+      "layout": "split",
+      "colors": [
+        "#25242a",
+        "#76deba",
+        "#f9a766"
+      ],
+      "images": "optional",
+      "scene3d": "cartoon"
+    },
+    {
+      "id": "skill/dashi-dark-tech",
+      "source": "dashi",
+      "reference": "styles/黑底科技",
+      "name": "Công nghệ nền tối",
+      "effect": "neon",
+      "layout": "journal",
+      "colors": [
+        "#161616",
+        "#f2c78c",
+        "#9cb4da"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-surreal-collage",
+      "source": "dashi",
+      "reference": "styles/超现实拼贴",
+      "name": "Poster cắt ghép siêu thực",
+      "effect": "paper",
+      "layout": "center",
+      "colors": [
+        "#ded7c6",
+        "#2b2c33",
+        "#d8462d"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-retro-papercut",
+      "source": "dashi",
+      "reference": "styles/复古剪纸",
+      "name": "Cắt giấy cổ điển",
+      "effect": "paper",
+      "layout": "split",
+      "colors": [
+        "#efdbc3",
+        "#464e3b",
+        "#bd5b3c"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-retro-newspaper",
+      "source": "dashi",
+      "reference": "styles/复古报刊",
+      "name": "Tòa soạn báo in",
+      "effect": "print",
+      "layout": "journal",
+      "colors": [
+        "#f2e8ce",
+        "#293652",
+        "#d47546"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-flat-flow",
+      "source": "dashi",
+      "reference": "styles/扁平流程图",
+      "name": "Sơ đồ từng bước",
+      "effect": "diagram",
+      "layout": "split",
+      "colors": [
+        "#f8ebd3",
+        "#9a531a",
+        "#33486c"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-sketchnote",
+      "source": "dashi",
+      "reference": "styles/手绘笔记",
+      "name": "Sổ ghi chú viết tay",
+      "effect": "trace",
+      "layout": "journal",
+      "colors": [
+        "#fff4de",
+        "#243856",
+        "#c35429"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/dashi-neon-cyber",
+      "source": "dashi",
+      "reference": "styles/霓虹赛博",
+      "name": "Biển hiệu Cyberpunk",
+      "effect": "neon",
+      "layout": "center",
+      "colors": [
+        "#101127",
+        "#f691ee",
+        "#5bf2ed"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/huashu-cave-painting",
+      "source": "huashu",
+      "reference": "cave-painting",
+      "name": "Tranh hang động",
+      "effect": "print",
+      "layout": "center",
+      "colors": [
+        "#482e1f",
+        "#eac187",
+        "#d47353"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/huashu-egyptian-mural",
+      "source": "huashu",
+      "reference": "egyptian-mural",
+      "name": "Bích họa Ai Cập",
+      "effect": "shape",
+      "layout": "journal",
+      "colors": [
+        "#ecdbad",
+        "#235875",
+        "#ad412d"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/huashu-impressionist",
+      "source": "huashu",
+      "reference": "impressionist",
+      "name": "Vệt cọ ấn tượng",
+      "effect": "ink",
+      "layout": "center",
+      "colors": [
+        "#e7eaca",
+        "#3d7357",
+        "#c35f80"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/huashu-gilded-mosaic",
+      "source": "huashu",
+      "reference": "gilded-mosaic",
+      "name": "Khảm ánh vàng",
+      "effect": "pixel",
+      "layout": "center",
+      "colors": [
+        "#36272b",
+        "#f9ce73",
+        "#79af84"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/huashu-kinetic-type",
+      "source": "huashu",
+      "reference": "kinetic-type",
+      "name": "Chữ bám nhịp kể",
+      "effect": "type",
+      "layout": "center",
+      "colors": [
+        "#232038",
+        "#fcaed3",
+        "#cce879"
+      ],
+      "images": "none"
+    },
+    {
+      "id": "skill/huashu-whiteboard",
+      "source": "huashu",
+      "reference": "whiteboard",
+      "name": "Bảng trắng giải thích",
+      "effect": "trace",
+      "layout": "split",
+      "colors": [
+        "#fbf3df",
+        "#234662",
+        "#c75438"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/wtt-sand",
+      "source": "wtt",
+      "reference": "sand",
+      "name": "Hạt cát tạo hình",
+      "effect": "ink",
+      "layout": "center",
+      "colors": [
+        "#3e291c",
+        "#f6cb88",
+        "#d8764e"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/wtt-particles",
+      "source": "wtt",
+      "reference": "particles",
+      "name": "Tụ hạt ánh sáng",
+      "effect": "pixel",
+      "layout": "center",
+      "colors": [
+        "#1b1537",
+        "#f7a8ff",
+        "#66ecde"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/wtt-flat-motion",
+      "source": "wtt",
+      "reference": "flat-motion",
+      "name": "Hình khối giải thích",
+      "effect": "diagram",
+      "layout": "split",
+      "colors": [
+        "#f4ead5",
+        "#3c5660",
+        "#d66d3c"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/wtt-paper-and-ink",
+      "source": "wtt",
+      "reference": "paper-and-ink",
+      "name": "Giấy và nét bút",
+      "effect": "trace",
+      "layout": "journal",
+      "colors": [
+        "#eee1c4",
+        "#382c29",
+        "#a34332"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/wtt-retro-print",
+      "source": "wtt",
+      "reference": "retro-print",
+      "name": "Ấn phẩm lưới chấm",
+      "effect": "print",
+      "layout": "journal",
+      "colors": [
+        "#e8d2ad",
+        "#442d57",
+        "#cc5144"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/wtt-story-collage",
+      "source": "wtt",
+      "reference": "story-collage",
+      "name": "Câu chuyện cắt ghép",
+      "effect": "paper",
+      "layout": "split",
+      "colors": [
+        "#352727",
+        "#f5b991",
+        "#a9c782"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/shotcraft-product-card-progressive-assemble",
+      "source": "shotcraft",
+      "reference": "product-card-progressive-assemble",
+      "name": "Lắp ráp thẻ sản phẩm",
+      "effect": "assemble",
+      "layout": "product",
+      "colors": [
+        "#101b2d",
+        "#a9daff",
+        "#82f6d0"
+      ],
+      "images": "required"
+    },
+    {
+      "id": "skill/shotcraft-card-flip-reveal",
+      "source": "shotcraft",
+      "reference": "card-flip-reveal",
+      "name": "Lật thẻ giới thiệu",
+      "effect": "flip",
+      "layout": "product",
+      "colors": [
+        "#23213c",
+        "#f4b5ff",
+        "#ffe2a5"
+      ],
+      "images": "required"
+    },
+    {
+      "id": "skill/shotcraft-before-after-slider-scrub",
+      "source": "shotcraft",
+      "reference": "before-after-slider-scrub",
+      "name": "Khung trượt khám phá ảnh",
+      "effect": "wipe",
+      "layout": "product",
+      "colors": [
+        "#192b2b",
+        "#b6f6cb",
+        "#ffc484"
+      ],
+      "images": "required"
+    },
+    {
+      "id": "skill/shotcraft-orbit-ring-title-open",
+      "source": "shotcraft",
+      "reference": "orbit-ring-title-open",
+      "name": "Vòng sáng quanh sản phẩm",
+      "effect": "orbit",
+      "layout": "product",
+      "colors": [
+        "#1c1331",
+        "#f4a9ff",
+        "#86f4f3"
+      ],
+      "images": "required",
+      "scene3d": "orbit-product"
+    },
+    {
+      "id": "skill/shotcraft-depth-layer-moves",
+      "source": "shotcraft",
+      "reference": "depth-layer-moves",
+      "name": "Sản phẩm nhiều lớp chiều sâu",
+      "effect": "depth",
+      "layout": "product",
+      "colors": [
+        "#252441",
+        "#b6b3ff",
+        "#fccd99"
+      ],
+      "images": "required"
+    },
+    {
+      "id": "skill/shotcraft-crash-zoom-punch",
+      "source": "shotcraft",
+      "reference": "crash-zoom-punch",
+      "name": "Tiến nhanh vào sản phẩm",
+      "effect": "zoom",
+      "layout": "product",
+      "colors": [
+        "#331b2c",
+        "#ffb598",
+        "#fdfa98"
+      ],
+      "images": "required"
+    },
+    {
+      "id": "skill/shotcraft-marker-underline-title",
+      "source": "shotcraft",
+      "reference": "marker-underline-title",
+      "name": "Gạch chân tiêu đề động",
+      "effect": "trace",
+      "layout": "split",
+      "colors": [
+        "#f6edd8",
+        "#172b42",
+        "#ce6341"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/shotcraft-document-typewriter-reveal",
+      "source": "shotcraft",
+      "reference": "document-typewriter-reveal",
+      "name": "Chữ máy đánh từng dòng",
+      "effect": "type",
+      "layout": "journal",
+      "colors": [
+        "#1b2632",
+        "#c8edbb",
+        "#efb081"
+      ],
+      "images": "none"
+    },
+    {
+      "id": "skill/shotcraft-paper-title-card",
+      "source": "shotcraft",
+      "reference": "paper-title-card",
+      "name": "Thẻ tiêu đề giấy",
+      "effect": "paper",
+      "layout": "journal",
+      "colors": [
+        "#f1e1cd",
+        "#51333d",
+        "#b75045"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/anything-deep-space",
+      "source": "anything",
+      "reference": "deep-space",
+      "name": "Giới thiệu sản phẩm vũ trụ",
+      "effect": "orbit",
+      "layout": "product",
+      "colors": [
+        "#101731",
+        "#8ce8ff",
+        "#ac9af8"
+      ],
+      "images": "required",
+      "scene3d": "space-product"
+    },
+    {
+      "id": "skill/anything-mg-purple",
+      "source": "anything",
+      "reference": "mg-purple",
+      "name": "Khoa học tím",
+      "effect": "diagram",
+      "layout": "split",
+      "colors": [
+        "#37224c",
+        "#ecb8ff",
+        "#f8d077"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/anything-isometric-city",
+      "source": "anything",
+      "reference": "isometric-city",
+      "name": "Thành phố thu nhỏ",
+      "effect": "iso",
+      "layout": "center",
+      "colors": [
+        "#173e45",
+        "#9de1d3",
+        "#ffc289"
+      ],
+      "images": "optional",
+      "scene3d": "city"
+    },
+    {
+      "id": "skill/anything-clay-town",
+      "source": "anything",
+      "reference": "clay-town",
+      "name": "Thị trấn đất nặn",
+      "effect": "liquid",
+      "layout": "split",
+      "colors": [
+        "#faead2",
+        "#995240",
+        "#538575"
+      ],
+      "images": "optional",
+      "scene3d": "clay-town"
+    },
+    {
+      "id": "skill/anything-light-dabs",
+      "source": "anything",
+      "reference": "light-dabs",
+      "name": "Đốm sáng ấn tượng",
+      "effect": "ink",
+      "layout": "split",
+      "colors": [
+        "#e4e9d5",
+        "#526f61",
+        "#a95e6e"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/anything-lily-pond",
+      "source": "anything",
+      "reference": "lily-pond",
+      "name": "Sắc nước ao sen",
+      "effect": "liquid",
+      "layout": "center",
+      "colors": [
+        "#243941",
+        "#a2dac1",
+        "#f8adb9"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/anything-archival-doc",
+      "source": "anything",
+      "reference": "archive-narrative",
+      "name": "Phim tư liệu lưu trữ",
+      "effect": "film",
+      "layout": "journal",
+      "colors": [
+        "#252b24",
+        "#ebe2ae",
+        "#e6ab7d"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/anything-card-conflict",
+      "source": "anything",
+      "reference": "card-conflict",
+      "name": "Hai vế tranh luận",
+      "effect": "split",
+      "layout": "split",
+      "colors": [
+        "#26293c",
+        "#f9ac89",
+        "#a6e1fa"
+      ],
+      "images": "optional"
+    },
+    {
+      "id": "skill/visual-arts-paper-cut",
+      "source": "visual-arts",
+      "name": "Giấy xé kể chuyện",
+      "reference": "Paper Cut Story",
+      "effect": "paper",
+      "layout": "center",
+      "colors": [
+        "#eee0c2",
+        "#292d31",
+        "#b96d4f"
+      ],
+      "images": "optional",
+      "visualArts": "paper-collage",
+      "motionFrames": null
+    },
+    {
+      "id": "skill/visual-arts-morph-story",
+      "source": "visual-arts",
+      "name": "Hành trình biến hình",
+      "reference": "Morph Story",
+      "effect": "ink",
+      "layout": "center",
+      "colors": [
+        "#eae3c9",
+        "#748b69",
+        "#b65e52"
+      ],
+      "images": "optional",
+      "visualArts": "morph-story",
+      "motionFrames": null
+    },
+    {
+      "id": "skill/visual-arts-morph-flow",
+      "source": "visual-arts",
+      "name": "Dòng biến hình",
+      "reference": "Morph Flow",
+      "effect": "liquid",
+      "layout": "center",
+      "colors": [
+        "#10282f",
+        "#62b9c0",
+        "#2b6574"
+      ],
+      "images": "optional",
+      "visualArts": "morph-flow",
+      "motionFrames": null
+    },
+    {
+      "id": "skill/visual-arts-paper-diorama",
+      "source": "visual-arts",
+      "name": "Sa bàn giấy",
+      "reference": "Paper Diorama",
+      "effect": "paper",
+      "layout": "center",
+      "colors": [
+        "#e6bc8c",
+        "#468977",
+        "#f3d196"
+      ],
+      "images": "optional",
+      "visualArts": "paper-diorama",
+      "motionFrames": null,
+      "scene3d": "paper-diorama"
+    }
+  ]
+}

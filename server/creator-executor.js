@@ -1,0 +1,10 @@
+'use strict';
+// Dedicated render node: never load the public web server, JSON DB, Coin or backup timers.
+const express=require('express'),path=require('path');
+const token=String(process.env.QTB_CREATOR_WORKER_TOKEN||'');if(token.length<32)throw Error('QTB_CREATOR_WORKER_TOKEN cần ít nhất 32 ký tự.');if(!process.env.DATA_DIR||!path.isAbsolute(process.env.DATA_DIR))throw Error('Cần DATA_DIR tuyệt đối cùng đường dẫn với core.');
+const app=express(),executor=require('./services/creator-executor').createExecutor({root:process.env.DATA_DIR,concurrency:Math.max(1,Math.min(4,Number(process.env.QTB_CREATOR_EXECUTOR_CONCURRENCY)||1))});app.disable('x-powered-by');app.use(express.json({limit:'16kb'}));
+app.use((req,res,next)=>{res.setHeader('Cache-Control','no-store');if(!require('./services/security').tokenMatches(String(req.headers['x-qtb-creator-token']||''),token))return res.status(401).json({success:false,error:'Unauthorized'});next()});
+const prefix='/internal/creator-executor/v1';app.get(prefix+'/health',(req,res)=>res.json({success:true,version:require('../package.json').version,role:'creator-executor',...executor.summary()}));
+app.post(prefix+'/probe',(req,res)=>{try{const result=require('./services/shared-storage-probe').verifyProbe(req.body?.relativePath,req.body?.sha256);res.status(result.ok?200:409).json({success:result.ok,...result})}catch(_){res.status(400).json({success:false,error:'Probe không hợp lệ.'})}});
+for(const [route,method]of [['start','start'],['cancel','cancel']])app.post(prefix+'/jobs/:id/'+route,async(req,res)=>{try{const result=await executor[method](req.params.id,String(req.body?.executionId||''));res.json({success:true,...result})}catch(e){res.status(409).json({success:false,error:e.message})}});
+const server=app.listen(Number(process.env.PORT||3010),process.env.HOST||'127.0.0.1',()=>process.stdout.write('Creator executor ready\n'));let shutting=false;async function stop(){if(shutting)return;shutting=true;server.close();await executor.close();process.exit(0)}process.once('SIGTERM',stop);process.once('SIGINT',stop);

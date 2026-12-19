@@ -1,0 +1,108 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Creator Studio — QTB.AI</title><link rel="icon" href="/images/qtb-logo.svg"><link rel="stylesheet" href="/css/qtb-brand.css"><link rel="stylesheet" href="/css/qtb-brand-nav-clean-v110.css"><link rel="stylesheet" href="/css/qtb-final-polish-v106.css"><link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.49"><link rel="stylesheet" href="/css/creator-wizard.css?v=creator-character-2"><script src="/js/qtb-security-client.js"></script><script src="/js/qtb-eleven-voices-v142.js?v=eleven-catalog-1"></script><script src="/js/qtb-job-watch.js"></script><script defer src="/js/creator-wizard.js?v=creator-character-2"></script><script defer src="/js/qtb-final-polish-v106.js"></script><script defer src="/js/qtb-brand-nav-clean-v110.js"></script></head>
+<body data-qtb-page="creator"><header class="top"><a href="/" aria-label="QTB.AI - Trang chủ"><img src="/images/qtb-logo.svg" alt="QTB.AI"></a><nav aria-label="Điều hướng"><a href="/">Trang chủ</a><a href="/tts.html">Giọng đọc AI</a><a href="/history.html">Công việc</a></nav></header>
+<main class="wrap"><div class="intro"><p class="eyebrow">QTB.AI · CREATOR STUDIO</p><h1>Tạo video từ ý tưởng</h1><p>Từ kịch bản đến video, từng bước một.</p></div>
+<ol class="steps" aria-label="Các bước tạo video"><li><button type="button" data-step="1">1 <span>Nội dung</span></button></li><li><button type="button" data-step="2">2 <span>Template</span></button></li><li><button type="button" data-step="3">3 <span>Storyboard</span></button></li><li><button type="button" data-step="4">4 <span>Xuất video</span></button></li></ol>
+<div class="layout"><section class="content">
+<div id="creatorModes"><p class="kicker">BƯỚC 1 / 4</p><h2>Chọn kiểu video</h2>
+<div id="creatorGuest" class="notice creator-guest" hidden>
+  <div><strong>Xem thử miễn phí</strong><p>Xem mẫu và thử chỉnh kịch bản. Đăng nhập Google để lưu dự án, dùng AI và xuất video.</p></div>
+  <a class="subtle" href="/auth/google">Đăng nhập Google</a>
+</div>
+<div class="creator-mode-picker"  role="group" aria-label="Kiểu video">
+  <button type="button" class="creator-mode" data-creator-mode="character-25d" aria-pressed="false"><strong>Hoạt hình 2.5D</strong><small>Nhân vật 2D, bối cảnh và camera 3D</small></button>
+  <button type="button" class="creator-mode" data-creator-mode="tramai" aria-pressed="false"><strong>Mẫu QTB.AI · Từ ảnh</strong><small>Dựng video từ ảnh và kịch bản</small></button>
+  <button type="button" class="creator-mode" data-creator-mode="claude-skills" aria-pressed="false"><strong>Bộ phong cách QTB.AI</strong><small>Chuyển động, giải thích và kể chuyện</small></button>
+</div></div>
+<details class="creator-samples" id="creatorSamples" open>
+  <summary>Video mẫu</summary>
+  <div class="creator-samples-content">
+    <ul class="creator-sample-list" aria-label="Chọn video mẫu">
+      <li><button type="button" class="creator-sample-choice" aria-pressed="false" aria-controls="creatorSamplePlayer"
+          data-sample="/videos/creator-samples/mot-hat-giong-qua-bon-mua.mp4" data-format="portrait">
+        <span class="creator-sample-thumb" aria-hidden="true"><img src="/videos/creator-samples/mot-hat-giong-qua-bon-mua.jpg" alt="" width="480" height="270" loading="lazy"></span>
+        <span class="creator-sample-title"><strong>Một hạt giống qua bốn mùa</strong><small>2 phút</small></span>
+      </button></li>
+      <li><button type="button" class="creator-sample-choice" aria-pressed="false" aria-controls="creatorSamplePlayer"
+          data-sample="/videos/creator-samples/ngon-hai-dang-tren-trang-muc.mp4">
+        <span class="creator-sample-thumb" aria-hidden="true"><img src="/videos/creator-samples/ngon-hai-dang-tren-trang-muc.jpg" alt="" width="480" height="270" loading="lazy"></span>
+        <span class="creator-sample-title"><strong>Ngọn hải đăng trên trang mực</strong><small>30 giây</small></span>
+      </button></li>
+      <li><button type="button" class="creator-sample-choice" aria-pressed="false" aria-controls="creatorSamplePlayer"
+          data-sample="/videos/creator-samples/3-meo-tiet-kiem-dien.mp4">
+        <span class="creator-sample-thumb" aria-hidden="true"><img src="/videos/creator-samples/3-meo-tiet-kiem-dien.jpg" alt="" width="480" height="270" loading="lazy"></span>
+        <span class="creator-sample-title"><strong>3 mẹo tiết kiệm điện</strong><small>15 giây</small></span>
+      </button></li>
+      <li><button type="button" class="creator-sample-choice" aria-pressed="false" aria-controls="creatorSamplePlayer"
+          data-sample="/videos/creator-25d/kim-xuyen-ho-den.mp4?v=kim-default-2" data-format="portrait">
+        <span class="creator-sample-thumb" aria-hidden="true"><img src="/videos/creator-25d/kim-xuyen-ho-den.jpg?v=kim-default-2" alt="" width="540" height="960" loading="lazy"></span>
+        <span class="creator-sample-title"><strong>Kim xuyên hố đen</strong><small>Hoạt hình 2.5D · 20 giây</small></span>
+      </button></li>
+    </ul>
+    <video class="creator-sample-player" id="creatorSamplePlayer" controls playsinline preload="none" aria-label="Video mẫu" hidden></video>
+    <p class="muted creator-sample-status" id="creatorSampleStatus" role="status"></p>
+  </div>
+</details>
+<section data-panel="1"><h2>Nội dung video</h2><label for="script">Kịch bản hoặc chủ đề</label><textarea id="script" maxlength="50000" placeholder="Ví dụ: Giới thiệu câu chuyện thương hiệu của tôi..."></textarea><div class="inline"><span id="characters" class="muted">0 / 50.000 ký tự</span></div><div class="fields"><div><label for="duration">Thời lượng</label><select id="duration"><option value="15">15 giây</option><option value="30" selected>30 giây</option><option value="60">60 giây</option><option value="120">2 phút</option><option value="180">3 phút</option></select></div><div><label for="orientation">Khổ video</label><select id="orientation"><option value="9:16">9:16 · Video dọc</option><option value="16:9">16:9 · Video ngang</option></select></div><div><label for="language">Ngôn ngữ</label><select id="language"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh">中文</option></select></div></div><div class="voice-row"><div><label for="voiceFilter">Lọc giọng theo ngôn ngữ</label><select id="voiceFilter"><option value="">Tất cả</option><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh">中文</option><option value="common">Chung</option></select></div><div><label for="voice">Giọng ElevenLabs</label><select id="voice"></select></div></div><button class="subtle" type="button" id="voicePreview">Nghe thử</button><audio id="voiceSample" controls hidden></audio><p id="voiceStatus" class="muted" role="status"></p><div class="actions"><button type="button" class="primary" id="toTemplates">Tiếp tục</button></div></section>
+<section data-panel="2" hidden><p class="kicker">BƯỚC 2 / 4</p><h2>Chọn mẫu video</h2><p class="muted">Chọn mẫu trong bộ bạn đã chọn. Bạn có thể đổi bộ mẫu ở đây.</p>
+<div class="creator-template-filters">
+  <div><label for="templateSearch">Tìm mẫu</label><input id="templateSearch" type="search" placeholder="Ví dụ: cắt giấy, sản phẩm, pixel"></div>
+  <div><label for="templateSource">Bộ mẫu</label><select id="templateSource"><option value="">Tất cả bộ mẫu</option><option value="character-25d">Hoạt hình kể chuyện 2.5D</option><option value="scene-3d">Mẫu dựng 3D</option></select></div>
+</div><p id="templateNotice" class="notice" role="status" hidden></p><div id="templates" class="template-grid"></div>
+<div id="templatePager" class="creator-template-pager" hidden>
+  <button type="button" class="subtle" id="templatesPrev">Trang trước</button>
+  <span id="templatesRange" class="muted" role="status"></span>
+  <button type="button" class="subtle" id="templatesNext">Trang sau</button>
+</div><div class="actions"><button class="subtle" type="button" data-back="1">Quay lại</button><button class="primary" type="button" id="toScenes">Tiếp tục</button></div></section>
+<section data-panel="3" hidden><p class="kicker">BƯỚC 3 / 4</p><h2>Storyboard</h2><p class="muted" id="storyHint">Chỉnh lời đọc và thời lượng cho từng cảnh.</p>
+<div id="storyAi" class="creator-story-ai" hidden>
+  <button type="button" class="subtle" id="aiWrite" aria-describedby="storyAiStatus">Lập cảnh bằng AI</button>
+  <p class="muted" id="storyAiStatus" role="status" aria-live="polite"></p>
+</div>
+<fieldset id="creatorCharacter" class="creator-character" hidden>
+  <legend>Nhân vật 2.5D</legend>
+  <div class="creator-character-layout">
+    <img id="creatorCharacterPreview" src="/images/creator-25d/kim.png" alt="Kim toàn thân" width="950" height="1655">
+    <div>
+      <strong id="creatorCharacterName">Kim mặc định</strong>
+      <details id="creatorCharacterOptions">
+        <summary>Tùy chỉnh nhân vật</summary>
+        <label for="creatorCharacterCoat">Màu áo của Kim khi xuất</label>
+        <input id="creatorCharacterCoat" type="color" value="#459893">
+        <label for="creatorCharacterFile">Hoặc chọn ảnh nhân vật riêng</label>
+        <input id="creatorCharacterFile" type="file" accept="image/png" aria-describedby="creatorCharacterHint creatorCharacterStatus">
+        <small id="creatorCharacterHint">Dùng ảnh PNG toàn thân, nền trong, tối đa 12 MB trước khi nén. Video vẫn có camera và chuyển động toàn thân. Khớp miệng và khớp tay chân có sẵn với Kim.</small>
+        <button id="resetCreatorCharacter" class="subtle" type="button" hidden>Dùng lại Kim mặc định</button>
+      </details>
+      <p id="creatorCharacterStatus" class="muted" role="status"></p>
+    </div>
+  </div>
+</fieldset>
+<div id="creatorImages"  class="creator-images" hidden>
+  <label for="creatorImageFiles">Chọn ảnh cho video <span id="creatorImageCount">0 / 25</span></label>
+  <input id="creatorImageFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="creatorImageHint">
+  <small id="creatorImageHint">Ảnh được gán lần lượt từ cảnh 1. Kiểm tra ảnh và lời đọc bên dưới. Ảnh dùng trong phiên này.</small>
+  <p id="creatorImageStatus" role="status"></p>
+</div><div id="scenes"></div><button type="button" id="addScene" class="subtle">Thêm cảnh</button> <button type="button" id="saveCreatorProject" class="subtle">Lưu storyboard</button><div class="actions"><button class="subtle" type="button" data-back="2">Quay lại</button><button class="primary" type="button" id="toExport">Tiếp tục</button></div></section>
+<section data-panel="4" hidden><p class="kicker">BƯỚC 4 / 4</p><h2>Sẵn sàng tạo video</h2><p class="muted">Kiểm tra lại nội dung và template trước khi bắt đầu.</p><div id="exportInfo" class="export-info"></div><details id="tramaiTry" class="tramai-try" hidden><summary>Dựng thử một cảnh bằng ảnh hoặc video</summary><p>Bản thử dùng ảnh hoặc video nguồn để dựng một cảnh tối đa 15 giây với giọng đã chọn.</p><label for="tramaiSource">Ảnh hoặc video nguồn</label><input id="tramaiSource" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm"><button id="tramaiRender" type="button" class="subtle">Dựng thử mẫu</button><p id="tramaiStatus" role="status"></p><div id="tramaiResult" hidden><video id="tramaiVideo" controls playsinline></video><a id="tramaiDownload" class="subtle" download>Tải bản thử MP4</a></div></details><div id="paperSettings" hidden>
+  <div id="paperFpsSetting"><label for="paperFps">Tốc độ khung hình</label>
+  <select id="paperFps">
+    <option value="30" selected>30 FPS · Mượt hơn</option>
+    <option value="24">24 FPS · Dựng nhanh hơn</option>
+  </select></div>
+  <label><input type="checkbox" id="paperVoice" checked> Thêm lời đọc ElevenLabs</label>
+  <p id="voiceTimingHint" class="muted" hidden></p>
+</div>
+<div id="paperJob" class="creator-export-progress" hidden>
+  <p id="paperStage" role="status"></p><progress id="paperProgress" max="100" value="0"></progress>
+  <button class="subtle" id="cancelPaper" type="button">Hủy xuất</button>
+  <div id="paperResult" class="creator-export-result" hidden>
+    <video id="paperVideo" controls playsinline preload="metadata" aria-label="Video đã xuất"></video>
+    <a id="paperDownload" class="subtle" download="qtb-paper-cut.mp4">Tải video MP4</a>
+  </div>
+</div><p id="exportNotice" class="notice"></p><div class="actions"><button type="button" class="subtle" data-back="3">Quay lại</button><button type="button" class="primary" id="exportButton" disabled>Xuất MP4</button></div>
+<div id="agentExport" class="creator-story-ai" hidden>
+  <button type="button" class="primary" id="exportWithClaude" aria-describedby="agentExportStatus" disabled>Dựng nâng cao QTB.AI</button>
+  <p class="muted" id="agentExportStatus" role="status"></p>
+</div></section>
+<p id="message" class="message" role="status"></p></section>
+<aside class="summary"><p class="kicker">TÓM TẮT</p><h2>Video của bạn</h2><dl><div><dt>Template</dt><dd id="sumTemplate">Chưa chọn</dd></div><div><dt>Thời lượng</dt><dd id="sumDuration">30 giây</dd></div><div><dt>Khổ video</dt><dd id="sumRatio">9:16</dd></div><div><dt>Chi phí</dt><dd id="sumPrice">Chưa có giá</dd></div></dl><button type="button" class="primary" id="summaryButton">Tạo video</button><p class="muted">Chỉ tạo video khi template đã sẵn sàng.</p></aside></div></main></body></html>

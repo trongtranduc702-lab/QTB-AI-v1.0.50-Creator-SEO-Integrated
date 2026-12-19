@@ -1,0 +1,9 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {reduce,view}=require('../public/js/qtb-qubi-workflow');
+test('Creator progresses only with source, confirmation, real plan and status',()=>{let s={kind:'creator',stage:'source'};assert.equal(reduce(s,{type:'click'}),s);s=reduce(s,{type:'source',ready:true});assert.equal(s.stage,'settings');s=reduce(s,{type:'settings'});assert.equal(s.stage,'plan');s=reduce(s,{type:'plan',ready:true});assert.equal(s.stage,'review');s=reduce(s,{type:'job',status:'queued',jobId:'123'});assert.equal(s.stage,'queued');s=reduce(s,{type:'job',status:'completed',jobId:'123'});assert.equal(s.stage,'done')});
+test('unknown states cannot claim completion, disconnected state remains uncertain',()=>{const s={kind:'vietsub',stage:'running'};assert.equal(reduce(s,{type:'job',status:'100%'}),s);assert.equal(reduce(s,{type:'job',status:'offline'}).stage,'offline');assert.match(view(reduce(s,{type:'job',status:'offline'})).copy,/chưa được xác nhận/)});
+test('new source/upload clears previous job; job link encodes identity and kind',()=>{const s={kind:'vietsub',stage:'done',jobId:'previous'};assert.equal(reduce(s,{type:'source',ready:true}).jobId,null);assert.equal(reduce(s,{type:'job',status:'uploading'}).jobId,null);assert.equal(view({kind:'vietsub',jobKind:'download',stage:'done',jobId:'a&b'}).href,'/history.html?job=a%26b&kind=download')});
+test('actionable errors use known copy and safe targets',()=>{const v=view({kind:'creator',stage:'failed',error:'Preflight blocker <script>'});assert.equal(v.target,'#preflightBtn');assert.ok(!v.copy.includes('<script>'));assert.match(view({kind:'vietsub',stage:'failed',error:'402 Coin'}).copy,/số dư/)});
+
+test('storyboard repaint cannot overwrite a running job',()=>{const s={kind:'creator',stage:'running',jobId:'x'};assert.equal(reduce(s,{type:'plan',ready:true}),s)});

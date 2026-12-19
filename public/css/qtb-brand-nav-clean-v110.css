@@ -1,0 +1,93 @@
+/* QTB.AI v1.1.1 — canonical brand + simpler navigation + less chrome.
+   Loaded last so old theme layers cannot restyle the product identity. */
+:root{
+  --qtb-brand-mono:url('/images/qtb-monogram-selected.png?v=1.1.1');
+  --qtb-brand-word:url('/images/qtb-wordmark-selected.png?v=1.1.1');
+  --qtb-brand-mono-w:30px;
+  --qtb-brand-mono-h:22px;
+  --qtb-brand-word-w:104px;
+  --qtb-brand-word-h:22px;
+  --qtb-simple-line:rgba(148,163,184,.17);
+}
+
+/* One canonical logo everywhere: same monogram + same wordmark asset. */
+body.qtb-consistent :is(.logo,.studio-brand,.coin-brand,.hist-brand,.sidebar-brand,.qtb-brand){
+  display:inline-flex!important;align-items:center!important;gap:8px!important;text-decoration:none!important;
+}
+body.qtb-consistent :is(.logo-mark,.studio-brand-icon,.qtb-brand-mark,.hist-logo,.sidebar-brand-mark){
+  display:inline-block!important;width:var(--qtb-brand-mono-w)!important;height:var(--qtb-brand-mono-h)!important;
+  min-width:var(--qtb-brand-mono-w)!important;flex:0 0 var(--qtb-brand-mono-w)!important;
+  padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent var(--qtb-brand-mono) center/contain no-repeat!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:0!important;line-height:0!important;
+  text-indent:-9999px!important;overflow:hidden!important;
+}
+body.qtb-consistent :is(.logo-text,.studio-brand-main,.coin-brand strong,.hist-brand b,.sidebar-brand-title,.qtb-brand>span){
+  display:inline-block!important;width:var(--qtb-brand-word-w)!important;height:var(--qtb-brand-word-h)!important;
+  min-width:var(--qtb-brand-word-w)!important;padding:0!important;margin:0!important;
+  background:transparent var(--qtb-brand-word) center/contain no-repeat!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;font-size:0!important;line-height:0!important;
+  text-indent:-9999px!important;overflow:hidden!important;white-space:nowrap!important;letter-spacing:0!important;text-shadow:none!important;
+}
+body.qtb-consistent :is(.studio-brand-chip,.studio-brand-divider,.studio-brand-sub,.sidebar-brand-sub,.coin-brand em,.hist-brand small){display:none!important}
+body.qtb-consistent :is(.qtb-brand>img,.qtb-brand img){
+  display:inline-block!important;width:var(--qtb-brand-mono-w)!important;height:var(--qtb-brand-mono-h)!important;
+  min-width:var(--qtb-brand-mono-w)!important;object-fit:contain!important;border-radius:0!important;filter:none!important;
+}
+/* Simple legacy <a class="brand">QTB.AI</a> becomes the same lockup. */
+body.qtb-consistent header a.brand[href^="/"]{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;min-width:142px!important;
+  color:transparent!important;font-size:0!important;text-decoration:none!important;white-space:nowrap!important;
+}
+body.qtb-consistent header a.brand[href^="/"]::before{
+  content:""!important;width:var(--qtb-brand-mono-w)!important;height:var(--qtb-brand-mono-h)!important;flex:0 0 var(--qtb-brand-mono-w)!important;
+  background:var(--qtb-brand-mono) center/contain no-repeat!important;
+}
+body.qtb-consistent header a.brand[href^="/"]::after{
+  content:""!important;width:var(--qtb-brand-word-w)!important;height:var(--qtb-brand-word-h)!important;flex:0 0 var(--qtb-brand-word-w)!important;
+  background:var(--qtb-brand-word) center/contain no-repeat!important;
+}
+body.qtb-consistent img[data-qtb-canonical-wordmark]{
+  display:block!important;width:var(--qtb-brand-word-w)!important;height:auto!important;max-height:26px!important;object-fit:contain!important;filter:none!important;
+}
+
+/* Home is always one click away without creating another large card/header. */
+.qtb-global-home-link{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:36px!important;padding:7px 10px!important;
+  border:1px solid var(--qtb-simple-line)!important;border-radius:8px!important;background:transparent!important;
+  color:#d8d3e3!important;text-decoration:none!important;font-size:13px!important;font-weight:650!important;box-shadow:none!important;
+}
+.qtb-global-home-link:hover{background:rgba(255,255,255,.045)!important;color:#fff!important}
+.qtb-home-fab{
+  position:fixed!important;left:14px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:7600!important;
+  display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:38px!important;padding:8px 11px!important;
+  border:1px solid var(--qtb-simple-line)!important;border-radius:9px!important;background:rgba(9,8,15,.88)!important;
+  color:#e8e3ee!important;text-decoration:none!important;font:650 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.22)!important;backdrop-filter:blur(10px)!important;
+}
+.qtb-home-fab:hover{background:#15111d!important;color:#fff!important}
+
+/* Less cards: retain grouping with spacing/dividers, not boxes inside boxes. */
+body.qtb-consistent[data-qtb-page] :is(
+  .content-card,.ops-panel,.overview-card,.chart-card,.recent-card,.user-detail-panel,
+  .coupon-box,.pay-card,.proof-submit-card,.sidebar-bottom-card,.aff-card,.finish-card,
+  .script-cta-card,.cost-spot-card,.voice-history-card,.studio-side-card,.status-box,.result-box
+){
+  background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--qtb-simple-line)!important;
+  border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  padding:14px 0!important;min-height:0!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.grid,.a-grid,.cards,.settings-grid,.form-grid,.controls-grid){gap:14px!important}
+body.qtb-consistent[data-qtb-page] :is(.card,.panel,.a-panel,.qtb-card,.v60-card,.ops-panel,.content-card) > :is(.card,.panel,.a-panel,.qtb-card,.v60-card,.ops-panel,.content-card){
+  background:transparent!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body.qtb-consistent[data-qtb-page] :is(.hero,.a-hero,.v60-hero,.studio-hero,.coin-hero){margin-bottom:8px!important}
+body.qtb-consistent[data-qtb-page] :is(.hero,.a-hero,.v60-hero,.studio-hero,.coin-hero) > p:empty{display:none!important}
+
+@media(max-width:760px){
+  :root{--qtb-brand-mono-w:27px;--qtb-brand-mono-h:20px;--qtb-brand-word-w:94px;--qtb-brand-word-h:20px}
+  body.qtb-consistent header a.brand[href^="/"]{min-width:129px!important}
+  .qtb-global-home-link{min-height:40px!important;padding:8px 10px!important}
+  .qtb-home-fab{left:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;min-height:40px!important}
+  body.qtb-consistent[data-qtb-page] :is(.content-card,.ops-panel,.overview-card,.chart-card,.recent-card,.aff-card){padding:12px 0!important}
+}

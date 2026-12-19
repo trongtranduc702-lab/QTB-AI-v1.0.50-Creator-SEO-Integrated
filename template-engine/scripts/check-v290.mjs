@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {execFileSync} from 'node:child_process';import {DatabaseSync} from 'node:sqlite';
+const root=path.resolve(new URL('..',import.meta.url).pathname);const ai=path.join(root,'src/templates/creative/ai-video');
+for(const f of ['production-infrastructure.ts','InfrastructureHealthPanel.tsx'])if(!fs.existsSync(path.join(ai,f)))throw new Error(`Missing ${f}`);
+for(const f of ['media-ingest.mjs','media-proxy.mjs','media-thumbnail.mjs','render-db.mjs','render-worker.mjs','enqueue-render.mjs','output-store.mjs','cleanup-assets.mjs','infra-health.mjs'])if(!fs.existsSync(path.join(root,'scripts',f)))throw new Error(`Missing ${f}`);
+execFileSync('tsc',['--noEmit','--target','ES2022','--module','ES2022','--moduleResolution','bundler','--jsx','react-jsx','--skipLibCheck','true',path.join(ai,'production-infrastructure.ts')],{stdio:'inherit'});
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'qtb-v290-'));const dbFile=path.join(tmp,'queue.db');const db=new DatabaseSync(dbFile);db.exec("CREATE TABLE jobs(id TEXT PRIMARY KEY,status TEXT); INSERT INTO jobs VALUES('a','queued');");if(db.prepare("SELECT status FROM jobs WHERE id='a'").get()?.status!=='queued')throw new Error('SQLite smoke failed');db.close();fs.rmSync(tmp,{recursive:true,force:true});
+const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));for(const s of ['media:ingest','media:proxy','media:thumbnail','render:worker','render:enqueue','output:store','infra:health','cleanup:assets'])if(!pkg.scripts[s])throw new Error(`Missing script ${s}`);
+const workspace=fs.readFileSync(path.join(ai,'CreatorEditorWorkspace.tsx'),'utf8');if(!workspace.includes('InfrastructureHealthPanel'))throw new Error('Infrastructure panel not wired');
+console.log('v2.90 production infrastructure checks: OK');

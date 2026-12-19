@@ -1,0 +1,46 @@
+/* QTB.AI shared dark theme: decorative surfaces only; controls and status semantics remain intact. */
+html{color-scheme:dark}
+body:not(.qtb-page-home){--bg:#09090f;--bg2:#101019;--bg3:#161520;--card:#111019;--border:rgba(205,185,245,.16);--border2:rgba(255,255,255,.11);--text:#f2f0f7;--muted:#b8b4c4;--dim:#aaa5b6;--purple:#a98ae0;--purple2:#8764c5;--violet:#c9acf5;--ui-bg:#09090f;--ui-panel:#111019;--ui-text:#f2f0f7;--ui-muted:#b8b4c4;background:#09090f!important;color:#f2f0f7!important}
+body:not(.qtb-page-home) :is(.top,.topbar,.site-header,.unified-topbar,.coin-topbar,.studio-topbar,.admin-topbar,.admin-sidebar){background:#0d0c14!important;border-color:#ffffff1a!important;box-shadow:none!important}
+body:not(.qtb-page-home) :is(.shell,.qtb-page-content,.acct,.a-shell,.admin-main,.admin-main-container){color:#f2f0f7}
+/* Surfaces retain a subtle edge when they contain editing or payment controls. */
+body:not(.qtb-page-home) :is(.card,.panel,.a-panel,.box,.glass-card,.hero-card,.v60-card,.v60-scene,.content-card,.overview-card,.ops-panel,.stat-card,.login-box,.pay-card,.proof-submit-card){background:#111019!important;border-color:#ffffff1c!important;box-shadow:none!important;border-radius:12px!important}
+/* Flatten non-interactive section wrappers; keep actual controls and selectable items distinct. */
+body:not(.qtb-page-home) :is(.hero-card,.content-card,.a-panel,.overview-card,.ops-panel){background:transparent!important;box-shadow:none!important;border-color:#ffffff16!important}
+body:not(.qtb-page-home) :is(h1,h2,h3,h4){color:#f6f4fa}
+body:not(.qtb-page-home) :is(.muted,.hint,.sub,.subtitle,.description,.login-help,.section-kicker){color:#b8b4c4!important}
+body:not(.qtb-page-home) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select){background:#17151f!important;color:#f5f3fa!important;border-color:#ffffff30!important;box-shadow:none}
+body:not(.qtb-page-home) :is(input,select,textarea)::placeholder{color:#aaa5b6!important;opacity:1}
+body:not(.qtb-page-home) :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #cdb4fa!important;outline-offset:3px!important}
+body:not(.qtb-page-home) :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:#b99aef}
+body:not(.qtb-page-home) :is(.v60-btn.primary,.btn-primary,.primary-btn){background:#b99aef!important;color:#171020!important;border-color:#b99aef!important;box-shadow:none!important}
+body:not(.qtb-page-home) :is(.v60-btn.primary,.btn-primary,.primary-btn):hover{background:#d4bdf7!important}
+body:not(.qtb-page-home) :is(.v60-scene-progress i,.v60-progress-bar){background:#b99aef!important}
+body:not(.qtb-page-home) :is(.v60-scene-no,.v60-step-no){background:#20172c!important;color:#d8c4f5!important;border-color:#ffffff26!important}
+body:not(.qtb-page-home) :is(.v60-scene-list):before{background:#8b6ab8!important}
+body:not(.qtb-page-home) :is(.v60-scene):before{background:#b99aef!important;border-color:#111019!important;box-shadow:none!important}
+/* Admin originally uses light surfaces, so override them together with their foregrounds. */
+body.qtb-page-admin{--bg:#09090f;--bg2:#111019;--bg3:#17151f;--card:#111019;--border:#ffffff26;--border2:#ffffff1c;--text:#f2f0f7;--muted:#b8b4c4;--white:#f6f4fa;--purple:#a98ae0}
+body.qtb-page-admin :is(.admin-main,.login-wrap,.admin-main-container){background:#09090f!important;color:#f2f0f7!important}
+body.qtb-page-admin :is(.admin-sidebar,.admin-topbar){background:#101019!important;color:#f2f0f7!important}
+body.qtb-page-admin :is(.login-box,.user-detail-panel,.attention-row,.req-card,.job-card,.user-table,.modal-box){background:#111019!important;color:#f2f0f7!important;border-color:#ffffff26!important}
+body.qtb-page-admin :is(.main-tab,.btn,.admin-breadcrumb,.admin-profile-chip,.sidebar-footer,.nav-search-label,label,td,th){color:#e6e2ec}
+body.qtb-page-admin :is(.main-tab.active,.main-tab:hover){background:#21192c!important;color:#f8f4ff!important}
+body.qtb-page-admin :is(.content-card,.overview-card,.ops-panel,.stat-card){color:#f2f0f7!important}
+body.qtb-page-admin :is(table,thead,tbody,tr,td,th){border-color:#ffffff1c!important}
+/* Reduce only icons identified as decorative within headings. */
+body:not(.qtb-page-home) :is(h1,h2,h3,h4) :is(.decorative-icon,.heading-icon,.section-icon)[aria-hidden="true"]{display:none}
+@media(prefers-reduced-motion:reduce){body:not(.qtb-page-home) :is(button,a){scroll-behavior:auto}}
+body:not(.qtb-page-home) .qtb-airouter{background:#111019!important;border-color:#ffffff1c!important;border-radius:12px!important;box-shadow:none!important}
+body:not(.qtb-page-home) .qtb-airouter .pill{background:#1c1725!important;border-color:#ffffff1c!important;color:#ded0f5!important}
+body:not(.qtb-page-home) .qtb-airouter .sub{color:#b8b4c4!important}
+
+/* Motion Graphics và các nút của trình dựng dùng cùng tông trang chủ. */
+body[data-qtb-page="motion-graphics"] :is(.pm-page,.pm-layout){background:transparent!important}
+body[data-qtb-page="motion-graphics"] :is(.pm-card,.pm-form,.pm-storyboard,.pm-output){background:#111019!important;border-color:#ffffff1c!important;box-shadow:none!important}
+body[data-qtb-page="motion-graphics"] :is(.pm-button.pm-primary){background:#b99aef!important;border-color:#b99aef!important;color:#171020!important}
+body[data-qtb-page="motion-graphics"] :is(.pm-examples button,.pm-empty){background:#17151f!important;border-color:#ffffff24!important;color:#e6d7f7!important}
+/* Đồng bộ nền và sắc nhấn cho các trang công cụ. */
+html body:not(.qtb-page-home):not(#qtb-unused-theme-id){background:#000!important;background-image:none!important}
+body[data-qtb-page="motion-graphics"] :is(.pm-button:hover,.pm-hero-links a:hover){border-color:#b99aef!important;color:#e7d9fb!important}
+body[data-qtb-page="motion-graphics"] :is(.pm-section-head>span,.pm-eyebrow){color:#cbb2ee!important}

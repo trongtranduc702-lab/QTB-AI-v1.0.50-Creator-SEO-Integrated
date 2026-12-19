@@ -1,0 +1,122 @@
+/* QTB.AI — Clean unified UI pass
+   Goal: one typography system + less repeated branding, without touching functional platform/tool icons. */
+
+:root{
+  --qtb-ui-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+html, body,
+button, input, textarea, select, option,
+label, table, th, td,
+nav, header, main, section, article, aside, footer,
+.modal, .card, .panel, .sheet, .dialog, .dropdown, .menu,
+[class*="btn"], [class*="input"], [class*="select"], [class*="title"], [class*="text"]{
+  font-family: var(--qtb-ui-font) !important;
+}
+
+body{
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep monospace only where it has real meaning. */
+code, pre, kbd, samp, .term, .terminal, [class*="mono"]{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+}
+
+/* One calm brand treatment: text-first, one main QTB.AI label. */
+.logo-mark,
+.studio-brand-icon,
+.qtb-brand-mark,
+.coin-logo,
+.hero-orb,
+.pkg-Q,
+.pkg-coin,
+.pc-coin-mark,
+.coin-balance-pill .dot,
+.qtb-account-avatar[src*="qtb-logo"],
+.qtb-brand > img[src*="qtb-logo"]{
+  display:none !important;
+}
+
+/* Remove small repeated brand subtitles/chips; keep the actual page title. */
+.studio-brand-chip,
+.studio-brand-divider,
+.studio-brand-sub,
+.coin-brand-copy em,
+.brand-subtitle,
+.brand-tagline,
+.logo-subtitle{
+  display:none !important;
+}
+
+/* Normalize text logo appearance across pages. */
+.logo,
+.logo-text,
+.studio-brand,
+.studio-brand-word,
+.studio-brand-main,
+.qtb-brand,
+.coin-brand,
+.coin-brand-copy,
+.coin-brand-copy strong{
+  font-family: var(--qtb-ui-font) !important;
+  letter-spacing: -0.02em !important;
+  font-style: normal !important;
+  text-decoration: none !important;
+}
+
+.logo-text,
+.studio-brand-main,
+.qtb-brand > span,
+.coin-brand-copy strong{
+  font-weight: 800 !important;
+}
+
+/* Avoid decorative/gradient type fighting with the unified type system. */
+.logo-text span,
+.logo-text .q,
+.logo-text .t,
+.logo-text .b,
+.logo-text .dot,
+.logo-text .ai,
+.studio-brand-main,
+.coin-brand-copy strong,
+.coin-brand-copy strong span{
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: inherit !important;
+}
+
+/* Make headers feel like one product, not several unrelated templates. */
+h1,h2,h3,h4,h5,h6{
+  font-family: var(--qtb-ui-font) !important;
+  font-style: normal !important;
+  letter-spacing: -0.025em;
+}
+
+p, li, label, input, textarea, select, button{
+  letter-spacing: normal;
+}
+
+/* Reduce noisy duplicated brand imagery but leave user avatars and platform/service icons intact. */
+img[alt="QTB.AI"],
+img[alt="QTB AI"],
+img.brand-logo,
+img.qtb-logo,
+.brand-emblem,
+.brand-badge-logo{
+  display:none !important;
+}
+
+/* If removing a decorative mark leaves a brand container with a gap, close it. */
+.logo,
+.studio-brand,
+.qtb-brand,
+.coin-brand{
+  gap: 8px !important;
+}

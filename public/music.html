@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Audio Studio — QTB.AI</title>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml">
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="/css/qtb-dashboard.css" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<script src="/js/qtb-ui.js"></script>
+<style>
+.music-shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,.8fr);gap:18px}.music-card{padding:22px}.music-drop{position:relative;border:1px dashed #3b4351;border-radius:14px;padding:24px;background:#0e1118;text-align:center;transition:.16s}.music-drop.drag{border-color:var(--qtb-accent);background:var(--qtb-accent-soft)}.music-drop input{display:none}.music-drop strong{display:block;font-size:14px}.music-drop span{display:block;margin-top:5px;color:var(--qtb-muted);font-size:11px}.music-file{display:none;margin-top:10px;padding:10px 12px;border:1px solid #2f3541;border-radius:10px;background:#10141b}.music-file.show{display:flex;justify-content:space-between;gap:10px;align-items:center}.music-file b{font-size:12px;word-break:break-all}.music-file small{color:var(--qtb-muted)}.music-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.music-field label{display:block;margin-bottom:7px}.music-field input,.music-field select{width:100%;padding:11px}.music-range{grid-column:1/-1;padding:12px;border:1px solid #2e3541;border-radius:11px;background:#10141b}.music-range header{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}.music-range header b{font-size:12px}.music-range output{font-size:11px;color:#cfc6ff}.music-range input{width:100%;padding:0!important;border:0!important;accent-color:var(--qtb-accent)}.music-actions{display:flex;gap:10px;margin-top:18px}.music-actions button{min-height:44px;padding:0 18px}.music-actions .mix{flex:1}.music-status{margin-top:12px;min-height:18px;color:var(--qtb-muted);font-size:12px}.music-preview{padding:22px;align-self:start;position:sticky;top:calc(var(--qtb-header) + 24px)}.music-preview-box{min-height:340px;border:1px solid #303541;background:#080b10;border-radius:12px;overflow:hidden;display:grid;place-items:center}.music-preview-box video{width:100%;height:100%;max-height:520px;object-fit:contain;background:#000}.music-empty{text-align:center;color:#747d8b;font-size:12px;padding:30px}.music-result{display:none;margin-top:14px;gap:8px}.music-result.show{display:grid;grid-template-columns:1fr 1fr}.music-result a{display:grid;place-items:center;min-height:40px;text-decoration:none}.music-note{margin-top:14px;padding:12px;border:1px solid #2b313d;border-radius:10px;background:#10141c;color:#929aa8;font-size:11px;line-height:1.55}.music-source-picker{margin-bottom:16px;padding:14px;border:1px solid #2e3541;border-radius:13px;background:#10141b}.music-source-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.music-source-head b{font-size:12px}.music-source-head span{font-size:9px;color:var(--qtb-muted)}.music-source-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.music-source-choice{min-width:0;display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border:1px solid #303642;border-radius:11px;background:#0e1118;color:#e8ebf1;text-align:left;cursor:pointer}.music-source-choice:hover{border-color:#424a59;background:#111621}.music-source-choice.active{border-color:#8062ff;background:linear-gradient(145deg,rgba(124,92,255,.13),rgba(34,211,238,.05))}.music-source-choice.disabled{opacity:.46;cursor:not-allowed}.music-source-choice i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:rgba(124,92,255,.12);color:#cfc6ff}.music-source-choice b{display:block;font-size:11px}.music-source-choice small{display:block;margin-top:3px;color:var(--qtb-muted);font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.music-source-choice em{font-style:normal;font-size:8px;padding:4px 6px;border-radius:999px;background:rgba(53,200,134,.08);color:#6ee7b7;opacity:0}.music-source-choice.active em{opacity:1}.music-source-choice input{display:none}.music-selected{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 10px;border-radius:9px;background:#0b0e14;border:1px solid #292f3b;color:#aeb5c2;font-size:9px}.music-selected strong{color:#e7eaf0}.music-audio{width:100%;margin-top:10px}.music-audio[hidden]{display:none}.music-quality{margin-top:18px;border:1px solid #303642;border-radius:14px;background:linear-gradient(145deg,rgba(124,92,255,.07),rgba(34,211,238,.025));overflow:hidden}.music-quality-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 15px}.music-quality-title{display:flex;align-items:center;gap:10px;min-width:0}.music-quality-title i{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;font-style:normal;background:linear-gradient(145deg,rgba(124,92,255,.22),rgba(34,211,238,.1));border:1px solid rgba(124,92,255,.25);color:#d8d1ff}.music-quality-title b{display:block;font-size:12px}.music-quality-title small{display:block;margin-top:3px;color:var(--qtb-muted);font-size:9px}.music-toggle{position:relative;width:44px;height:24px;flex:0 0 auto}.music-toggle input{position:absolute;opacity:0}.music-toggle span{position:absolute;inset:0;border-radius:999px;background:#252b36;border:1px solid #394150;cursor:pointer;transition:.18s}.music-toggle span:after{content:'';position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#c7ccd6;transition:.18s}.music-toggle input:checked+span{background:linear-gradient(90deg,#6d35ff,#00c8ee);border-color:#7c5cff;box-shadow:0 0 18px rgba(104,70,255,.24)}.music-toggle input:checked+span:after{transform:translateX(20px);background:#fff}.music-quality-body{display:none;padding:0 15px 15px;border-top:1px solid #292f3a}.music-quality-body.show{display:block}.music-quality-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}.music-quality-preset{padding:11px;border:1px solid #303642;border-radius:10px;background:#0e1118;color:#e7eaf0;text-align:left;cursor:pointer}.music-quality-preset:hover{border-color:#474f60}.music-quality-preset.active{border-color:#8062ff;background:linear-gradient(145deg,rgba(124,92,255,.14),rgba(34,211,238,.05))}.music-quality-preset b{display:block;font-size:10px}.music-quality-preset small{display:block;margin-top:4px;color:var(--qtb-muted);font-size:8px;line-height:1.4}.music-quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.music-quality-grid .music-range{grid-column:1/-1}.music-quality-tip{margin-top:10px;color:#8992a1;font-size:9px;line-height:1.5}.music-quality-tip b{color:#cfc6ff}
+
+@media(max-width:900px){.music-shell{grid-template-columns:1fr}.music-preview{position:static}.music-grid{grid-template-columns:1fr}.music-range{grid-column:auto}}@media(max-width:560px){.music-source-options{grid-template-columns:1fr}.music-quality-presets{grid-template-columns:1fr}.music-quality-grid{grid-template-columns:1fr}.music-quality-grid .music-range{grid-column:auto}}
+
+.music-drop{cursor:pointer}.music-drop:after{content:'Bấm để chọn';display:inline-flex;margin-top:12px;padding:6px 10px;border-radius:999px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.25);color:#cfc6ff;font-size:9px;font-weight:800}
+.music-album-modal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}.music-album-modal.show{display:flex}.music-album-backdrop{position:absolute;inset:0;background:rgba(2,4,10,.72);backdrop-filter:blur(8px)}.music-album-sheet{position:relative;width:min(440px,calc(100vw - 30px));padding:28px 22px 22px;border-radius:26px;background:linear-gradient(155deg,#1c1640,#12172a);border:1px solid rgba(167,139,250,.48);box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 55px rgba(124,58,237,.22);text-align:center}.music-album-icon{font-size:28px}.music-album-title{margin-top:8px;font-size:19px;font-weight:900;color:#fff;line-height:1.25}.music-album-desc{margin:9px auto 18px;color:#c3c7d4;font-size:12px;line-height:1.55}.music-album-actions{display:grid;gap:9px}.music-album-btn{min-height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.12);font-weight:850;cursor:pointer;color:#fff}.music-album-btn.full{background:linear-gradient(90deg,#b72cff,#e746b8)}.music-album-btn.single{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.5)}.music-album-btn.cancel{background:rgba(255,255,255,.03);color:#d1d5db}.music-album-divider{height:1px;background:rgba(255,255,255,.09);margin:3px 0}
+
+</style>
+<link href="/css/qtb-premium-v2243.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-tools-unified-v103.css?v=10.3.0" rel="stylesheet"/>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=utility-rail-2"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+</link><link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=utility-rail-2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-page-music qtb-unified" data-qtb-page="music">
+<main class="qtb-page-content">
+<div class="music-shell">
+<section class="qtb-card music-card">
+<h2 class="qtb-clean-title">Thêm nhạc riêng vào video</h2>
+<p class="qtb-clean-sub">Dùng file nhạc, ghi âm hoặc video quay màn hình; nếu muốn có thể tăng sắc nét ngay khi xuất. Tất cả chạy bằng FFmpeg — không cần API AI.</p>
+<div class="music-source-picker">
+<div class="music-source-head"><b>Chọn video nguồn</b><span>Chọn 1 cách · không xin quyền thư viện</span></div>
+<div class="music-source-options">
+<button class="music-source-choice" id="currentChoice" type="button"><i>▶</i><span><b>Dùng video hiện tại</b><small id="currentChoiceName">Chưa có video đã chọn</small></span><em>Đang dùng</em></button>
+<label class="music-source-choice" id="uploadChoice"><i>＋</i><span><b>Tải video khác</b><small id="uploadChoiceName">MP4 · MOV · WebM từ máy</small></span><em>Đang dùng</em><input accept="video/*" id="videoFile" type="file"/></label>
+</div>
+<div class="music-selected"><span>Video đang dùng:</span><strong id="selectedVideoName">Chưa chọn</strong></div>
+</div>
+<div aria-label="Chọn file nhạc hoặc video" class="music-drop" id="musicDrop" role="button" tabindex="0">
+<strong>Thả file nhạc hoặc video vào đây</strong>
+<span>MP3 · M4A · WAV · AAC · MP4 · MOV · WebM — video sẽ được tự trích phần tiếng</span>
+</div>
+<input accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.mp4,.mov,.mkv,.webm" hidden="" id="musicFile" type="file"/>
+<input accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac,.mp4,.mov,.mkv,.webm" hidden="" id="musicFileAlbum" multiple="" type="file"/>
+<div aria-hidden="true" class="music-album-modal" id="musicAlbumModal">
+<div class="music-album-backdrop" data-close-music-album=""></div>
+<div class="music-album-sheet">
+<div class="music-album-icon">📷</div>
+<div class="music-album-title">QTB.AI muốn truy cập<br/>Album của bạn</div>
+<div class="music-album-desc">Để chọn nhạc, ghi âm hoặc video có âm thanh.<br/>QTB.AI không tự lưu trữ file cá nhân của bạn.</div>
+<div class="music-album-actions">
+<button class="music-album-btn full" id="musicPickAlbum" type="button">📷 Truy cập toàn bộ Album &amp; Video</button>
+<button class="music-album-btn single" id="musicPickOne" type="button">🎬 Chỉ chọn 1 Video / File</button>
+<div class="music-album-divider"></div>
+<button class="music-album-btn cancel" data-close-music-album="" type="button">Không cho phép</button>
+</div>
+</div>
+</div>
+<div class="music-file" id="musicMeta"><div><b id="musicName">—</b><small id="musicDuration"></small></div><button class="qtb-secondary" id="clearMusic" type="button">Đổi file</button></div>
+<audio class="music-audio" controls="" hidden="" id="audioPreview"></audio>
+<div class="music-grid">
+<section aria-label="Chọn đoạn nhạc" class="qtb-audio-trimmer">
+<div class="qtb-audio-trimmer-head"><b>Chọn đoạn nhạc</b><span id="trimHint">Chọn nhạc để xem waveform</span></div>
+<div class="qtb-wave-shell">
+<button aria-label="Phát đoạn đã chọn" class="qtb-wave-btn" id="trimPlay" type="button">▶</button>
+<div class="qtb-wave-stage" id="waveStage">
+<canvas aria-hidden="true" id="musicWaveCanvas"></canvas>
+<div class="qtb-wave-selection" id="waveSelection"></div>
+<input aria-label="Vị trí bắt đầu đoạn nhạc" class="qtb-wave-range" id="trimStartRange" max="0" min="0" step="0.05" type="range" value="0"/>
+</div>
+<button aria-label="Bỏ nhạc" class="qtb-wave-btn qtb-wave-clear" id="trimClear" type="button">×</button>
+</div>
+<div class="qtb-wave-meta">
+<strong id="trimSelectedLabel">Đã chọn 0 giây</strong>
+<span class="qtb-wave-time"><b id="trimCurrent">00:00</b> / <span id="trimTotal">00:00</span></span>
+</div>
+<div class="qtb-wave-help">Kéo trên waveform để chọn đoạn nhạc. QTB sẽ ghép đoạn đã chọn từ đầu video.</div>
+<input id="trackStart" type="hidden" value="0"/>
+<input id="trackEnd" type="hidden" value=""/>
+<input id="videoStart" type="hidden" value="0"/>
+</section>
+<div class="music-field"><label for="originalMode">Tiếng gốc của video</label><select id="originalMode"><option value="keep">Giữ nguyên 100%</option><option selected="" value="down">Hạ còn 25%</option><option value="replace">Tắt tiếng gốc</option></select></div>
+<label class="music-range"><header><b>Âm lượng nhạc</b><output id="musicVolumeValue">100%</output></header><input id="musicVolume" max="200" min="0" step="5" type="range" value="100"/></label>
+<div class="music-grid music-fade-grid"><div class="music-field"><label for="fadeIn">Fade in (giây)</label><input id="fadeIn" max="10" min="0" step="0.1" type="number" value="0"/></div><div class="music-field"><label for="fadeOut">Fade out (giây)</label><input id="fadeOut" max="10" min="0" step="0.1" type="number" value="0"/></div></div>
+</div>
+<section class="music-quality" id="qualitySection">
+<div class="music-quality-head">
+<div class="music-quality-title"><i>✦</i><span><b>Tăng sắc nét khi xuất</b><small>Tuỳ chọn · làm rõ video ngay sau khi ghép nhạc</small></span></div>
+<label class="music-toggle" title="Bật tăng sắc nét"><input id="enhanceOn" type="checkbox"><span></span></input></label>
+</div>
+<div class="music-quality-body" id="qualityBody">
+<div class="music-quality-presets" id="qualityPresets">
+<button class="music-quality-preset" data-denoise="10" data-strength="30" type="button"><b>Nhẹ</b><small>Nét thêm vừa đủ, xử lý nhanh</small></button>
+<button class="music-quality-preset active" data-denoise="20" data-strength="55" type="button"><b>Rõ</b><small>Cân bằng chi tiết và độ tự nhiên</small></button>
+<button class="music-quality-preset" data-denoise="28" data-strength="80" type="button"><b>Rất rõ</b><small>Nét mạnh hơn cho video hơi mềm</small></button>
+</div>
+<div class="music-quality-grid">
+<div class="music-field"><label for="enhanceResolution">Độ phân giải khi xuất</label><select id="enhanceResolution"><option value="original">Giữ nguyên</option><option selected="" value="1080p">1080p nếu nguồn nhỏ hơn</option><option value="2k">2K nếu nguồn nhỏ hơn</option></select></div>
+<div class="music-field"><label>Chế độ</label><input disabled="" value="FFmpeg · Sharpen + Denoise"/></div>
+<label class="music-range"><header><b>Độ sắc nét</b><output id="enhanceStrengthValue">55%</output></header><input id="enhanceStrength" max="100" min="0" type="range" value="55"/></label>
+<label class="music-range"><header><b>Giảm nhiễu</b><output id="enhanceDenoiseValue">20%</output></header><input id="enhanceDenoise" max="100" min="0" type="range" value="20"/></label>
+</div>
+<div class="music-quality-tip"><b>Lưu ý:</b> 1080p/2K là upscale + sharpen bằng FFmpeg, không phải AI phục hồi chi tiết. Video nguồn quá mờ sẽ không thể khôi phục hoàn toàn.</div>
+</div>
+</section>
+<div class="music-actions"><button class="qtb-primary mix" id="mixBtn" type="button">Ghép nhạc vào video</button><button class="qtb-secondary" id="resetBtn" type="button">Đặt lại</button></div>
+<div class="music-status" id="status">Sẵn sàng.</div>
+<div class="music-note"><b>Lưu ý bản quyền:</b> Bạn nên dùng nhạc do bạn sở hữu hoặc có quyền sử dụng. TikTok/Instagram/Facebook vẫn có thể nhận diện và tắt âm thanh nếu bản nhạc bị giới hạn bản quyền.</div>
+</section>
+<aside class="qtb-card music-preview">
+<h2 class="qtb-clean-title">Video hiện tại</h2><p class="qtb-clean-sub">Sau khi ghép nhạc và tăng nét (nếu bật), kết quả cuối sẽ tự trở thành video hiện tại của bạn.</p>
+<div class="music-preview-box" id="previewBox"><div class="music-empty">Chưa có video để xem trước.</div></div>
+<div class="music-result" id="resultActions"><a class="qtb-secondary" download="" href="#" id="downloadResult">Tải video</a><a class="qtb-primary" href="/vietsub.html">Qua Vietsub</a><a class="qtb-secondary" href="/download.html">Đổi video</a></div>
+</aside>
+</div>
+</main>
+<script src="/js/qtb-video-state.js?v=2.15.8"></script>
+<script>
+const $=id=>document.getElementById(id);
+const CURRENT_VIDEO_KEY='qtb_current_video_v1';
+let musicObjectUrl='', videoObjectUrl='', currentVideo=null;
+function readCurrent(){try{return JSON.parse(localStorage.getItem(CURRENT_VIDEO_KEY)||'null')}catch(_){return null}}
+function setStatus(text,error=false){$('status').textContent=text;$('status').style.color=error?'#ff8f99':'var(--qtb-muted)'}
+function setSourceState(kind,name){$('currentChoice').classList.toggle('active',kind==='current');$('uploadChoice').classList.toggle('active',kind==='upload');$('selectedVideoName').textContent=name||'Chưa chọn'}
+function renderVideo(src,title){const box=$('previewBox');box.innerHTML='';if(!src){box.innerHTML='<div class="music-empty">Chưa có video để xem trước.</div>';return}const v=document.createElement('video');v.src=src;v.controls=true;v.preload='metadata';box.appendChild(v)}
+async function resolveCurrentVideo(){if(window.QTBVideoState)return window.QTBVideoState.resolveCurrent();const meta=readCurrent();return {meta,file:null,url:meta?.url||''}}
+async function loadCurrent(){const resolved=await resolveCurrentVideo();const item=resolved?.meta;if(resolved?.url){currentVideo=item||{};currentVideo._file=resolved.file||null;currentVideo._resolvedUrl=resolved.url;$('currentChoiceName').textContent=item?.name||resolved.file?.name||'Video hiện tại';$('currentChoice').classList.remove('disabled');renderVideo(resolved.url,item?.name||'Video hiện tại');setSourceState('current',item?.name||resolved.file?.name||'Video hiện tại')}else{$('currentChoiceName').textContent='Chưa có video đã chọn';$('currentChoice').classList.add('disabled');renderVideo('','');setSourceState('', '')}}
+$('currentChoice').onclick=async()=>{const resolved=await resolveCurrentVideo();if(!resolved?.url){setStatus('Chưa có video hiện tại. Hãy chọn Tải video khác.',true);return}currentVideo=resolved.meta||{};currentVideo._file=resolved.file||null;currentVideo._resolvedUrl=resolved.url;$('videoFile').value='';renderVideo(resolved.url,currentVideo.name||resolved.file?.name||'Video hiện tại');setSourceState('current',currentVideo.name||resolved.file?.name||'Video hiện tại');setStatus('Đã chọn video hiện tại.')}
+$('videoFile').addEventListener('change',()=>{const f=$('videoFile').files[0];if(!f)return;if(videoObjectUrl)URL.revokeObjectURL(videoObjectUrl);videoObjectUrl=URL.createObjectURL(f);renderVideo(videoObjectUrl,f.name);currentVideo=null;window.QTBVideoState?.saveLocal?.(f,'Audio Studio').catch(()=>{});$('uploadChoiceName').textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;setSourceState('upload',f.name);setStatus('Đã chọn video từ máy. Chuyển trang vẫn giữ video này.')});
+let trimDuration=0,trimStart=0,trimLength=10,waveSamples=[];
+function fmtTime(sec){sec=Math.max(0,Number(sec)||0);const m=Math.floor(sec/60),s=Math.floor(sec%60);return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function fallbackWave(count=96){return Array.from({length:count},(_,i)=>.18+.66*Math.abs(Math.sin(i*.31)+Math.sin(i*.097)*.45)/1.45)}
+function syncTrimUI(currentTime=null){
+  const total=Math.max(0,trimDuration||0);const len=Math.min(trimLength,total||trimLength);const maxStart=Math.max(0,total-len);trimStart=Math.min(Math.max(0,trimStart),maxStart);
+  $('trackStart').value=trimStart.toFixed(2);$('trackEnd').value=total?Math.min(total,trimStart+len).toFixed(2):'';$('videoStart').value='0';
+  $('trimStartRange').max=String(maxStart);$('trimStartRange').value=String(trimStart);
+  $('trimSelectedLabel').textContent=`Đã chọn ${Math.round(len||0)} giây`;$('trimTotal').textContent=fmtTime(total);$('trimCurrent').textContent=fmtTime(currentTime==null?trimStart:currentTime);
+  $('trimHint').textContent=total?`Kéo để chọn ${Math.round(len)} giây trong bài nhạc`:'Chọn nhạc để xem waveform';
+  const sel=$('waveSelection');if(total){sel.style.left=`${trimStart/total*100}%`;sel.style.width=`${len/total*100}%`}else{sel.style.left='0%';sel.style.width='0%'}
+  drawWaveform();
+}
+function drawWaveform(){
+  const c=$('musicWaveCanvas');if(!c)return;const rect=c.getBoundingClientRect();const dpr=Math.max(1,window.devicePixelRatio||1);const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+  if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);const samples=waveSamples.length?waveSamples:fallbackWave();const barW=Math.max(2*dpr,Math.floor(w/samples.length*.42));const mid=h/2;const total=Math.max(trimDuration,1);const end=trimStart+Math.min(trimLength,trimDuration||trimLength);
+  samples.forEach((amp,i)=>{const x=(i+.5)/samples.length*w;const time=(i+.5)/samples.length*total;const selected=trimDuration>0&&time>=trimStart&&time<=end;const bh=Math.max(5*dpr,amp*h*.78);ctx.fillStyle=selected?'#8b5cf6':(time<trimStart?'#d7d7dc':'#66666f');ctx.globalAlpha=selected?1:.78;ctx.beginPath();const r=barW/2;ctx.roundRect(x-barW/2,mid-bh/2,barW,bh,r);ctx.fill()});ctx.globalAlpha=1;
+}
+async function buildWaveform(file){
+  waveSamples=fallbackWave();drawWaveform();
+  try{const buffer=await file.arrayBuffer();const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ac=new Ctx();const decoded=await ac.decodeAudioData(buffer.slice(0));const data=decoded.getChannelData(0);const count=110,block=Math.max(1,Math.floor(data.length/count));const out=[];for(let i=0;i<count;i++){let peak=0;const start=i*block,end=Math.min(data.length,start+block);for(let j=start;j<end;j+=Math.max(1,Math.floor(block/80)))peak=Math.max(peak,Math.abs(data[j]));out.push(Math.max(.08,Math.min(1,peak*1.5)))}waveSamples=out;ac.close&&ac.close();drawWaveform()}catch(_){waveSamples=fallbackWave();drawWaveform()}
+}
+async function handleMusic(file){if(!file)return;if(musicObjectUrl)URL.revokeObjectURL(musicObjectUrl);musicObjectUrl=URL.createObjectURL(file);$('musicMeta').classList.add('show');$('musicName').textContent=file.name;$('musicDuration').textContent=` · ${(file.size/1024/1024).toFixed(1)} MB`;const a=$('audioPreview');a.src=musicObjectUrl;a.hidden=true;trimDuration=0;trimStart=0;trimLength=10;waveSamples=fallbackWave();syncTrimUI();buildWaveform(file);a.onloadedmetadata=()=>{if(Number.isFinite(a.duration)){trimDuration=a.duration;trimLength=Math.min(10,a.duration);$('musicDuration').textContent+=` · ${a.duration.toFixed(1)}s`;syncTrimUI()}}}
+$('musicFile').addEventListener('change',()=>handleMusic($('musicFile').files[0]));
+function openMusicAlbum(){ $('musicAlbumModal').classList.add('show'); $('musicAlbumModal').setAttribute('aria-hidden','false'); }
+function closeMusicAlbum(){ $('musicAlbumModal').classList.remove('show'); $('musicAlbumModal').setAttribute('aria-hidden','true'); }
+$('musicDrop').addEventListener('click',openMusicAlbum);$('musicDrop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMusicAlbum()}});document.querySelectorAll('[data-close-music-album]').forEach(x=>x.addEventListener('click',closeMusicAlbum));$('musicPickOne').onclick=()=>{closeMusicAlbum();$('musicFile').click()};$('musicPickAlbum').onclick=()=>{closeMusicAlbum();$('musicFileAlbum').click()};$('musicFileAlbum').addEventListener('change',()=>{const f=$('musicFileAlbum').files[0];if(!f)return;const dt=new DataTransfer();dt.items.add(f);$('musicFile').files=dt.files;handleMusic(f)});
+$('clearMusic').onclick=()=>{$('musicFile').value='';$('musicMeta').classList.remove('show');const a=$('audioPreview');a.pause();a.hidden=true;if(musicObjectUrl)URL.revokeObjectURL(musicObjectUrl);musicObjectUrl='';trimDuration=0;trimStart=0;waveSamples=[];syncTrimUI();$('trimPlay').textContent='▶'};
+['dragenter','dragover'].forEach(evt=>$('musicDrop').addEventListener(evt,e=>{e.preventDefault();$('musicDrop').classList.add('drag')}));['dragleave','drop'].forEach(evt=>$('musicDrop').addEventListener(evt,e=>{e.preventDefault();$('musicDrop').classList.remove('drag');if(evt==='drop'&&e.dataTransfer.files[0]){const dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);$('musicFile').files=dt.files;handleMusic(dt.files[0])}}));
+$('musicVolume').oninput=()=>$('musicVolumeValue').textContent=$('musicVolume').value+'%';
+$('trimStartRange').oninput=()=>{trimStart=Number($('trimStartRange').value)||0;syncTrimUI();const a=$('audioPreview');if(a&&!a.paused)a.currentTime=trimStart};
+$('trimPlay').onclick=async()=>{const a=$('audioPreview');if(!musicObjectUrl||!trimDuration){setStatus('Hãy chọn nhạc trước.',true);return}const end=trimStart+Math.min(trimLength,trimDuration);if(a.paused){if(a.currentTime<trimStart||a.currentTime>=end-.05)a.currentTime=trimStart;try{await a.play();$('trimPlay').textContent='❚❚'}catch(_){}}else{a.pause();$('trimPlay').textContent='▶'}};
+$('audioPreview').addEventListener('timeupdate',()=>{const a=$('audioPreview');if(!trimDuration)return;const end=trimStart+Math.min(trimLength,trimDuration);if(a.currentTime>=end){a.pause();a.currentTime=trimStart;$('trimPlay').textContent='▶'}syncTrimUI(a.currentTime)});
+$('audioPreview').addEventListener('pause',()=>{$('trimPlay').textContent='▶'});
+$('trimClear').onclick=()=>$('clearMusic').click();
+window.addEventListener('resize',drawWaveform);
+function syncEnhance(){
+  $('enhanceStrengthValue').textContent=$('enhanceStrength').value+'%';
+  $('enhanceDenoiseValue').textContent=$('enhanceDenoise').value+'%';
+  $('qualityBody').classList.toggle('show',$('enhanceOn').checked);
+  $('mixBtn').textContent=$('enhanceOn').checked?'Ghép nhạc + tăng nét':'Ghép nhạc vào video';
+}
+$('enhanceOn').onchange=syncEnhance;
+$('enhanceStrength').oninput=syncEnhance;
+$('enhanceDenoise').oninput=syncEnhance;
+$('qualityPresets').onclick=e=>{const b=e.target.closest('[data-strength]');if(!b)return;document.querySelectorAll('.music-quality-preset').forEach(x=>x.classList.toggle('active',x===b));$('enhanceStrength').value=b.dataset.strength;$('enhanceDenoise').value=b.dataset.denoise;syncEnhance()};
+$('resetBtn').onclick=()=>{trimStart=0;syncTrimUI();$('originalMode').value='down';$('musicVolume').value='100';$('musicVolumeValue').textContent='100%';$('fadeIn').value='0';$('fadeOut').value='0';$('enhanceOn').checked=false;$('enhanceStrength').value='55';$('enhanceDenoise').value='20';$('enhanceResolution').value='1080p';document.querySelectorAll('.music-quality-preset').forEach((x,i)=>x.classList.toggle('active',i===1));syncEnhance();setStatus('Đã đặt lại cài đặt.')};
+async function pollMediaJob(pollUrl,label,onProgress){
+  const started=Date.now();
+  while(true){
+    const r=await fetch(pollUrl,{cache:'no-store'});const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.success)throw new Error(d.error||`Không đọc được trạng thái ${label}.`);
+    const pct=Math.max(0,Math.min(100,Number(d.progress)||0));
+    if(onProgress)onProgress(pct,d);
+    if(d.status==='done')return d;
+    if(['failed','cancelled'].includes(d.status))throw new Error(d.error||`${label} thất bại.`);
+    if(Date.now()-started>6*60*60*1000)throw new Error(`${label} chạy quá lâu. Hãy xem lại trong Lịch sử.`);
+    await new Promise(resolve=>setTimeout(resolve,1200));
+  }
+}
+async function enhanceMixedVideo(sourceUrl){
+  const fd=new FormData();
+  fd.append('sourceUrl',sourceUrl);
+  fd.append('strength',$('enhanceStrength').value||'55');
+  fd.append('denoise',$('enhanceDenoise').value||'20');
+  fd.append('resolution',$('enhanceResolution').value||'original');
+  const r=await fetch('/api/enhance/sharpen',{method:'POST',body:fd});
+  const d=await r.json();
+  if(!r.ok||!d.success)throw new Error(d.error||'Không tạo được tác vụ tăng nét.');
+  document.dispatchEvent(new CustomEvent('qtb:job-submitted',{detail:{title:'Nâng chất lượng video',jobId:d.jobId,kind:'enhance'}}));
+  return pollMediaJob(d.pollUrl||`/api/enhance/jobs/${encodeURIComponent(d.jobId)}`,'Tăng nét',(pct)=>{
+    $('mixBtn').textContent=`Đang tăng nét ${Math.round(pct)}%…`;
+    setStatus(`Bước 2/2 · Đang làm rõ video ${Math.round(pct)}%. Bạn có thể rời trang; tác vụ vẫn tiếp tục.`);
+  });
+}
+$('mixBtn').onclick=async()=>{
+  const music=$('musicFile').files[0];
+  if(!music){setStatus('Hãy chọn file nhạc hoặc video có âm thanh trước.',true);return}
+  const uploadedVideo=$('videoFile').files[0];
+  const restoredFile=currentVideo?._file||null;
+  const internalUrl=currentVideo?.url||currentVideo?._resolvedUrl||'';
+  if(!uploadedVideo&&!restoredFile&&!internalUrl){setStatus('Chưa có video nguồn.',true);return}
+  const fd=new FormData();
+  const sourceFile=uploadedVideo||restoredFile;
+  if(sourceFile&&window.QTBResumableUpload){
+    setStatus('Đang tải video nguồn theo từng phần để có thể tiếp tục khi mạng chập chờn.');
+    const uploaded=await window.QTBResumableUpload.upload(sourceFile,{onProgress:p=>setStatus(`Đang tải video nguồn ${Math.round(p.percent||0)}%…`)});
+    fd.append('sourceRef',uploaded.ref);
+  }else if(uploadedVideo)fd.append('video',uploadedVideo);else if(restoredFile)fd.append('video',restoredFile);else fd.append('sourceUrl',internalUrl);
+  fd.append('music',music);
+  fd.append('trackStart',$('trackStart').value||'0');
+  fd.append('trackEnd',$('trackEnd').value||'');
+  fd.append('videoStart',$('videoStart').value||'0');
+  fd.append('originalMode',$('originalMode').value);
+  fd.append('musicVolume',$('musicVolume').value||'100');
+  fd.append('fadeIn',$('fadeIn').value||'0');
+  fd.append('fadeOut',$('fadeOut').value||'0');
+  const btn=$('mixBtn'),wantEnhance=$('enhanceOn').checked;
+  btn.disabled=true;btn.textContent='Đang ghép nhạc…';setStatus('Bước 1/2 · FFmpeg đang ghép nhạc vào video.');
+  try{
+    const r=await fetch('/api/music/mix',{method:'POST',body:fd});
+    const started=await r.json();
+    if(!r.ok||!started.success)throw new Error(started.error||'Không tạo được tác vụ ghép nhạc.');
+    document.dispatchEvent(new CustomEvent('qtb:job-submitted',{detail:{title:'Audio Studio · Ghép nhạc',jobId:started.jobId,kind:'music'}}));
+    const mixed=await pollMediaJob(started.pollUrl||`/api/music/jobs/${encodeURIComponent(started.jobId)}`,'Ghép nhạc',(pct)=>{
+      btn.textContent=`Đang ghép nhạc ${Math.round(pct)}%…`;
+      setStatus(`Bước 1/2 · Đang ghép nhạc ${Math.round(pct)}%. Bạn có thể rời trang; tác vụ vẫn tiếp tục.`);
+    });
+    let finalResult=mixed,enhanced=false;
+    if(wantEnhance){
+      btn.textContent='Đang tăng nét…';setStatus('Bước 2/2 · Nhạc đã ghép xong. Đang làm rõ video…');
+      finalResult=await enhanceMixedVideo(mixed.url||mixed.outputUrl);enhanced=true;
+    }
+    const payload={url:finalResult.url,name:finalResult.name||(enhanced?'video-music-sharp.mp4':'video-music.mp4'),source:enhanced?'Audio Studio + Enhance':'Audio Studio',savedAt:Date.now(),musicApplied:true,enhanced};
+    localStorage.setItem(CURRENT_VIDEO_KEY,JSON.stringify(payload));window.QTBVideoState?.clearFile?.();
+    sessionStorage.setItem('qtb_tool_video_url',payload.url);
+    currentVideo=payload;$('videoFile').value='';$('currentChoiceName').textContent=payload.name;$('currentChoice').classList.remove('disabled');renderVideo(payload.url,payload.name);setSourceState('current',payload.name);$('downloadResult').href=payload.url;$('resultActions').classList.add('show');
+    setStatus(enhanced?'Đã ghép nhạc + tăng nét xong. Video cuối đã trở thành video hiện tại.':'Đã ghép nhạc xong. Video mới đã trở thành video hiện tại.');
+  }catch(e){setStatus(e.message||'Không xử lý được video.',true)}finally{btn.disabled=false;syncEnhance()}
+};
+syncEnhance();
+syncTrimUI();
+loadCurrent();
+</script>
+<script src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<script src="/js/qtb-premium.js?v=2.24.3"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>

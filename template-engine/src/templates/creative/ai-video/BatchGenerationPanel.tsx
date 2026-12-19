@@ -1,0 +1,7 @@
+import React from 'react';
+import {batchSummary,type BatchQueueState} from './batch-generation';
+export interface BatchGenerationPanelProps {state:BatchQueueState; onRetry?:(id:string)=>void; onCancel?:(id:string)=>void}
+export const BatchGenerationPanel:React.FC<BatchGenerationPanelProps>=({state,onRetry,onCancel})=>{const s=batchSummary(state);return <section aria-label="Batch generation" style={{display:'grid',gap:10}}>
+<header style={{display:'flex',justifyContent:'space-between'}}><div><strong>Batch generation</strong><div style={{fontSize:12,opacity:.6}}>{s.completed}/{s.total} hoàn tất · {s.progress}%</div></div><span style={{fontSize:12}}>{s.running} running</span></header>
+<div style={{display:'grid',gap:7}}>{state.jobs.map((job)=><div key={job.id} style={{padding:9,border:'1px solid rgba(255,255,255,.09)',borderRadius:10}}><div style={{display:'flex',justifyContent:'space-between',gap:8}}><b style={{fontSize:12}}>{job.title}</b><span style={{fontSize:11}}>{job.status}</span></div><div style={{height:4,background:'rgba(255,255,255,.08)',marginTop:7,borderRadius:99,overflow:'hidden'}}><div style={{height:'100%',width:`${job.progress}%`,background:'currentColor'}} /></div>{job.error&&<div style={{fontSize:11,marginTop:5}}>{job.error}</div>}<div style={{display:'flex',gap:6,marginTop:6}}>{job.status==='failed'&&<button onClick={()=>onRetry?.(job.id)}>Retry</button>}{(job.status==='queued'||job.status==='running')&&<button onClick={()=>onCancel?.(job.id)}>Cancel</button>}</div></div>)}</div>
+</section>};

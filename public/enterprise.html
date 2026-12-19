@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><title>QTB.AI Enterprise</title><link href="/css/qtb-enterprise.css" rel="stylesheet"/><script defer="" src="/js/qtb-security-client.js?v=1.0.19-security1"></script><script defer="" src="/js/qtb-enterprise.js"></script><script defer="" src="/js/qtb-telemetry-v8.js"></script><link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=1.0.13-touch1"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=1.0.15-portrait2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head><body class="qtb-consistent qtb-unified" data-qtb-page="enterprise">
+<header class="top"><a class="brand" href="/">QTB.AI</a><div><strong>Enterprise Control Center</strong><span>Analytics · Billing · Marketplace · Organization · Policy</span></div><a href="/workspace.html">Workspace</a></header>
+<main class="shell"><section class="hero"><div><p>QTB.AI</p><h1>Enterprise Control Center</h1><span>Tổng hợp vận hành workspace, gói dịch vụ, thông báo, marketplace và quản trị organization.</span></div><label>Workspace<select id="ws"></select></label></section>
+<nav class="tabs"><button class="active" data-tab="overview">Overview</button><button data-tab="billing">Billing</button><button data-tab="market">Marketplace</button><button data-tab="org">Organization</button><button data-tab="policy">Policy</button><button data-tab="notify">Notifications</button></nav>
+<section class="panel active" id="tab-overview"><div class="kpis" id="kpis"></div><article class="card"><h2>30 ngày gần nhất</h2><div id="timeline"></div></article></section>
+<section class="panel" id="tab-billing"><div class="cards" id="plans"></div><article class="card"><h2>Invoices</h2><div id="invoices"></div></article></section>
+<section class="panel" id="tab-market"><article class="card"><h2>Marketplace</h2><div class="row"><input id="marketQ" placeholder="Tìm template"/><button id="searchMarket">Tìm</button></div><div class="cards" id="marketList"></div></article></section>
+<section class="panel" id="tab-org"><article class="card"><h2>Organizations</h2><div class="row"><input id="orgName" placeholder="Tên organization"/><button id="createOrg">Tạo organization</button></div><div id="orgList"></div></article></section>
+<section class="panel" id="tab-policy"><article class="card"><h2>Enterprise Policy</h2><label>Retention days<input id="retention" max="3650" min="1" type="number"/></label><label><input id="p2fa" type="checkbox"/> Bắt buộc 2FA</label><label><input id="pshare" type="checkbox"/> Cho phép public share</label><label><input id="papi" type="checkbox"/> Cho phép API keys</label><label><input id="pwh" type="checkbox"/> Cho phép webhooks</label><label>IP allowlist<textarea id="ips" placeholder="mỗi dòng một IP/CIDR"></textarea></label><div class="row"><button id="savePolicy">Lưu policy</button><a class="btn" id="audit">Export audit JSON</a></div></article></section>
+<section class="panel" id="tab-notify"><article class="card"><h2>Notification preferences</h2><label>Email digest<select id="digest"><option value="off">Tắt</option><option value="daily">Hàng ngày</option><option value="weekly">Hàng tuần</option></select></label><label><input id="nfail" type="checkbox"/> Render failures</label><label><input id="nmention" type="checkbox"/> Mentions</label><label><input id="nbill" type="checkbox"/> Billing</label><label><input id="nsec" type="checkbox"/> Security</label><button id="savePrefs">Lưu</button></article><article class="card"><h2>Inbox</h2><div id="inbox"></div></article></section>
+<div id="toast"></div></main><div style="position:fixed;right:16px;bottom:16px;z-index:30;display:flex;gap:8px"><a href="/marketplace.html" style="padding:9px 12px;border:1px solid #333;border-radius:999px;background:#111;color:#fff;text-decoration:none;font:12px system-ui">Marketplace</a><a href="/public-release.html" style="padding:9px 12px;border:1px solid #333;border-radius:999px;background:#111;color:#fff;text-decoration:none;font:12px system-ui">Public Release</a></div><script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body></html>

@@ -1,0 +1,89 @@
+
+> qtb-ai@1.0.42 check
+> npm run check:js && npm run check:inline && npm run check:assets && npm run check:brand && npm run check:security && npm run check:ui-integrity && npm run check:public-orphans && npm run check:final-polish && npm run check:cleanup && npm run test:cleanup
+
+
+> qtb-ai@1.0.42 check:js
+> node scripts/check-js.js
+
+✅ JS OK: đã kiểm tra 362 file trong một process.
+
+> qtb-ai@1.0.42 check:inline
+> node scripts/check-inline-js.js
+
+✅ Inline JS OK: đã kiểm tra 20 khối trong HTML.
+
+> qtb-ai@1.0.42 check:assets
+> node scripts/check-assets.js
+
+✅ Assets OK: đã kiểm tra 868 đường dẫn local trong HTML/CSS.
+
+> qtb-ai@1.0.42 check:brand
+> node scripts/check-brand.js
+
+✅ QTB.AI brand/navigation OK · 33 trang gốc có Home navigation · admin dùng nhận diện riêng; Enhance và Threads City bỏ nhãn thương hiệu theo thiết kế.
+
+> qtb-ai@1.0.42 check:security
+> node scripts/security-check.js
+
+✅ X-Powered-By bị tắt
+✅ Origin guard được bật
+✅ API rate limit được bật
+✅ Tác vụ nặng có rate limit riêng
+✅ Ảnh biên lai không còn public static
+✅ Admin token không lưu localStorage
+✅ Upload biên lai kiểm tra magic bytes
+✅ .env bị gitignore
+✅ Session data bị gitignore
+✅ API upload có whitelist loại file
+✅ API upload kiểm tra chữ ký file
+✅ Creator asset bắt đăng nhập ở production
+✅ Magic bytes dùng cho media upload
+✅ Rate limiter có giới hạn bộ nhớ
+✅ Production giữ chặn iframe; local webview được phép ngoài production
+
+✅ Security check: 15/15 mục đạt.
+
+> qtb-ai@1.0.42 check:ui-integrity
+> node scripts/check-ui-integrity.js
+
+✅ UI integrity OK · 35 HTML · không id trùng, link chết hoặc inline handler thiếu.
+
+> qtb-ai@1.0.42 check:public-orphans
+> node scripts/check-public-orphans.js
+
+✅ Public asset references OK · 164 JS/CSS files đều được tham chiếu.
+
+> qtb-ai@1.0.42 check:final-polish
+> node scripts/check-final-polish-v106.js
+
+✅ Final polish 1.0.6 OK · 35 HTML · UI legacy labels removed · accessibility layer active.
+
+> qtb-ai@1.0.42 check:cleanup
+> node scripts/check-cleanup-current.js
+
+✅ package version current
+✅ legacy platform checkers pruned
+✅ old build validations removed
+✅ docs reduced to current set
+✅ template-engine cache removed
+✅ stale production report removed
+✅ production dependencies kept
+✅ current patch tests kept
+✅ runtime tree kept
+
+Code cleanup current: 9/9 PASS
+
+> qtb-ai@1.0.42 test:cleanup
+> node scripts/test-cleanup-current.js
+
+✅ all package script JS targets exist
+✅ 33 app pages retained including Studio Hub; effect canvases remain separate
+✅ Easy Edit retained
+✅ Declutter or dedicated editor/admin layout retained
+✅ Qubi retained
+✅ media runtime retained
+✅ package has no historical release:v* commands
+✅ main check chain is concise
+
+Cleanup behavior contract: 8/8 PASS

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<link href="/css/qtb-support.css?v=1.0.4-support1" rel="stylesheet"/>
+<script src="/js/qtb-support.js?v=1.0.4-support1"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Công việc — QTB.AI</title>
+<link href="/images/qtb-logo.svg?v=2.24.3" rel="icon" type="image/svg+xml"/>
+<link href="/images/qtb-logo.png?v=2.24.3" rel="apple-touch-icon"/>
+<link href="/css/qtb-dashboard.css" rel="stylesheet"/>
+<link href="/css/qtb-brand.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-premium-v2243.css?v=2.24.3" rel="stylesheet"/>
+<link href="/css/qtb-clean-unified.css?v=2.24.5-clean1" rel="stylesheet"/>
+<link href="/css/qtb-mobile.css?v=2.27.0" rel="stylesheet"/>
+<link href="/css/qtb-premium-2026.css?v=2.25.0" rel="stylesheet"/>
+<link href="/css/qtb-v230-mobile-first.css?v=2.30.0" rel="stylesheet"/>
+<link href="/css/qtb-v231-uiux-pro.css?v=2.31.0" rel="stylesheet"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<meta content="#060606" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<link href="/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="/css/qtb-v232-pwa-mobile.css?v=2.32.0" rel="stylesheet"/>
+<script src="/js/qtb-security-client.js?v=1.0.19-security1"></script>
+<link href="/css/qtb-v233-app.css?v=2.33.0" rel="stylesheet"/>
+<link href="/css/qtb-v234-product.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-v235-realtime.css?v=2.35.0" rel="stylesheet"/>
+<link href="/css/qtb-v236-personal.css?v=utility-rail-2" rel="stylesheet"/>
+<link href="/css/qtb-openhero-unified.css?v=3.22.1" rel="stylesheet"/>
+<link href="/css/qtb-unified-v1001.css?v=10.0.1-ui2" rel="stylesheet"/>
+<script defer="" src="/js/qtb-unified-v1001.js?v=10.0.1-ui2"></script>
+<link href="/css/qtb-openhero-adapted.css?v=10.2-ui4" rel="stylesheet"/>
+<link href="/css/qtb-job-control-v1060.css?v=10.6.0" rel="stylesheet"/>
+<link href="/css/qtb-job-result-v1041.css?v=10.41.0" rel="stylesheet"/>
+<script src="/js/qtb-job-watch.js?v=10.28.0"></script>
+<link href="/css/qtb-mobile-focus.css?v=10.30.0" rel="stylesheet"/>
+<script defer="" src="/js/qtb-mobile-focus.js?v=1.0.19"></script>
+<link href="/css/qtb-qubi.css?v=1.0.28" rel="stylesheet"/>
+<link href="/css/qtb-qubi-guide.css?v=1.0.4-qubi-easy1" rel="stylesheet"/>
+<script defer="" src="/js/qtb-qubi-placement.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi.js?v=1.0.28"></script>
+<script defer="" src="/js/qtb-qubi-workflow.js?v=1.0.9-features1"></script>
+<script defer="" src="/js/qtb-qubi-continuity.js?v=1.0.1-qubi-stable"></script>
+<script defer="" src="/js/qtb-qubi-guide.js?v=utility-rail-2"></script>
+<link href="/css/qtb-production-v1042.css?v=10.42.0" rel="stylesheet"/>
+<link href="/css/qtb-declutter-v104.css?v=1.0.4" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/qtb-final-polish-v106.css?v=1.0.10-motion1"/>
+<link href="/css/qtb-brand-nav-clean-v110.css?v=1.1.1" rel="stylesheet"/><link rel="stylesheet" href="/css/qtb-mobile-v112.css?v=utility-rail-2">
+<link rel="stylesheet" href="/css/qtb-theme-v139.css?v=1.0.39">
+<script defer src="/js/qtb-clean-headings-v139.js?v=1.0.39"></script>
+</head>
+<body class="qtb-consistent qtb-page-history qtb-unified" data-qtb-page="history">
+<main class="qtb-page-content">
+<section class="qtb-jobs-shell">
+<div class="qtb-stats-strip">
+<div class="qtb-stat"><strong id="statRunning">0</strong><span>Đang xử lý</span></div>
+<div class="qtb-stat"><strong id="statQueued">0</strong><span>Đang chờ</span></div>
+<div class="qtb-stat"><strong id="statDone">0</strong><span>Hoàn thành</span></div>
+<div class="qtb-stat"><strong id="statTotal">0</strong><span>Tổng công việc</span></div>
+</div>
+<div class="qtb-job-control-note" id="queueHealth" style="margin:10px 0 14px">Hàng đợi hệ thống: đang tải…</div>
+<section aria-live="polite" class="qtb-result-center" id="resultCenter">
+<div class="qtb-result-center-copy">
+<small>KẾT QUẢ GẦN NHẤT</small>
+<h2 id="resultCenterTitle">Chưa có kết quả hoàn tất</h2>
+<p id="resultCenterMeta">Khi job hoàn tất, video và thao tác chính sẽ xuất hiện tại đây.</p>
+<div class="qtb-result-center-actions" id="resultCenterActions"></div>
+</div>
+<div class="qtb-result-preview" id="resultCenterPreview">
+<div class="qtb-result-empty">Kết quả video sẽ hiển thị tại đây</div>
+</div>
+</section>
+<div class="qtb-job-toolbar">
+<input id="jobSearch" placeholder="Tìm theo tên công việc…" type="search"/>
+<select aria-label="Trạng thái công việc" id="jobStatus">
+<option value="all">Tất cả trạng thái</option>
+<option value="processing">Đang xử lý</option>
+<option value="queued">Đang chờ</option>
+<option value="done">Hoàn thành</option>
+<option value="failed">Thất bại</option>
+<option value="cancelled">Đã hủy</option>
+</select>
+<select aria-label="Loại công việc" id="jobType">
+<option value="all">Tất cả loại</option>
+<option value="vietsub">Vietsub</option>
+<option value="download">Tải video</option>
+<option value="ai">AI</option>
+<option value="media">Dịch vụ media</option>
+<option value="creator">Creator Render</option>
+</select>
+<span class="qtb-toolbar-spacer"></span>
+<button class="qtb-secondary" id="restoreHidden" type="button">Khôi phục mục ẩn</button>
+<button class="qtb-secondary" id="cleanupJobs" type="button">Dọn lịch sử</button>
+<button class="qtb-secondary" id="refreshJobs" type="button">Làm mới</button>
+</div>
+<div class="qtb-job-table-wrap">
+<table class="qtb-job-table">
+<thead><tr><th>Tên</th><th>Loại</th><th>Trạng thái</th><th>Tiến độ</th><th>Thời gian</th><th>Thao tác</th></tr></thead>
+<tbody id="jobsBody"><tr><td colspan="6">Đang tải…</td></tr></tbody>
+</table>
+</div>
+<p class="qtb-job-control-note">Dọn lịch sử chỉ ẩn các job đã kết thúc khỏi danh sách của bạn, không xóa file kết quả trên server.</p>
+<p id="loginNotice" style="display:none;color:var(--qtb-muted);font-size:13px;margin-top:16px">Bạn cần đăng nhập để xem công việc đã lưu.</p>
+</section>
+</main>
+<dialog id="jobDetailDialog">
+<div class="qtb-job-detail-head"><div><h2 id="detailTitle">Chi tiết công việc</h2><p id="detailId">—</p></div><button class="qtb-secondary" id="closeJobDetail" type="button">Đóng</button></div>
+<div class="qtb-job-detail-body"><div class="qtb-detail-grid" id="detailGrid"></div><div id="detailError"></div><pre class="qtb-job-detail-settings" id="detailSettings" style="display:none"></pre></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);let allJobs=[],loading=false,currentUserId='',hiddenKeys=new Set();
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function statusOf(value){const s=String(value||'queued').toLowerCase();if(s==='cancelled'||s==='canceled')return'cancelled';if(['running','processing','pending','starting'].includes(s))return'processing';if(['done','completed','success'].includes(s))return'done';if(['failed','error'].includes(s))return'failed';return'queued'}
+function statusLabel(s){return({processing:'Đang xử lý',queued:'Đang chờ',done:'Hoàn thành',failed:'Thất bại',cancelled:'Đã hủy'})[s]||s}
+function titleOf(j){return j.originalName||j.modelTitle||j.label||j.title||j.sourceName||j.url||'Công việc chưa đặt tên'}
+function typeOf(j){if(j.kind==='download')return'Tải video';if(j.kind==='vietsub')return'Vietsub';if(j.kind==='creator')return'Creator Render';if(j.kind==='media')return({music:'Audio Studio',enhance:'Nâng chất lượng',background:'Khung nền'}[j.mediaKind]||'Dịch vụ media');return'AI'}
+function dateOf(j){const raw=j.createdAt||j.completedAt||j.finishedAt||0;const d=new Date(typeof raw==='number'&&raw<1e12?raw*1000:raw);return Number.isNaN(d.getTime())?'—':d.toLocaleString('vi-VN')}
+function progressOf(j){const s=statusOf(j.status);if(s==='done')return 100;if(s==='queued')return Math.max(0,Number(j.progress||1));return Math.max(0,Math.min(100,Number(j.progress||j.percent||(s==='processing'?25:0))))}
+function keyOf(j){return `${j.kind||'job'}:${j.id||j.jobId||''}`}
+function resultUrl(j){const files=Array.isArray(j.files)?j.files:[];const first=files.find(f=>/\.(mp4|webm|mov|mkv|zip|mp3|wav|m4a)$/i.test(f.name||f.url||''));if(j.kind==='download')return j.outputUrl||(first&&first.url)||'';return j.outputUrl||(first&&first.url)||j.url||''}
+function terminal(j){return['done','failed','cancelled'].includes(statusOf(j.status))}
+function canCancel(j){const s=statusOf(j.status);if(!['queued','processing'].includes(s))return false;if(j.kind==='ai')return String(j.status).toLowerCase()==='queued';return['download','media','vietsub','creator'].includes(j.kind)}
+function canRetry(j){const s=statusOf(j.status);if(!['failed','cancelled'].includes(s))return false;return j.kind==='ai'&&s==='failed'||j.kind==='download'||j.kind==='vietsub'||j.kind==='creator'}
+function canDuplicate(j){return j.kind==='creator'&&terminal(j)}
+function friendlyError(j){const raw=String(j.error||j.adminNote||'').trim();if(!raw)return statusOf(j.status)==='failed'?'Tác vụ không hoàn tất. Bạn có thể thử lại nếu thao tác này hỗ trợ retry.':'';const x=raw.toLowerCase();if(x.includes('timeout')||x.includes('quá thời gian'))return'Xử lý vượt quá thời gian cho phép. Hãy thử lại; nếu lặp lại, giảm độ dài/chất lượng đầu vào.';if(x.includes('worker')&&(x.includes('offline')||x.includes('unavailable')||x.includes('không')) )return'Media Worker tạm thời không sẵn sàng. Job có thể thử lại khi worker hoạt động.';if(x.includes('ffmpeg'))return'Bộ xử lý video gặp lỗi với file hoặc cấu hình hiện tại. Hãy kiểm tra file nguồn rồi thử lại.';if(x.includes('file')&&(x.includes('missing')||x.includes('not found')||x.includes('không tìm')))return'Không còn tìm thấy file nguồn cần thiết cho job này.';if(x.includes('coin')||x.includes('số dư'))return'Số dư Coin không đủ để thực hiện lại tác vụ này.';return raw.slice(0,320)}
+function actionButtons(j){const id=esc(j.id||j.jobId||'');const url=resultUrl(j),done=statusOf(j.status)==='done';let out='<div class="qtb-job-actions">';if(url&&done){out+=`<button class="qtb-secondary result-primary" type="button" data-action="view" data-id="${id}">Xem video</button>`;out+=`<a class="qtb-secondary" href="${esc(url)}" download>Tải xuống</a>`}if(canRetry(j))out+=`<button class="qtb-secondary result-primary" type="button" data-action="retry" data-id="${id}">Thử lại</button>`;if(canDuplicate(j)&&done){out+=`<button class="qtb-secondary" type="button" data-action="redo" data-id="${id}">Làm lại</button>`;out+=`<button class="qtb-secondary" type="button" data-action="duplicate" data-id="${id}">Nhân bản</button>`}if(canCancel(j))out+=`<button class="qtb-secondary danger" type="button" data-action="cancel" data-id="${id}">Hủy</button>`;out+=`<button class="qtb-secondary muted" type="button" data-action="detail" data-id="${id}">Chi tiết</button>`;if(terminal(j)){if(j.kind==='creator')out+=`<button class="qtb-secondary danger" type="button" data-action="delete" data-id="${id}">Xóa</button>`;else out+=`<button class="qtb-secondary muted" type="button" data-action="hide" data-id="${id}">Xóa khỏi lịch sử</button>`}return out+'</div>'}
+function previewMarkup(j){const url=resultUrl(j);if(!url)return'<div class="qtb-result-empty">Job này chưa có file kết quả.</div>';const clean=esc(url);if(/\.(mp3|wav|m4a)(?:$|\?)/i.test(url))return`<audio controls preload="metadata" src="${clean}"></audio>`;if(/\.(mp4|webm|mov|mkv)(?:$|\?)/i.test(url)||url.includes('/outputs/'))return`<video controls playsinline preload="metadata" src="${clean}"></video>`;return`<a class="qtb-secondary" href="${clean}" target="_blank" rel="noopener">Mở kết quả</a>`}
+function centerActions(j){const id=esc(j.id||j.jobId||''),url=resultUrl(j),done=statusOf(j.status)==='done';let a='';if(url&&done){a+=`<button class="qtb-primary" type="button" data-center-action="view" data-id="${id}">▶ Xem video</button><a class="qtb-secondary" href="${esc(url)}" download>↓ Tải xuống</a>`}if(canRetry(j))a+=`<button class="qtb-primary" type="button" data-center-action="retry" data-id="${id}">↻ Thử lại</button>`;if(canDuplicate(j)&&done)a+=`<button class="qtb-secondary" type="button" data-center-action="redo" data-id="${id}">Làm lại</button><button class="qtb-secondary" type="button" data-center-action="duplicate" data-id="${id}">Nhân bản</button>`;a+=`<button class="qtb-secondary" type="button" data-center-action="detail" data-id="${id}">Chi tiết</button>`;return a}
+function renderResultCenter(forcedJob=null){const visible=allJobs.filter(j=>!hiddenKeys.has(keyOf(j))),preferred=forcedJob||visible.find(j=>statusOf(j.status)==='done'&&resultUrl(j))||visible.find(j=>statusOf(j.status)==='failed')||visible.find(j=>terminal(j));if(!preferred){$('resultCenter').classList.remove('is-failed');$('resultCenterTitle').textContent='Chưa có kết quả hoàn tất';$('resultCenterMeta').textContent='Khi job hoàn tất, video và thao tác chính sẽ xuất hiện tại đây.';$('resultCenterActions').innerHTML='';$('resultCenterPreview').innerHTML='<div class="qtb-result-empty">Kết quả video sẽ hiển thị tại đây</div>';return}const s=statusOf(preferred.status);$('resultCenterTitle').textContent=titleOf(preferred);const reason=friendlyError(preferred);$('resultCenterMeta').textContent=s==='done'?`${typeOf(preferred)} · Hoàn thành ${dateOf(preferred)}`:reason||`${typeOf(preferred)} · ${statusLabel(s)}`;$('resultCenter').classList.toggle('is-failed',s==='failed');$('resultCenterActions').innerHTML=centerActions(preferred);$('resultCenterPreview').innerHTML=s==='done'?previewMarkup(preferred):`<div class="qtb-result-error-card"><b>${statusLabel(s)}</b><span>${esc(reason||'Tác vụ chưa có kết quả để xem.')}</span></div>`}
+function render(){const query=$('jobSearch').value.trim().toLowerCase(),filterStatus=$('jobStatus').value,filterType=$('jobType').value;const rows=allJobs.filter(j=>!hiddenKeys.has(keyOf(j))).filter(j=>(!query||`${titleOf(j)} ${j.id||''}`.toLowerCase().includes(query))&&(filterStatus==='all'||statusOf(j.status)===filterStatus)&&(filterType==='all'||j.kind===filterType));$('jobsBody').innerHTML=rows.length?rows.map(j=>{const s=statusOf(j.status),p=progressOf(j);const meta=[j.resolution||j.quality||j.ratio||'',j.mediaKind&&j.kind==='media'?j.mediaKind:'',j.queuePosition&&s==='queued'?`Hàng đợi #${j.queuePosition}`:''].filter(Boolean);return`<tr data-job-key="${esc(keyOf(j))}"><td><div class="qtb-job-name">${esc(titleOf(j))}</div>${meta.length?`<div class="qtb-job-meta">${meta.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${friendlyError(j)?`<small class="qtb-job-error">${esc(friendlyError(j).slice(0,220))}</small>`:''}</td><td>${esc(typeOf(j))}</td><td><span class="qtb-pill ${s}">${statusLabel(s)}</span></td><td><div style="display:flex;align-items:center;gap:9px"><div class="qtb-progress-line"><i style="width:${p}%"></i></div><span>${p}%</span></div></td><td>${dateOf(j)}</td><td>${actionButtons(j)}</td></tr>`}).join(''):'<tr><td colspan="6">Không có công việc phù hợp.</td></tr>'}
+function updateStats(){renderResultCenter();const visible=allJobs.filter(j=>!hiddenKeys.has(keyOf(j)));const count=s=>visible.filter(j=>statusOf(j.status)===s).length;$('statRunning').textContent=count('processing');$('statQueued').textContent=count('queued');$('statDone').textContent=count('done');$('statTotal').textContent=visible.length}
+async function loadQueueHealth(){try{const uid=encodeURIComponent(currentUserId||'demo_user');const [d,m,v,c]=await Promise.all([fetch('/api/download/queue/summary?userId='+uid).then(r=>r.json()).catch(()=>null),fetch('/api/media-jobs/queue/summary?userId='+uid).then(r=>r.json()).catch(()=>null),fetch('/api/vietsub/queue/summary?userId='+uid).then(r=>r.json()).catch(()=>null),fetch('/api/video60/render-queue?userId='+uid).then(r=>r.json()).catch(()=>null)]);const parts=[];const fmt=(name,q)=>{if(!q)return;const eff=Number(q.effectiveConcurrency||q.concurrency||0),base=Number(q.concurrency||eff||0);const pressure=q.resource?.pressure;parts.push(`${name} ${q.active}/${eff||base} chạy · ${q.queued} chờ${eff&&base&&eff<base?' · giảm tải':''}${pressure&&pressure!=='normal'?` · ${pressure==='critical'?'áp lực cao':'đang tải cao'}`:''}`)};fmt('Download',d?.queue);fmt('Vietsub',v?.queue);fmt('Media',m?.queue);if(c?.queue)parts.push(`Creator ${c.queue.active}/${c.queue.concurrency} chạy · ${c.queue.queued} chờ`);$('queueHealth').textContent=parts.length?'Hàng đợi hệ thống · '+parts.join('  •  '):'Hàng đợi hệ thống đang sẵn sàng.'}catch(_){$('queueHealth').textContent='Hàng đợi hệ thống đang sẵn sàng.'}}
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d.error||`HTTP ${r.status}`);return d}
+const qubiJobQuery=new URLSearchParams(location.search);if(qubiJobQuery.get('job'))$('jobSearch').value=qubiJobQuery.get('job');if(['ai','download','vietsub','media','creator'].includes(qubiJobQuery.get('kind')))$('jobType').value=qubiJobQuery.get('kind');
+async function load(){if(loading)return;loading=true;try{const me=await fetch('/auth/me').then(r=>r.json()).catch(()=>({loggedIn:false}));if(!me.loggedIn||!me.user){$('loginNotice').style.display='block';$('jobsBody').innerHTML='<tr><td colspan="6">Chưa đăng nhập.</td></tr>';return}currentUserId=String(me.user.userId||'');const uid=encodeURIComponent(currentUserId);const [jobs,downloads,vietsubs,media,creator,hidden]=await Promise.all([QTBJobReads.json('/api/jobs/user/'+uid).catch(()=>({jobs:[]})),QTBJobReads.json('/api/download/user/'+uid).catch(()=>({downloads:[]})),QTBJobReads.json('/api/vietsub/user/'+uid).catch(()=>({vietsubs:[]})),QTBJobReads.json('/api/media-jobs/user/'+uid).catch(()=>({mediaJobs:[]})),QTBJobReads.json('/api/video60/render-jobs?limit=50&userId='+uid).catch(()=>({jobs:[]})),fetch('/api/job-control/hidden?userId='+uid).then(r=>r.json()).catch(()=>({hidden:[]}))]);hiddenKeys=new Set((hidden.hidden||[]).map(x=>x.key));allJobs=[...(jobs.jobs||[]).map(x=>({...x,kind:'ai'})),...(downloads.downloads||[]).map(x=>({...x,kind:'download'})),...(vietsubs.vietsubs||[]).map(x=>({...x,kind:'vietsub'})),...(media.mediaJobs||[]).map(x=>({...x,kind:'media'})),...(creator.jobs||[]).map(x=>({...x,kind:'creator',status:x.status==='completed'?'done':x.status}))].sort((a,b)=>new Date(b.createdAt||b.updatedAt||0)-new Date(a.createdAt||a.updatedAt||0));updateStats();render();loadQueueHealth()}finally{loading=false}}
+function findJob(id){return allJobs.find(x=>String(x.id||x.jobId)===String(id))}
+function endpoint(j,action){const id=encodeURIComponent(j.id||j.jobId);if(j.kind==='ai')return`/api/jobs/${id}/${action}`;if(j.kind==='download')return`/api/download/${id}/${action}`;if(j.kind==='vietsub')return`/api/vietsub/${id}/${action}`;if(j.kind==='creator')return`/api/video60/render-job/${id}/${action}`;if(j.kind==='media'){const base=({music:'music',enhance:'enhance',background:'background'})[j.mediaKind];return base?`/api/${base}/jobs/${id}/${action}`:''}return''}
+async function runAction(j,action,btn){let ep=endpoint(j,action),method='POST',body='{}';if(['redo','duplicate'].includes(action)){if(j.kind!=='creator')throw new Error('Loại job này chưa hỗ trợ nhân bản.');ep=endpoint(j,'duplicate');const label=action==='duplicate'?`${titleOf(j)} · bản sao`:titleOf(j);body=JSON.stringify({label})}if(action==='delete'){if(j.kind!=='creator')throw new Error('Loại job này chỉ hỗ trợ xóa khỏi lịch sử.');ep=endpoint(j,'');ep=ep.replace(/\/$/,'');method='DELETE';body=undefined}if(!ep)throw new Error('Tác vụ này chưa hỗ trợ thao tác đó.');btn.disabled=true;const old=btn.textContent;btn.textContent=action==='retry'?'Đang thử lại…':action==='cancel'?'Đang hủy…':action==='delete'?'Đang xóa…':'Đang tạo…';try{await api(ep,{method,...(body!==undefined?{body}:{})});btn.textContent='Đã gửi ✓';setTimeout(load,450)}catch(e){btn.disabled=false;btn.textContent=old;throw e}}
+function showDetail(j){$('detailTitle').textContent=titleOf(j);$('detailId').textContent=`${typeOf(j)} · ${j.id||j.jobId||'—'}`;const fields=[['Trạng thái',statusLabel(statusOf(j.status))],['Tiến độ',progressOf(j)+'%'],['Tạo lúc',dateOf(j)],['Bắt đầu',j.startedAt?new Date(j.startedAt).toLocaleString('vi-VN'):'—'],['Hoàn tất',j.completedAt||j.finishedAt?new Date(j.completedAt||j.finishedAt).toLocaleString('vi-VN'):'—'],['Kết quả',resultUrl(j)||'—'],['Vị trí hàng đợi',j.queuePosition?('#'+j.queuePosition):'—'],['Ưu tiên',j.priority||'normal'],['Tự thử lại',j.autoRetryCount?String(j.autoRetryCount):'0'],['Lần thử tiếp',j.nextAttemptAt?new Date(j.nextAttemptAt).toLocaleString('vi-VN'):'—'],['Áp lực tài nguyên',j.resourcePressure||'—'],['Kho tạm',j.archived?'Tối đa 48 giờ':'—'],['Tự xóa',j.purgeAt?new Date(j.purgeAt).toLocaleString('vi-VN'):'—']];$('detailGrid').innerHTML=fields.map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');const err=j.error||j.adminNote||'';$('detailError').innerHTML=err?`<div class="qtb-job-detail-error">${esc(err)}</div>`:'';const settings=j.settings||j.qualityGate||null;$('detailSettings').style.display=settings?'block':'none';$('detailSettings').textContent=settings?JSON.stringify(settings,null,2):'';$('jobDetailDialog').showModal()}
+async function hideKeys(keys){if(!keys.length)return;await api('/api/job-control/hide',{method:'POST',body:JSON.stringify({keys})});keys.forEach(k=>hiddenKeys.add(k));updateStats();render()}
+async function handleJobAction(j,action,btn){if(action==='detail')return showDetail(j);if(action==='view'){renderResultCenter(j);$('resultCenter').scrollIntoView({behavior:'smooth',block:'center'});const media=$('resultCenterPreview').querySelector('video,audio');if(media&&media.play)media.play().catch(()=>{});return}if(action==='hide')return await hideKeys([keyOf(j)]);if(action==='cancel'&&!confirm(`Hủy “${titleOf(j)}”?`))return;if(action==='delete'&&!confirm(`Xóa vĩnh viễn job Creator “${titleOf(j)}” và file render của job này?`))return;if(action==='duplicate'&&!confirm(`Tạo một bản sao của “${titleOf(j)}”?`))return;await runAction(j,action,btn)}
+$('jobsBody').addEventListener('click',async e=>{const btn=e.target.closest('[data-action]');if(!btn)return;const j=findJob(btn.dataset.id);if(!j)return;try{await handleJobAction(j,btn.dataset.action,btn)}catch(err){alert(err.message||'Không thể thực hiện thao tác.')}});
+$('resultCenterActions').addEventListener('click',async e=>{const btn=e.target.closest('[data-center-action]');if(!btn)return;const j=findJob(btn.dataset.id);if(!j)return;try{await handleJobAction(j,btn.dataset.centerAction,btn)}catch(err){alert(err.message||'Không thể thực hiện thao tác.')}});
+$('cleanupJobs').onclick=async()=>{const keys=allJobs.filter(j=>!hiddenKeys.has(keyOf(j))&&terminal(j)).map(keyOf);if(!keys.length)return alert('Không có job đã kết thúc để dọn.');if(!confirm(`Ẩn ${keys.length} job đã kết thúc khỏi lịch sử? File kết quả sẽ không bị xóa.`))return;try{await hideKeys(keys)}catch(e){alert(e.message)}};
+$('restoreHidden').onclick=async()=>{if(!hiddenKeys.size)return alert('Không có mục ẩn.');try{await api('/api/job-control/restore-all',{method:'POST',body:'{}'});hiddenKeys.clear();updateStats();render()}catch(e){alert(e.message)}};
+$('closeJobDetail').onclick=()=>$('jobDetailDialog').close();$('jobDetailDialog').addEventListener('click',e=>{if(e.target===$('jobDetailDialog'))$('jobDetailDialog').close()});
+['jobSearch','jobStatus','jobType'].forEach(id=>$(id).addEventListener(id==='jobSearch'?'input':'change',render));$('refreshJobs').onclick=load;document.addEventListener('qtb:jobs-live',e=>{const live=(e.detail&&e.detail.jobs)||[];const others=allJobs.filter(x=>x.kind!=='ai');allJobs=[...live.map(x=>({...x,kind:'ai'})),...others].sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));updateStats();render()});load();setInterval(()=>{if(!document.hidden)load()},30000);
+</script>
+<script src="/js/qtb-dashboard.js?v=1.0.21"></script>
+<script src="/js/qtb-premium.js?v=2.24.3"></script>
+<script src="/js/qtb-premium-2026.js?v=3.22.1"></script>
+<script src="/js/qtb-mobile-2026.js?v=2.27.0"></script>
+<script defer="" src="/js/qtb-pwa.js?v=2.32.0"></script>
+<script defer="" src="/js/qtb-v233-app.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-job-notices.js?v=10.27.0"></script>
+<script defer="" src="/js/qtb-v234-product.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-v235-realtime.js?v=10.28.0"></script>
+<script defer="" src="/js/qtb-v236-personal.js?v=utility-rail-2"></script>
+<script defer="" src="/js/qtb-production-v1042.js?v=10.42.0"></script>
+<script src="/js/qtb-resumable-upload-v1044.js?v=1.0.24"></script>
+<script defer="True" src="/js/qtb-final-polish-v106.js?v=1.0.6"></script><script defer="" src="/js/qtb-brand-nav-clean-v110.js?v=1.0.24"></script></body>
+</html>
