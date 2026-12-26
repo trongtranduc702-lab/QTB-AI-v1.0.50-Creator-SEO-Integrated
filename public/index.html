@@ -1226,7 +1226,7 @@ footer{background:var(--bg2);border-top:1px solid var(--border2);padding:40px 20
     }
   }
 
-  overlay.addEventListener('click', event=>{ event.preventDefault(); event.stopPropagation(); dismiss(); }, {capture:true});
+  overlay.addEventListener('click', event=>{ if(event.target.closest('#introPlay')) return; event.preventDefault(); event.stopPropagation(); dismiss(); }, {capture:true});
   skip?.addEventListener('click', dismiss);
   playButton?.addEventListener('click', (event)=>{
     event.stopPropagation();
